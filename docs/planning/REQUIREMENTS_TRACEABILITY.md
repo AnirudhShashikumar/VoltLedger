@@ -2,13 +2,13 @@
 
 Source keys are [PS](../references/problem-statement.png) for faculty topic 21, [PR](../references/project-requirements.png) for project requirements, [AR](../references/assessment-rubric.png) for rubric and [RF](../references/dbms-report-format.pdf) for report template. RF citations use physical PDF page numbers. The project brief adds engineering requirements. Test IDs are defined in the [test strategy](../testing/TEST_STRATEGY.md), demo IDs in the [assessment strategy](ASSESSMENT_STRATEGY.md), and query IDs in the [master plan](PROJECT_MASTER_PLAN.md#sql-portfolio).
 
-Faculty obligations below were inspected in M0. Implementation/evidence status for every row is **planned**. File paths are intended deliverables. Update status with the exact execution record or review when the milestone closes.
+Faculty obligations were reviewed against the references in M1. Requirements and Chapters 1 and 2 now exist. All product implementation, execution evidence and faculty scoring remain planned. Update the status with exact evidence when each milestone closes.
 
 ## Mandatory academic and domain requirements
 
 | ID | Source and requirement | Planned implementation and gate | Acceptance |
 | --- | --- | --- | --- |
-| AC-01 | PS, PR, AR CO1. Document the inaccurate-reading/billing and complaint problem, functional and non-functional requirements. | Approved requirements, scope and rules in M1. | Each meaningful workflow and quality requirement has acceptance examples and traceability. |
+| AC-01 | PS, PR, AR CO1. Document the inaccurate-reading/billing and complaint problem, functional and non-functional requirements. | M1 requirements, scope and business rules with Chapter 1 and Chapter 2 drafts. | Each meaningful workflow and quality requirement has acceptance examples and traceability. |
 | AC-02 | PS. Use readings to calculate electricity bills with slab tariffs and track payments and complaints. Represent Consumer, Meter, Reading, Tariff, Bill and Complaint. | Concept model M2, routines M5, connected admin/consumer flows M9–M10. | A demo shows reading, bill, payment and complaint from persisted data. |
 | AC-03 | PR, RF p. 18, AR CO2. ER diagram includes entities, attributes, relationships, cardinality and correct notation. | Standard Chen diagram, keys and participation in M2. | RV-02 reviews every approved workflow against a readable Chen diagram. |
 | AC-04 | PR, RF pp. 19–20, AR CO4. Map at least six related tables with PK/FK to a documented relational schema. | Separate FK→PK diagram, table definitions and field dictionary in M3, physical DDL M4. | RV-03 and DB19 show valid linkage, correct key definitions and protected dependent records. |
@@ -43,7 +43,26 @@ Faculty obligations below were inspected in M0. Implementation/evidence status f
 | ENG-07 | Produce reporting views for bills, outstanding, revenue, consumption and complaints. Show responsive dashboards, searchable/filterable tables and scoped bill downloads and receipts. | M8–M11, A-10, IT04, UI01, UI05–UI06. |
 | ENG-08 | Reproducible synthetic dataset, SQL plans and application/evidence runs with no real consumer data. | M6/M12–M15, seed reconciliation, RV-04–RV-05 and verification manifest. |
 
-Open assumptions are A-01–A-10 in the [decision log](DECISION_LOG.md#confirmation-queue). These include billing and tariff cutoffs, decimal rules, lifecycle and deletion, payment semantics, complaint states, submission and reporting. Confirm them at the specified gate.
+The [decision log](DECISION_LOG.md#confirmation-queue) preserves the original M0 assumption queue and its M1 dispositions. See the [SRS](SOFTWARE_REQUIREMENTS_SPECIFICATION.md) and [business rules](BUSINESS_RULES.md) for stable IDs, and the [acceptance catalog](../testing/REQUIREMENTS_ACCEPTANCE_CASES.md) for observable behavior.
+
+## M1 coverage by academic obligation
+
+| Obligation | M1 baseline or later proof | Acceptance references |
+| --- | --- | --- |
+| AC-01 | [SRS](SOFTWARE_REQUIREMENTS_SPECIFICATION.md), [scope](SCOPE_AND_LIMITATIONS.md), [Chapter 1](../academic/CHAPTER_01_INTRODUCTION.md), [Chapter 2](../academic/CHAPTER_02_REQUIREMENT_SPECIFICATION.md) | RAC-01–RAC-35 and RV-01. |
+| AC-02 | [Billing](../database/BILLING_SPECIFICATION.md), FR-METER-01, FR-READING-01, FR-READING-02, FR-TARIFF-01, FR-BILL-01, FR-BILL-02, FR-PAYMENT-01, FR-COMPLAINT-01, FR-COMPLAINT-02 | RAC-05–RAC-24 and RAC-28. End-to-end proof follows M9–M10. |
+| AC-03 | [Use cases](USE_CASE_SPECIFICATION.md), BR-METER-01, BR-METER-02, BR-BILL-01, BR-COMPLAINT-01. Chen model M2. | RAC-05, RAC-10, RAC-23, RAC-28 and RV-02. |
+| AC-04 | [Lifecycle policy](../database/DATA_LIFECYCLE_POLICY.md), FR-RECORD-01, NFR-INTEGRITY-01. Schema M3–M4. | RAC-25–RAC-26 and RV-03. |
+| AC-05 | BR-BILL-03, BR-TARIFF-02, BR-PAYMENT-01 and NFR-INTEGRITY-01; data dictionary and FDs M3. | RAC-09, RAC-16, RAC-19 and RV-03. |
+| AC-06 | FR-REPORT-01, BR-REPORT-01 and [SQL portfolio](PROJECT_MASTER_PLAN.md#sql-portfolio) M12. | RAC-07, RAC-14, RAC-25, RAC-27 and RV-04. |
+| AC-07 | NFR-PERF-01 and planned query plan comparison. | RAC-31 and RV-04. |
+| AC-08 | [Permissions](ROLE_PERMISSION_MATRIX.md), FR-AUTH-01, FR-AUTH-02, FR-CONSUMER-01, FR-CONSUMER-02, FR-RECORD-01, NFR-USABILITY-01, NFR-ACCESS-01, NFR-RESP-01. | RAC-01–RAC-04, RAC-25, RAC-29–RAC-30 and RAC-32. |
+| AC-09 | [Report blueprint](../academic/REPORT_BLUEPRINT.md) and deliverable drafts for §§1–2. | RV-01, final report M14. |
+| AC-10 | [Chapter 1 SDG 9](../academic/CHAPTER_01_INTRODUCTION.md#16-relevance-to-sustainable-development-goal-sdg-9) and architecture/DFD planning. | RV-01, RV-02 and M8 architecture/module evidence. |
+| AC-11 | [Acceptance catalog](../testing/REQUIREMENTS_ACCEPTANCE_CASES.md), [test strategy](../testing/TEST_STRATEGY.md) and evidence plan. | RAC-04, RAC-13–RAC-14, RAC-25, RAC-27, RAC-29, RAC-32–RAC-35. |
+| AC-12 | Five COs and evaluation sheets specified by the [assessment strategy](ASSESSMENT_STRATEGY.md). | RV-01–RV-05 and D01–D07. |
+
+Remaining engineering coverage includes rollback and concurrence (NFR-REL-01, BR-PAYMENT-02, RAC-17 and RAC-20–RAC-21), chronology (BR-CALENDAR-01, BR-READING-01, BR-READING-02, RAC-06–RAC-09), ownership (BR-AUTH-01, NFR-SEC-01, RAC-01–RAC-03 and RAC-30), due date and exact arithmetic (BR-BILL-02, RAC-13–RAC-14 and RAC-18), tariff publication (BR-TARIFF-01, RAC-15–RAC-16), complaint transitions (BR-COMPLAINT-02, RAC-24), scoped downloads (FR-REPORT-02, RAC-03 and RAC-27), audit and retention (FR-AUDIT-01, NFR-AUDIT-01, BR-RETENTION-01, RAC-25 and RAC-35), and setup/recovery (NFR-MAINTAIN-01, NFR-REPRO-01, NFR-RECOVERY-01, RAC-33–RAC-34).
 
 ## Criterion-to-evidence matrix
 
@@ -51,8 +70,8 @@ Report sections below use final report numbering. Each row maps the named rubric
 
 | Criterion | Requirements | Planned implementation and database concept | Test or review | Demo | Planned evidence file | Report | Acceptance |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| CO1 Problem statement clarity | AC-01, AC-02 | Domain problem and actor workflow, operational data requirements | RV-01 | D01 | `docs/planning/REQUIREMENTS.md` | §1.3 | Topic 21 and expected reading-to-bill, payment and complaint flow are explicit. |
-| CO1 Functional and non-functional requirements | AC-01, AC-10, ENG-01–ENG-08 | Requirement IDs and acceptance rules; consistency, query behavior and access scope | RV-01, DB01, IT03 | D01, D06 | `docs/planning/REQUIREMENTS.md`, `docs/planning/BUSINESS_RULES.md` | §§1.4–1.6, 2.1–2.3 | Functional and quality requirements are measurable and linked to cases. |
+| CO1 Problem statement clarity | AC-01, AC-02 | Domain problem and actor workflow, operational data requirements | RV-01 | D01 | `docs/planning/SOFTWARE_REQUIREMENTS_SPECIFICATION.md` | §1.3 | Topic 21 and expected reading-to-bill, payment and complaint flow are explicit. |
+| CO1 Functional and non-functional requirements | AC-01, AC-10, ENG-01–ENG-08 | Requirement IDs and acceptance rules; consistency, query behavior and access scope | RV-01, DB01, IT03 | D01, D06 | `docs/planning/SOFTWARE_REQUIREMENTS_SPECIFICATION.md`, `docs/planning/BUSINESS_RULES.md` | §§1.4–1.6, 2.1–2.3 | Functional and quality requirements are measurable and linked to cases. |
 | CO1 Report quality and format | AC-09, AC-11, AC-12 | Report and evidence catalog by CO, chapter and case ID | RV-01 | D01 | `docs/academic/voltledger-report.pdf` or approved private copy | Front matter and Chapters 1–8 | Template, output proof, references and appendix checked. |
 | CO2 Entities and attributes | AC-02, AC-03 | Model core entities and necessary roles and lifecycle data; keys and attributes | RV-02 | D02 | `docs/database/chen-er.pdf` | §§4.1–4.2 | All entity identities and required attributes are shown. |
 | CO2 Relationships and cardinality | AC-03 | Model participation and cardinalities including optional payments and multiple history entries | RV-02 | D02 | `docs/database/chen-er.pdf` | §4.1 | Every relationship marks cardinality and participation. |

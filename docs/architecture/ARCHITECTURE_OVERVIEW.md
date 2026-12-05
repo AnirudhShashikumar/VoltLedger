@@ -1,6 +1,6 @@
 # Architecture overview
 
-**Design state:** M0 proposal. M1 approves business rules, M2 the conceptual model, M3 the logical model and constraints, and later milestones the physical implementation and dependency versions.
+**Design state:** M1 business rules are established. The proposed technical architecture, conceptual model, logical design and dependency versions remain subject to their later milestones.
 
 ## System boundaries
 
@@ -16,27 +16,25 @@ Browser → Next.js server → pooled MySQL connection → InnoDB. Each request 
 
 | Module | Administrator | Consumer |
 | --- | --- | --- |
-| Consumers and meters | Create, inspect and update records, safely delete an unreferenced demo record, and retire records with history. Provision accounts subject to the M1 decision. | View assigned meters and manage permitted own profile fields. |
+| Consumers and meters | Create, inspect and update records, safely delete an unreferenced demo record, and retire records with history. Provision consumer account invitations. | View assigned meters and manage permitted own profile fields. |
 | Readings and tariffs | Record cumulative readings and manage proposed tariff versions and slabs. Publish only valid slab sets. | View own consumption history. |
 | Billing | Generate and review bills, inspect input readings and tariff, and view outstanding balances. | View and download own current and historical bills with itemized progressive slab charges. |
 | Payments | Record full or partial payment and reconcile outstanding amounts. | Simulate payment against an own bill and view own receipts and payment history. |
 | Complaints | Review, filter and change allowed statuses with resolution notes. | Submit complaints and see own status and history. |
 | Reporting and audit | View consumption, revenue, outstanding and complaint results, and selected operational audit events. | View own dashboard with database-backed balances and consumption. |
 
-Baseline demo scope is the dependency-safe CRUD flow, reading-to-bill calculation, payment accounting, complaint lifecycle, secure role checks and an SQL-backed report. Downloads, charts and expanded audit interface follow the core flows. Account provisioning, consumer access to retired or transferred meters and exact complaint transitions require M1 review.
+Baseline demo scope is the dependency-safe CRUD flow, reading-to-bill calculation, payment accounting, complaint lifecycle, secure role checks and an SQL-backed report. Downloads, charts and expanded audit interface follow the core flows. See the [role matrix](../planning/ROLE_PERMISSION_MATRIX.md) for enrollment, historical meter reads and complaint transitions.
 
 ## Billing and history
 
-- A bill is based on two eligible cumulative readings for the same meter. Compute current minus previous, allowing equal readings for zero consumption. Candidate uniqueness is meter plus reading slot and meter plus canonical billing period. Confirm slot, alignment and close rules in M1. If arbitrary intervals are approved, duplicate prevention also needs an overlap check and serialization. Test same-meter and endpoint linkage as cross-table invariants.
-- Candidate reading policy is to reject estimated or cross-meter deltas, defer billing for missing endpoints, and permit controlled backfill only if chronology and already-issued bills stay intact. A replacement needs a close-out and new baseline. M1 must decide split periods, gaps, rollover, transfers and how to handle a correction after issuance. Preserve the billed account even if live assignment changes.
-- Treat tariff effective periods as non-overlapping half-open ranges within an approved category. Require contiguous slabs from zero with exactly one open-ended final band. A publication transaction prevents simultaneous overlap checks from admitting invalid versions. Candidate rate selection is a single approved version at an agreed billing boundary. M1 must specify boundary, timezone and mid-period change policy. Retain immutable published versions and preserve the applied tariff and bill lines.
-- Use exact MySQL decimal arithmetic. Proposed illustrative tariff charges ₹3.00, ₹4.50 and ₹6.00 per kWh for successive 100 kWh blocks, then ₹7.50 per kWh, plus a ₹100 fixed charge. At 1250→1600 kWh, the 350 kWh energy charge is ₹300 + ₹450 + ₹600 + ₹375 = ₹1,725 and the bill is ₹1,825. These are academic illustration rates. Candidate rounding is to the nearest paise per charge line, with halves rounded up for non-negative charges, then sum posted lines. Approve scales, limit checks, rounding and fixed-charge treatment before implementation. Carry database decimal values as exact representations through the application.
-- Serialize bill generation on a stable parent lock, confirm the eligible readings and tariff, calculate bill and charge lines, and commit them together. Keep a database uniqueness backstop for duplicate bills. Calculate outstanding from the billed total and posted payments. Serialize payment inserts on the bill row before reading the authoritative balance. Review consistent-read behavior under the chosen isolation level so a waiting operation sees committed payments. Confirm retry and request idempotency behavior in M1, including conflicts when an existing key is reused with different input.
-- Append each approved complaint transition with prior and new status, actor, time and permitted note as one atomic update. Keep customer-visible notes and administrative audit fields appropriately scoped.
+- The [billing specification](../database/BILLING_SPECIFICATION.md) defines authoritative month-end endpoints, the opening baseline, exact decimal scales, per-line half-up paise rounding and immutable bill facts. Select the tariff by the billed month. Keep the amount and input lineage in one transaction.
+- The [data lifecycle policy](../database/DATA_LIFECYCLE_POLICY.md) defines boundary-only meter changes, single lifetime meter owner, audited late entry/correction and the dependency conditions for deletion. Serialize changes affecting the same reading or period consistently according to the later transaction design.
+- Keep a uniqueness backstop for issued meter-month. Serialize payment postings and request identity checks, then use the fresh authoritative balance. Review the chosen isolation level, visibility after waiting and safe retries in M5. See [payment and tariff rules](../planning/BUSINESS_RULES.md).
+- Validate each complaint transition against its expected current state. Append the event with actor, instant and allowed note in the same atomic operation. Use the [complaint lifecycle](../planning/BUSINESS_RULES.md#complaint-lifecycle) for permitted actors and edges.
 
 ## Data model questions for M2 and M3
 
-The twelve candidates from the brief are `users`, `consumers`, `meters`, `meter_readings`, `tariffs`, `tariff_slabs`, `bills`, `bill_items`, `payments`, `complaints`, `complaint_history`, and `audit_logs`. Derive the actual table set from approved requirements. Evaluate account-to-consumer participation, whether server-side sessions need a separate relation, whether meter ownership needs dated assignments, and where payment idempotency and historical consumer identity belong. Identify natural candidate keys in addition to surrogate IDs. Compare immutable historical facts and derived balances to duplicated source attributes. Show dependency preservation and lossless decompositions where applicable. Review restrictive deletion for posted records and a genuine permitted DELETE for controlled CRUD.
+The twelve candidates from the brief are `users`, `consumers`, `meters`, `meter_readings`, `tariffs`, `tariff_slabs`, `bills`, `bill_items`, `payments`, `complaints`, `complaint_history`, and `audit_logs`. Derive the actual table set from approved requirements. Evaluate account-to-consumer participation, whether server-side sessions need a separate relation, how to represent fixed lifetime meter ownership and protected historical input roles, and where payment idempotency belongs. Identify natural candidate keys in addition to surrogate IDs. Compare immutable historical facts and derived balances to duplicated source attributes. Show dependency preservation and lossless decompositions where applicable. Review restrictive deletion for posted records and a genuine permitted DELETE for controlled CRUD.
 
 ## Routines, integrity and reporting
 

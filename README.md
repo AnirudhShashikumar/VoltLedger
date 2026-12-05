@@ -7,7 +7,7 @@ Academic DBMS mini project for **Database Management Systems (1BCS303)**, Third 
 
 ## Project status
 
-M0 is the documentation baseline. The repository contains the original references, a prior MySQL Workbench screenshot and the project planning documents. Application setup and business-rule approval start in later authorized milestones. See the [verified status and next gate](docs/planning/PROJECT_STATUS.md).
+M0 was approved and M1 has established the requirements and business-rule baseline. Conceptual design awaits explicit M2 approval. See the [verified status and next gate](docs/planning/PROJECT_STATUS.md).
 
 The planned workflow starts with a consumer and a meter, records cumulative readings, calculates consumption and progressive slab charges, records payments and preserves complaint history. Administrators manage operations and reporting. Consumers view their own meters, bills with itemized slab charges, receipts and complaints. All payments in the project are simulations or academic records.
 
@@ -17,18 +17,19 @@ The planned workflow starts with a consumer and a meter, records cumulative read
 | --- | --- |
 | Workspace rules and milestone authorization | [Agent instructions](AGENTS.md) |
 | M0–M15 scope, checks and evidence | [Master plan](docs/planning/PROJECT_MASTER_PLAN.md) |
+| M1 project contract | [Software requirements](docs/planning/SOFTWARE_REQUIREMENTS_SPECIFICATION.md), [business rules](docs/planning/BUSINESS_RULES.md), [role permissions](docs/planning/ROLE_PERMISSION_MATRIX.md), [use cases](docs/planning/USE_CASE_SPECIFICATION.md) |
 | Academic requirements and planned evidence | [Requirements traceability](docs/planning/REQUIREMENTS_TRACEABILITY.md) |
 | Rubric, acceptance targets and demo order | [Assessment strategy](docs/planning/ASSESSMENT_STRATEGY.md) |
 | Repository facts, environment verification and ignore review | [Project status](docs/planning/PROJECT_STATUS.md) |
 | Open risks and decision gates | [Risk register](docs/planning/RISK_REGISTER.md), [decision log](docs/planning/DECISION_LOG.md) |
 | Report structure and source page guide | [Report blueprint](docs/academic/REPORT_BLUEPRINT.md) |
-| Case catalog and execution approach | [Test strategy](docs/testing/TEST_STRATEGY.md) |
+| Case catalog and execution approach | [Acceptance cases](docs/testing/REQUIREMENTS_ACCEPTANCE_CASES.md), [test strategy](docs/testing/TEST_STRATEGY.md) |
 | Stack, trust boundaries and design options | [Architecture overview](docs/architecture/ARCHITECTURE_OVERVIEW.md) |
 
 The original [problem statement](docs/references/problem-statement.png), [project requirements](docs/references/project-requirements.png), [assessment rubric](docs/references/assessment-rubric.png) and [report template](docs/references/dbms-report-format.pdf) are preserved in `docs/references/`. The [Workbench capture](docs/evidence/environment/mysql-workbench-verification.png) supports the local development baseline.
 
 ## Planned platform
 
-A responsive Next.js presentation and server application will connect to local MySQL 8.4 LTS with `mysql2`. InnoDB tables, explicit SQL, constraints, transactions and query plans will be central to the demonstration. See the architecture overview for candidates and the decision log for open rules.
+A responsive Next.js presentation and server application will connect to local MySQL 8.4 LTS with `mysql2`. InnoDB tables, explicit SQL, constraints, transactions and query plans will be central to the demonstration. See the [billing specification](docs/database/BILLING_SPECIFICATION.md) and [data lifecycle policy](docs/database/DATA_LIFECYCLE_POLICY.md) for the M1 domain contract.
 
-During M0, review the workspace using `git status --short --branch` and `git ls-files --others --exclude-standard`. The setup and verification commands for future milestones become runnable when those milestones ship their corresponding scripts.
+Review the workspace using `git status --short --branch` and `git ls-files --others --exclude-standard`. The setup and verification commands for future milestones become runnable when those milestones ship their corresponding scripts.

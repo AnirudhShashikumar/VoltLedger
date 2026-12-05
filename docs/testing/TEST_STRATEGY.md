@@ -1,6 +1,6 @@
 # VoltLedger test strategy
 
-This catalog contains **43 planned cases** and five separate review gates. M0 did not run product tests. Before using an expected result marked as a candidate, align it with the approved M1 business rules. Use fixed fixture dates and predictable values, and assert authoritative database state after each operation. Add cases when approved scope or an observed regression justifies them.
+This catalog contains **43 planned implementation cases** and five separate review gates. The [M1 acceptance cases](REQUIREMENTS_ACCEPTANCE_CASES.md) group domain and quality acceptance scenarios and reference these implementation case IDs. Implementation cases remain unexecuted. Use fixed fixture dates and predictable values, and assert authoritative database state after each operation. Add cases when approved scope or an observed regression justifies them.
 
 ## Execution and test data
 
@@ -18,23 +18,23 @@ Fixture examples use a valid meter and an authenticated administrator, two diffe
 | ID | Setup or operation | Expected result |
 | --- | --- | --- |
 | DB01 | Valid 1250→1600 kWh endpoints and sample four-band tariff. | Consume 350 kWh. Energy ₹1,725 plus fixed ₹100 equals ₹1,825 with matching lines. |
-| DB02 | Use identical cumulative values in consecutive slots. | Zero consumption is valid. Candidate fixed charge remains ₹100. |
+| DB02 | Use identical cumulative values in consecutive slots. | Zero consumption is valid. The illustrative fixed charge is ₹100. |
 | DB03 | Bill exactly 100, 200 and 300 kWh and just above each boundary. | Only eligible bands are charged, with no skipped or duplicated units. |
-| DB04 | Bill 100.001 kWh and a fixture producing a half-paise line charge. | Exact units and approved rounding. Under the candidate rule a 0.005 rupee line rounds to ₹0.01. |
+| DB04 | Bill 100.001 kWh and a fixture producing a half-paise line charge. | Exact units and M1 line rounding. A raw ₹0.005 line posts ₹0.01, while the second-band charge at 100.001 kWh posts ₹0.00. |
 | DB05 | Submit a negative or lower cumulative reading. | Rejected with no persisted row. |
 | DB06 | Insert the same meter and reading slot twice. | One reading and a duplicate result. |
 | DB07 | Try missing endpoints, endpoints on different meters or a disallowed period. | No bill or partial writes. |
-| DB08 | Attempt a backfill that breaks neighbouring readings or changes a posted bill. | Approved historical rule enforced. Existing bills stay attributable and unchanged. |
-| DB09 | Replace a meter or submit a correction to a baseline fixture. | Approved replacement or correction policy enforced. No cross-meter consumption delta. |
+| DB08 | Attempt a backfill that breaks neighbouring readings or changes a posted bill. | Both chronological neighbours are respected. Reads pinned by issuance and resulting bills stay unchanged. |
+| DB09 | Replace a meter or submit a correction to a baseline fixture. | Replacement occurs at a month boundary with final closing and new baseline. No cross-meter consumption delta. |
 | DB10 | Publish a slab gap, overlapping band or invalid terminal range/rate. | Publication rejected and prior tariff remains usable. |
-| DB11 | Publish overlapping effective ranges and test exact adjacent boundary. | Overlap fails. Approved boundary picks a unique valid version. |
+| DB11 | Publish overlapping effective ranges and test exact adjacent boundary. | Overlap fails. Beginning on the effective local month, the billed month selects one version. |
 | DB12 | Introduce a new tariff version after a bill is issued. | Old version and amount remain reproducible. New bills use applicable version. |
 | DB13 | Attempt sequential duplicate bill generation for the same approved period. | One bill and one set of charge lines. |
 | DB14 | Generate the same bill from independent concurrent sessions. | One committed bill; second request resolves to duplicate or existing bill per contract. |
 | DB15 | Post a valid partial payment and then the remainder. | Accurate partial and zero final balances and two receipt records. |
 | DB16 | Fail after intermediate billing/payment write. | Transaction rollback restores all affected facts and audit/history as applicable. |
 | DB17 | Submit zero, negative or excessive payment and competing payments exceeding balance. | Invalid amounts rejected. Concurrent postings never exceed the billed amount. |
-| DB18 | Retry an already posted payment with identical and conflicting payloads. | One posting on identical retry; conflict for differing data under approved idempotency rules. |
+| DB18 | Retry an already posted payment with identical and conflicting payloads. | One posting and original receipt on equivalent retry; conflict for differing content under the same actor/token. |
 | DB19 | Try unknown FK, required NULL and deletion with dependent data. | Invalid writes and referenced deletion fail. No orphans. |
 | DB20 | Allow one complaint transition and attempt a prohibited transition or missing required note. | Valid state has one history event; rejected attempt leaves state and history unchanged. |
 
@@ -47,7 +47,7 @@ Fixture examples use a valid meter and an authenticated administrator, two diffe
 | UT03 | Evaluate session expiry at, before and after the boundary. | Authentication only within the allowed validity interval. |
 | UT04 | Exercise domain-error mapping for duplicate, FK and connection failure. | User-safe response with appropriate error class. |
 | UT05 | Validate sort/filter mapping and decimal serialization. | Allowlisted SQL structure and exact output values for money and consumption. |
-| IT01 | Admin provisioned login, invalid credentials, and logout replay. | Correct session lifecycle, generic login failure and revoked access. |
+| IT01 | Invite-based enrollment, admin provisioned login, invalid credentials, and logout replay. | Correct session lifecycle, generic login failure and revoked access. |
 | IT02 | Submit valid and invalid profile, meter and reading forms through normal server entry points. | Valid write survives reload; invalid operations leave DB unchanged. |
 | IT03 | Admin generates bill from readings; consumer requests its detail and pays partly. | DB-backed bill, exact lines, updated outstanding and corresponding receipt. |
 | IT04 | Compare revenue, outstanding, consumption and complaint summary to manual fixtures including no-payment and multi-payment bills. | Correct aggregation without fan-out, correct boundaries and clear empty results. |

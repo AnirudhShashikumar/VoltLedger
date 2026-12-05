@@ -11,25 +11,25 @@ Each checkpoint below is a proposed Git message. Commit and push require permiss
 - **Deliverables and academic relevance.** Workspace instructions, roadmap, rubric and requirements matrices, verified status, risk and decision logs, report blueprint, test plan and architecture proposal support all five COs.
 - **Risks and acceptance.** Preserve the inputs and distinguish academic obligations, optional material, engineering proposals and decisions. Keep all implementation outside M0. Verify all eleven Markdown files and their local links.
 - **Verification and evidence.** Run `git status --short --branch`, `git ls-files --others --exclude-standard`, `git diff --check` and `shasum -a 256 docs/references/* docs/evidence/environment/mysql-workbench-verification.png`. Record the observed results in project status. Check untracked files directly as well.
-- **Git and status.** Suggested `docs: initialize VoltLedger project context`. Complete, with approval pending for M1.
+- **Git and status.** Suggested `docs: initialize VoltLedger project context`. Complete and approved.
 
 ## M1 — Requirement analysis and business rules
 
-- **Objective and dependency.** Obtain explicit M1 authorization after M0 and freeze an explainable first-release contract.
+- **Objective and dependency.** M0 approval authorized M1 to establish the first-release requirements contract.
 - **Scope and tasks.** Write actor workflows, functional and quality requirements, permissions and assumptions. Resolve reading slots, missing and backdated readings, correction and replacement, tariff versions and rounding, payment semantics, deletion, complaint transitions and SDG 9 framing.
-- **Deliverables and academic relevance.** `docs/planning/REQUIREMENTS.md` and `BUSINESS_RULES.md` in the same directory, updated traceability and acceptance examples. CO1 and report §§1–2.
-- **Risks and acceptance.** Resolve or explicitly defer A-01 through A-06 and relevant reporting requirements. Each approved rule has an owner, positive and negative examples, and testable expected behavior. Avoid unsupported utility policy claims.
-- **Verification and evidence.** Use `rg -n '^## ' docs/planning/{REQUIREMENTS,BUSINESS_RULES}.md` and walk through the worked bill, safe DELETE and role cases with the student. Save the approval and review notes with the requirements.
-- **Git and status.** `docs: define electricity billing requirements`. Planned, awaiting explicit approval.
+- **Deliverables and academic relevance.** [SRS](SOFTWARE_REQUIREMENTS_SPECIFICATION.md), [business rules](BUSINESS_RULES.md), workflow, roles and scope documents, billing and lifecycle specifications, [acceptance cases](../testing/REQUIREMENTS_ACCEPTANCE_CASES.md), updated traceability and both report drafts. CO1 and report §§1–2.
+- **Risks and acceptance.** Record M0 assumption dispositions and clarify missing inputs, immutable facts, ownership, exact rounding and retry safety. Map cases and avoid unsupported utility policy claims.
+- **Verification and evidence.** Check stable IDs and links, independently reconcile integer and fractional reference amounts, review lifecycle and permissions, and run `git diff --check`. Record actual results in [project status](PROJECT_STATUS.md).
+- **Git and status.** `docs: define electricity billing requirements`. Complete. M2 requires explicit approval.
 
 ## M2 — Conceptual database design and Chen ER diagram
 
-- **Objective and dependency.** Model the approved M1 workflows in a conceptual diagram.
+- **Objective and dependency.** After explicit M2 approval, model the M1 workflows in a conceptual diagram.
 - **Scope and tasks.** Identify key attributes, domain events, participation, weak entities where justified, relationship cardinalities and payment/complaint associations. Retain source diagram files and readable exports. Sketch Level-0 and module boundaries to prepare report Chapter 3.
 - **Deliverables and academic relevance.** `docs/database/chen-er.pdf`, editable source and relationship inventory. CO2 and §§3.3–3.4, 4.1–4.2.
-- **Risks and acceptance.** Walk through consumer ownership, replacement, bill inputs, multiple payments and complaint history. Show valid cardinalities and participation on each relation and use standard Chen notation.
+- **Risks and acceptance.** Walk through consumer ownership, replacement, bill inputs, multiple payments and complaint history. Show valid cardinalities and participation on each relation and use standard Chen notation. Resolve whether to model the reading input roles as separate relationships and document the optional owned complaint link before mapping to relations.
 - **Verification and evidence.** Use `pdfinfo docs/database/chen-er.pdf` plus rendered visual review and RV-02. Capture reviewed relationship walkthrough.
-- **Git and status.** `docs: model VoltLedger domain relationships`. Planned.
+- **Git and status.** `docs: model VoltLedger domain relationships`. Planned, awaiting explicit approval.
 
 ## M3 — Relational schema and normalization
 

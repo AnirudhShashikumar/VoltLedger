@@ -20,6 +20,8 @@ M0 baseline recorded 6 December 2026. “Baseline” means established by facult
 
 ## Confirmation queue
 
+The following M0 questions are historical. The next two sections record the applied M1 decisions and the items still open.
+
 | ID | Gate | Question and working option |
 | --- | --- | --- |
 | A-01 | M1 | Confirm canonical monthly periods, reading-slot uniqueness, local business timezone and closing date. Candidate uses scheduled endpoints and requires both readings. Decide how late, missing or irregular readings affect eligibility. |
@@ -32,3 +34,33 @@ M0 baseline recorded 6 December 2026. “Baseline” means established by facult
 | A-08 | M3/M7 | Choose session storage, expiry and cleanup, deployment assumptions for HTTPS and cookie settings, and the role/consumer ownership mapping. Candidate uses opaque, expiring, server-side sessions that can be revoked. |
 | A-09 | M5 | Approve transaction ownership, isolation, stable lock order and routine or trigger responsibility. Exercise interleavings before approving the design. |
 | A-10 | M1/M12 | Confirm measurable report definitions, including calendar boundaries, eligible bills, treatment of pending payments and performance target. The template’s 2–3 second example is a starting point for a local, fixture-specific target. |
+
+## M1 decisions and M0 assumption dispositions
+
+The user approved M0 and authorized M1 with its proposed operating baseline. The refinements below apply to design work from M2 forward. They state project rules for the academic demonstration. The earlier candidates above remain as decision history.
+
+| ID | Supersedes or resolves | M1 decision, alternative considered and reason |
+| --- | --- | --- |
+| DL-12 | A-01 | Asia/Kolkata calendar and UTC audit times. Start-of-service baseline or previous exact close and last-day measured closing. Issue from next local month with due date +15 local calendar days. Borrowing older readings would combine periods and distort slab charges. BR-CALENDAR-01, BR-BILL-01. |
+| DL-13 | A-02 | Three kWh decimals, up to four rate decimals, exact products, half-up per energy line and exact paise totals. Rounding once on the aggregate would produce totals that can disagree with displayed lines. Preserve the fixed charge on zero use. BR-BILL-02. |
+| DL-14 | A-03 | One academic tariff schedule, immutable once published, with monthly forward-only succession and a bootstrap exception for the earliest supported month. A successor ends the preceding version. This preserves history, removes gaps after bootstrap and keeps selection unique. BR-TARIFF-01, BR-TARIFF-02. |
+| DL-15 | A-04 | One lifetime owner per used meter. First billable activation, replacement and retirement occur at month boundaries. Allow actual late entry and unpinned value correction with audit; keep both input roles of an issued bill immutable. Proration, transfer and rebill add historical complexity and are out of scope. BR-METER-01, BR-METER-02, BR-READING-01, BR-READING-02. |
+| DL-16 | A-05, DL-05 | Use administrator-issued invitations instead of public enrollment. For demonstrated CRUD, delete an unused consumer profile with no operational dependencies. Preserve audit even if the target was eligible for deletion. Separate login disablement from operational deactivation. BR-AUTH-01, BR-RETENTION-01. |
+| DL-17 | A-05 | Adopt OPEN → IN_PROGRESS → RESOLVED → CLOSED and allow an admin or the owner to reopen RESOLVED with a reason. Admin owns progress, resolution and closure. Store one optional owned bill or meter association and avoid encoding the same link twice. BR-COMPLAINT-01, BR-COMPLAINT-02. |
+| DL-18 | A-06, DL-06 | Successful simulated payments are immutable. Use unique references and receipts, derive balance/status, keep overdue independent, serialize payment authority and bind retry identity to account plus token and canonical input. An editable status would duplicate the payment facts. BR-PAYMENT-01, BR-PAYMENT-02. |
+| DL-19 | A-08 partially | Establish enrollment expiry of 24 hours, session inactivity timeout of 30 minutes, absolute timeout of 8 hours, explicit revocation and a secure deployment posture. Session storage and implementation details remain for M3/M7. FR-AUTH-01, FR-AUTH-02, NFR-SEC-01. |
+| DL-20 | A-10 | Use billed month for consumption and issued amounts, posted date for revenue, local as-of date for outstanding/overdue and creation date when filtering complaint status. Measure p95 read interactions against a 3 s local target under the SRS conditions. BR-REPORT-01, NFR-PERF-01. |
+| DL-21 | A-09 partially | Define atomic action boundaries, fresh authorized reads for money writes and repeat-safe outcomes at M1. Let M5 choose actual lock order and isolation so it can prove behavior against the selected schema. NFR-REL-01. |
+
+## Open decisions at M1 close
+
+| Gate | Open item |
+| --- | --- |
+| M2/M3 | Decide how the conceptual model represents opening and closing input roles, invitation and account participation, payment/receipt semantics, complaint's alternative association and audit linkage to deletable records. No physical schema approved yet. |
+| M5 | A-09 technical remainder. Choose exact transaction ownership, lock order, isolation/read strategy, triggering mechanism if any, and bounded retries. Validate reading edits versus issuance/deletion, and concurrent payment/token writes and tariff publication. |
+| M7 | A-08 technical remainder. Select session storage, credential hash implementation, authentication rate-limit policy, deployment cookie configuration and mechanisms for authorized local account recovery. |
+| M11–M13 | Choose final downloadable formats, verify local hardware planning allowances and report targets, and validate backup and restore targets. Any academic performance claim requires measured evidence. |
+| M14 | A-07 and DL-11. Confirm roster, batch, guide and faculty approvals, use of Roman front pagination and treatment of references and appendices in page count. |
+| End of assessment | Confirm project data and backup disposal with the project owner. Preserve financial/audit history and synthetic evidence until the applicable review period is complete. |
+
+No M1 business rule conflicts with a mandatory faculty requirement. The faculty's example registration wording allows adaptation, and the invite-only flow provides registration without public self-enrollment. The constraints on historical deletion preserve the mandatory CRUD demonstration through an eligible unused profile.

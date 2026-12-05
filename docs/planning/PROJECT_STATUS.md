@@ -1,8 +1,9 @@
 # Project status
 
-**Date:** 6 December 2026  
-**M0:** Documentation and context initialization complete.  
-**Next gate:** Explicit authorization for M1, requirement analysis and business rules.
+- **Date** — 6 December 2026
+- **M0** — Documentation and context initialization complete and approved.
+- **M1** — Requirements and business rule documentation complete.
+- **Next gate** — Explicit authorization for M2, conceptual database design.
 
 ## Verified during M0
 
@@ -29,11 +30,11 @@ The initial brief also reports that `caching_sha2_password` is in use, password-
 - [x] Stayed within documentation and read-only verification scope.
 - [x] Stopped at the approval gate for M1.
 
-## Proposed work and open issues
+## M0 baseline and open issues at that milestone
 
 Application scaffolding, schema and migration scripts, runtime accounts, routines, seed data, tests, screens, benchmarks and academic marks remain pending. The [master plan](PROJECT_MASTER_PLAN.md) gives the verification and evidence gate for each milestone.
 
-M1 should resolve the [business assumptions](DECISION_LOG.md#confirmation-queue), beginning with billing periods, tariff cutoffs, money precision, reading corrections, meter lifecycle, safe deletion and payment and complaint rules. Report release requires faculty confirmation of team details, template pagination and end-matter treatment. Implementation gates decide dependency versions and privilege evidence.
+M0 identified [business assumptions](DECISION_LOG.md#confirmation-queue) for M1, including billing periods, tariff cutoffs, money precision, reading corrections, meter lifecycle, safe deletion and payment and complaint rules. Report release requires faculty confirmation of team details, template pagination and end-matter treatment. Implementation gates decide dependency versions and privilege evidence.
 
 ## Git ignore review
 
@@ -52,3 +53,20 @@ The ignore file was reviewed and is unchanged by M0.
 | [Assessment rubric](../references/assessment-rubric.png) | `55eceafd1d0c81eb6b322dc703add5bf80ca054f4f7c4129d4e29a69a59e7eac` |
 | [Report format](../references/dbms-report-format.pdf) | `13585e1bb5824db03a2d22e3196290ba1633a91f11b48f81beef1f589936488f` |
 | [Workbench evidence](../evidence/environment/mysql-workbench-verification.png) | `084b9d2cb7bb911ed26622c69441cd752d91769f364b5cc6c241c688af9528e1` |
+
+## M1 handoff and acceptance
+
+- **Authorization** — The user's M1 brief approved M0 and authorized requirements and business rules only.
+- **Entry worktree** — Clean on `main` at `03af51e`, one commit ahead of the local `origin/main` tracking ref.
+- **Next gate** — Explicit approval for M2, conceptual database design and Chen notation.
+
+- [x] Reviewed the existing planning baseline and original faculty sources.
+- [x] Established 17 functional requirements, 11 non-functional requirements, 17 business-rule entries, 16 use cases and 35 planned acceptance scenarios.
+- [x] Linked all 12 mandatory academic obligations to the contract or their later evidence gates. Drafted Chapters 1 and 2 under the exact faculty template headings.
+- [x] Checked 96 unique requirement, business rule, workflow and acceptance IDs and 131 local links. Reviewed authorization, complaint transitions and deletion rules, and recorded M0 assumption dispositions.
+- [x] Independently checked 14 supplied integer totals, eight illustrative fractional totals and one configurable two-line rounding case. These are reference arithmetic checks. Product test execution and measurements remain pending.
+- [x] Verified original reference fingerprints, checked the documentation diff and confirmed M1 introduced no application code, schema, migrations or database actions. No M1 commit or push was run.
+
+**Contract:** [SRS](SOFTWARE_REQUIREMENTS_SPECIFICATION.md), [business rules](BUSINESS_RULES.md), [permissions](ROLE_PERMISSION_MATRIX.md), [use cases](USE_CASE_SPECIFICATION.md), [scope](SCOPE_AND_LIMITATIONS.md), [billing](../database/BILLING_SPECIFICATION.md), [data lifecycle](../database/DATA_LIFECYCLE_POLICY.md), [acceptance cases](../testing/REQUIREMENTS_ACCEPTANCE_CASES.md), [Chapter 1](../academic/CHAPTER_01_INTRODUCTION.md) and [Chapter 2](../academic/CHAPTER_02_REQUIREMENT_SPECIFICATION.md).
+
+M2 should model the contract with conceptual cardinalities and participation for ownership, baseline and closing inputs, tariff version applicability, charges, payments, receipts, and complaint events. Keep physical design and enforcement choices for later milestones. [Open technical and academic decisions](DECISION_LOG.md#open-decisions-at-m1-close).
