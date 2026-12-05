@@ -1,0 +1,22 @@
+# Risk register
+
+All entries are open at the M0 baseline. Likelihood and impact are planning judgments. H means high and M means medium. At each gate review the trigger, update the owner’s action and close the risk only when evidence demonstrates the mitigation.
+
+| ID | Risk and trigger | Likelihood / impact | Mitigation, owner and gate | Closure evidence |
+| --- | --- | --- | --- | --- |
+| R-01 | Faculty rubric missed because UI work displaces SQL, ER, normalization or documentation. | M / H | Student reviews CO mappings before each authorized milestone and protects the M12/M14 evidence work. | CO1–CO5 rows link review or executed artifacts. |
+| R-02 | Decimal or boundary errors from floating point, premature rounding or incorrect progressive rates. | H / H | Billing owner approves scales and rounding in M1 and verifies zero, boundaries and fractional totals in M5. | DB01–DB04. |
+| R-03 | Incorrect bill from missing, repeated, backdated, decreasing or replaced readings. | H / H | Requirements owner resolves A-01/A-04 in M1. Database owner enforces chronology, endpoint integrity and duplicate guards by M5. | DB05–DB09. |
+| R-04 | Tariff edit or overlap rewrites history or makes rate selection ambiguous. | H / H | Use immutable applied versions, controlled publication and tariff timeline tests. Database owner, M3/M5. | DB10–DB12. |
+| R-05 | Races produce duplicate bills, overpayments or incomplete writes. | H / H | Database owner defines stable lock order and one transaction owner. Test two independent connections, retries and forced rollback in M5/M6. | DB13–DB18. |
+| R-06 | Data model carries redundant totals or loses ownership and reading provenance. | M / H | Schema owner tests candidate keys and functional dependencies and justifies persisted bill facts. Resolve lifecycle rules before logical design, M1–M3. | RV-03 and reviewed bill lineage. |
+| R-07 | Unsafe delete weakens history, or an archive-only demo fails the CRUD requirement. | M / H | Approve a real dependency-free DELETE and a blocked referenced-record case. Admin workflow owner, M1/M9. | DB19, IT07, UI03. |
+| R-08 | Runtime credentials, private data or raw SQL errors leak through config, logs, snapshots or artifacts. | M / H | Separate accounts, review grants and secret patterns and redact evidence copies. Backend owner, M4/M7/M13. | RV-05, IT08–IT10 and release file review. |
+| R-09 | Consumer sees another consumer’s records through alternate IDs, receipts, reports or download routes. | M / H | Role and owner enforcement at server services and route entry points. Backend owner, M7–M13. | IT05–IT06 and UI05. |
+| R-10 | Complaint status and history diverge or expose staff-only notes. | M / H | Approve visibility and transition rules in M1. Assign history to one writer within the transaction, M5/M10. | DB20, IT11 and UI04. |
+| R-11 | Seed statistics disagree or aggregates multiply sums on bill and payment joins. | M / H | Fix seed and dates, reconcile 60 × 13 readings and 60 × 12 bills as targets, and reconcile aggregates against manually computed fixtures. Database/report owners, M6/M11. | Seed reconciliation and IT04. |
+| R-12 | A small fixture gives misleading optimization evidence. | H / M | SQL owner records row counts, plans, cardinality assumptions and comparable before/after conditions. Use isolated scaled synthetic data only when useful, M12. | Q15 execution notes and plan outputs. |
+| R-13 | Scope outgrows a third-semester project or dependency changes disrupt work. | H / M | Student prioritizes core relational workflow and pins versions at M7/M8. Keep advanced UI beyond the core demonstration path. | Working core demo by M10 and reproducible build by M13. |
+| R-14 | Report front matter, page count or signatures delay submission. | M / H | Report owner confirms A-07, applies written numbering and checks the rendered final packet. Reserve time before M14/M15. | RV-01 and authorized faculty confirmations. |
+| R-15 | Screenshots or reported test results cannot be tied to a run. | M / H | QA owner records commands, versions, fixture and actual output. Reproduce the demo with reviewed evidence by M13–M15. | Verification manifest and demo rehearsal log. |
+| R-16 | Overbroad routine definer grants or assumptions about rollbacks leave inconsistent state. | M / H | Review routine security mode and grants, distinguish DDL implicit commits from DML transactions, and document recovery steps. Database owner, M4/M5. | Grant review, migration rehearsal and DB16. |
