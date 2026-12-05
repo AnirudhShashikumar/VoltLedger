@@ -46,3 +46,19 @@ temp/
 # Private database backups
 *.sql.gz
 database/backups/
+
+# MySQL credentials
+.my.cnf
+.mylogin.cnf
+
+# Private certificates
+*.p12
+*.pfx
+
+# Private database exports
+*.sql.zip
+database/dump.sql
+database/exports/
+
+# Private academic submission artifacts
+docs/private/

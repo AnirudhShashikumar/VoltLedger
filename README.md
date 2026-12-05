@@ -9,7 +9,7 @@ Academic DBMS mini project for **Database Management Systems (1BCS303)**, Third 
 
 M0 is the documentation baseline. The repository contains the original references, a prior MySQL Workbench screenshot and the project planning documents. Application setup and business-rule approval start in later authorized milestones. See the [verified status and next gate](docs/planning/PROJECT_STATUS.md).
 
-The planned workflow starts with a consumer and a meter, records cumulative readings, calculates consumption and progressive slab charges, records payments and preserves complaint history. Administrators manage operations and reporting. Consumers view their own meter, bills, benefits of slab breakdowns, receipts and complaints. All payments in the project are simulations or academic records.
+The planned workflow starts with a consumer and a meter, records cumulative readings, calculates consumption and progressive slab charges, records payments and preserves complaint history. Administrators manage operations and reporting. Consumers view their own meters, bills with itemized slab charges, receipts and complaints. All payments in the project are simulations or academic records.
 
 ## Start here
 
