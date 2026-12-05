@@ -32,7 +32,7 @@ Use **Electricity Bill Management System** as the academic title and **VoltLedge
 
 ## Chapter and end-matter plan
 
-M1 produced report-ready text with the prescribed headings in [Chapter 1 Introduction](CHAPTER_01_INTRODUCTION.md) and [Chapter 2 Requirement Specification](CHAPTER_02_REQUIREMENT_SPECIFICATION.md). Integrate the drafts into the formatted report at M14 and update with verified outcomes only when available.
+M1 produced report-ready text with the prescribed headings in [Chapter 1 Introduction](CHAPTER_01_INTRODUCTION.md) and [Chapter 2 Requirement Specification](CHAPTER_02_REQUIREMENT_SPECIFICATION.md). M2 adds the [Chapter 4 conceptual draft](CHAPTER_04_CONCEPTUAL_DESIGN.md) for §§4.1–4.2 and an overview for Fig. 4.1. Keep the [complete diagram](../database/diagrams/voltledger-chen-complete.svg) available for evidence. M3 adds the [consolidated Chapter 4](CHAPTER_04_DATABASE_DESIGN.md) with Fig. 4.2, full dictionary tables and the worked normalization example. Preserve the original M2 draft. Integrate the chapters into the final report at M14 and add database execution evidence only after authorized verification.
 
 | Report section | PDF pages | VoltLedger content and inputs |
 | --- | --- | --- |

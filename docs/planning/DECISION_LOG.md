@@ -64,3 +64,33 @@ The user approved M0 and authorized M1 with its proposed operating baseline. The
 | End of assessment | Confirm project data and backup disposal with the project owner. Preserve financial/audit history and synthetic evidence until the applicable review period is complete. |
 
 No M1 business rule conflicts with a mandatory faculty requirement. The faculty's example registration wording allows adaptation, and the invite-only flow provides registration without public self-enrollment. The constraints on historical deletion preserve the mandatory CRUD demonstration through an eligible unused profile.
+
+## M2 conceptual decisions
+
+M0 and M1 approval authorized M2. The M1 business baseline remains in effect. These decisions make identity and data semantics explicit and leave physical enforcement for later milestones.
+
+| ID | Decision | Rationale and later review |
+| --- | --- | --- |
+| DL-22 | Include 11 core types and 2 supporting security types. Model METER_READING, TARIFF_SLAB, BILL_ITEM and COMPLAINT_EVENT as weak using owner plus discriminator. | Each dependent identifier needs its owner. M3 must preserve the contextual keys even if it chooses technical identifiers. |
+| DL-23 | Persist ENROLLMENT_INVITATION with subject, issuer and optional redeemed account. Keep account access separate from consumer operational state. Defer session storage. | A profile can predate enrollment and retain business history after account disablement. M7 will choose secure token/session mechanisms. No behavior change to invited enrollment. |
+| DL-24 | Draft meters require their one owner. Keep a discriminator for baseline/closing and a recursive optional predecessor/successor link. | M1 already assigned one lifetime owner and required boundary replacements. Both readings have the same capture semantics. M3 reviews keys and M5 confirms pinning, chronological checks and boundary operations. |
+| DL-25 | Use separate mandatory opening and closing relationships per issued bill with at most one bill per reading in each role. | The same closing can perform both distinct roles in adjacent bills. Same-meter and applicable-month guards remain nonlocal. |
+| DL-26 | Retain immutable bill total, posted quantities and line amounts. Derive applicable energy rate from the referenced immutable slab; fixed line has no slab. Derive tariff end from next publication. | This supplies the M1 display and reconciliation without cloning immutable slab rates per line or editing past boundaries. M3 must document historical facts and dependencies. |
+| DL-27 | Receipt reference and actor/token are alternate PAYMENT identities. Complaint events preserve ordered transitions. Audit event uses safe historical target descriptor and enduring actor. | Successful retry needs one original payment/receipt; workflow history and target deletion remain explainable without polymorphic target linkage. M5 will choose serialized posting and event enforcement. |
+| DL-28 | Render the complete Chen model as coordinated relationship panels and an attribute atlas with repeated entity labels. Use a simplified report overview. | Keeps each role inspectable at useful scale without combining conceptual and relational views. Full SVG is the authority for diagram review. |
+
+Open design work remains M3 relation mapping and FD analysis, M5 transactional guards and M7 authentication storage. The report-format questions from M1 remain for M14. There were no approved M1 business-rule changes in M2.
+
+## M3 relational decisions
+
+| ID | Decision and rationale | Verification or later gate |
+| --- | --- | --- |
+| DL-29 | Close the conditional M2 review. Visual and structural checks confirmed all 13 entity types, 22 links and both bill reading roles. The simplified overview remains explicitly labelled. No Chen edits were necessary. | RV-02 reinspection recorded in the relational mapping. |
+| DL-30 | Use 13 relations with 21 simple FKs. Preserve business references and contextual reading/slab alternate keys around numeric internal IDs. Keep composite PKs for bill items and complaint events. | M4 declarative metadata and negative slot tests. |
+| DL-31 | Enforce scoped uniqueness for baseline, fixed line, published effective month and redeemed invitation with functional indexes. Keep all reading slot parts required. Use separate mandatory unique reading references per bill role. | M4 verify conditional NULL behavior and combined CHECK/FK metadata. |
+| DL-32 | Use 3 alternative complaint subject anchors and derive the owning profile from contextual records. Derive invitation redemption result from its subject and the unique enrolled account. Role derives from presence of that immutable account link. | M5/M7 atomically validate owner and actor against input; no user-visible policy change. |
+| DL-33 | Preserve assigned due date and derive issue date using the fixed 15-day rule. Validate actual capture date then derive it from the exact accepted slot. Derive immutable previous complaint state from contiguous events, line kind from slab presence, expiry from issued_at, and fixed method/currency from the release contract. | These are storage refinements to M1/M2, not new behavior. A future due-date policy requires preserving prior issue dates explicitly. |
+| DL-34 | Keep immutable posted bill total and each posted line amount. Reconstruct allocated units from immutable observations and slab bounds, avoiding slab/units → posted amount on energy lines. Use wide exact decimal arithmetic. Avoid copied meter/tariff/owner fields for composite-FK enforcement; guard same-meter/same-tariff and period checks in transactions. | M5 test invalid references, overpayment, aggregate reconciliation and rollback. |
+| DL-35 | Use immediate restrictive FK defaults and explicit eligible deletions. Keep actor links, not live audit-target links. M4 verifies FK/CHECK coexistence and accounts/grants. | M4/M5/M7. No credentials, databases or migrations introduced in M3. |
+
+M4 must verify proposed syntax and catalogue metadata on the recorded server. M5 owns transactional correctness and lock/isolation choices. M7 owns credential and session configuration. M12 owns measured physical index decisions.

@@ -20,29 +20,30 @@ Each checkpoint below is a proposed Git message. Commit and push require permiss
 - **Deliverables and academic relevance.** [SRS](SOFTWARE_REQUIREMENTS_SPECIFICATION.md), [business rules](BUSINESS_RULES.md), workflow, roles and scope documents, billing and lifecycle specifications, [acceptance cases](../testing/REQUIREMENTS_ACCEPTANCE_CASES.md), updated traceability and both report drafts. CO1 and report §§1–2.
 - **Risks and acceptance.** Record M0 assumption dispositions and clarify missing inputs, immutable facts, ownership, exact rounding and retry safety. Map cases and avoid unsupported utility policy claims.
 - **Verification and evidence.** Check stable IDs and links, independently reconcile integer and fractional reference amounts, review lifecycle and permissions, and run `git diff --check`. Record actual results in [project status](PROJECT_STATUS.md).
-- **Git and status.** `docs: define electricity billing requirements`. Complete. M2 requires explicit approval.
+- **Git and status.** `docs: define electricity billing requirements`. Complete and approved.
 
 ## M2 — Conceptual database design and Chen ER diagram
 
-- **Objective and dependency.** After explicit M2 approval, model the M1 workflows in a conceptual diagram.
-- **Scope and tasks.** Identify key attributes, domain events, participation, weak entities where justified, relationship cardinalities and payment/complaint associations. Retain source diagram files and readable exports. Sketch Level-0 and module boundaries to prepare report Chapter 3.
-- **Deliverables and academic relevance.** `docs/database/chen-er.pdf`, editable source and relationship inventory. CO2 and §§3.3–3.4, 4.1–4.2.
-- **Risks and acceptance.** Walk through consumer ownership, replacement, bill inputs, multiple payments and complaint history. Show valid cardinalities and participation on each relation and use standard Chen notation. Resolve whether to model the reading input roles as separate relationships and document the optional owned complaint link before mapping to relations.
-- **Verification and evidence.** Use `pdfinfo docs/database/chen-er.pdf` plus rendered visual review and RV-02. Capture reviewed relationship walkthrough.
-- **Git and status.** `docs: model VoltLedger domain relationships`. Planned, awaiting explicit approval.
+- **Objective and dependency.** M0 and M1 approval authorized M2 to model the M1 workflows in Chen notation.
+- **Scope and tasks.** Identify key attributes, domain events, participation, justified weak entities, relationship bounds and payment/complaint associations. Preserve vector source and exports. System architecture and module diagrams remain separate report work.
+- **Deliverables and academic relevance.** [Complete Chen SVG](../database/diagrams/voltledger-chen-complete.svg), report overview, subsystem diagrams, source and PNGs; [conceptual catalogues](../database/CONCEPTUAL_DATA_MODEL.md), [validation](../database/CONCEPTUAL_MODEL_VALIDATION.md) and [Chapter 4 conceptual draft](../academic/CHAPTER_04_CONCEPTUAL_DESIGN.md). CO2 and §§4.1–4.2.
+- **Risks and acceptance.** Walk through consumer ownership, replacement, bill inputs, multiple payments and complaint history. Show valid cardinalities and participation on each relation and use standard Chen notation. Review separate reading input roles, check the conditional participation rules and verify the optional exclusive owned complaint link.
+- **Verification and evidence.** Run `python3 docs/database/diagrams/render_chen.py` and `git diff --check`; inspect rendered diagrams and complete RV-02 with the scenario walkthrough.
+- **Git and status.** `docs: model VoltLedger domain relationships`. Complete. Conditional M2 review was closed in the M3 gate with no diagram correction.
 
 ## M3 — Relational schema and normalization
 
-- **Objective and dependency.** Map the approved M2 model to relations and prove normalization with M1 rules.
-- **Scope and tasks.** Identify candidate keys and functional dependencies, decompose a billing record through 3NF, assess each relation and document delete behavior and supported history. Compare constraints and procedure-owned cross-row checks.
-- **Deliverables and academic relevance.** `docs/database/relational-schema.pdf`, editable source, `NORMALIZATION.md` and `DATA_DICTIONARY.md` under `docs/database/`. CO4 and §§4.3–4.5.
+- **Objective and dependency.** The approved M3 brief authorized mapping the M2 model and proving normalization under the M1 rules.
+- **Scope and tasks.** Identify candidate keys and functional dependencies, decompose a billing record through 3NF, assess each relation and document referential actions, index candidates and cross-row enforcement.
+- **Deliverables and academic relevance.** [Logical schema](../database/RELATIONAL_SCHEMA.md), [complete vector schema](../database/diagrams/voltledger-relational-complete.svg), data dictionary, FD and normalization proofs, integrity, [Chapter 4](../academic/CHAPTER_04_DATABASE_DESIGN.md), and [M4 plan](../database/SCHEMA_IMPLEMENTATION_PLAN.md). CO4 and §§4.3–4.5.
 - **Risks and acceptance.** At least six related tables, documented PKs/FKs, 3NF analysis for each approved relation and honest justification for retained historical facts. Explain assignment and tariff preservation, deletion and all gaps in declarative enforcement.
-- **Verification and evidence.** Use `pdfinfo docs/database/relational-schema.pdf` and `rg -n '1NF|2NF|3NF' docs/database/NORMALIZATION.md`; perform RV-03 on schema and dictionary.
-- **Git and status.** `docs: normalize VoltLedger relational schema`. Planned.
+- **Verification and evidence.** Regenerate the SVG with the documented renderer, inspect exports, run logical FD and scenario review, and check repository whitespace. RV-03 is a logical evidence gate.
+- **Git and status.** Suggested docs: normalize VoltLedger relational schema. Complete. M4 requires explicit approval.
+
 
 ## M4 — Physical MySQL database implementation
 
-- **Objective and dependency.** Implement approved M3 DDL on MySQL using the existing local runtime.
+- **Objective and dependency.** After explicit M4 approval, translate the M3 logical design to MySQL DDL using the existing local runtime.
 - **Scope and tasks.** Prepare versioned migrations, grants and a data lifecycle for isolated development and testing. Implement PK/FK/UNIQUE/CHECK/defaults and initial workload indexes. Document migration order, repeat behavior, recovery and DDL implicit commits.
 - **Deliverables and academic relevance.** Migration SQL, an authorized local migration runner, setup notes and executed constraints/grants evidence. CO4 and §§4.5, 5.1, 5.3.
 - **Risks and acceptance.** Review target and account before execution. Successfully create a fresh isolated schema and verify constraints and grants. Record behavior on repeat or interrupted migration.

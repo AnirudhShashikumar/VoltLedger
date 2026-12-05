@@ -2,8 +2,10 @@
 
 - **Date** — 6 December 2026
 - **M0** — Documentation and context initialization complete and approved.
-- **M1** — Requirements and business rule documentation complete.
-- **Next gate** — Explicit authorization for M2, conceptual database design.
+- **M1** — Requirements and business rule documentation complete and approved.
+- **M2** — Conceptual design and Chen model verification complete.
+- **M3** — Logical relational design and normalization complete.
+- **Next gate** — Explicit authorization for M4, physical MySQL implementation.
 
 ## Verified during M0
 
@@ -58,7 +60,7 @@ The ignore file was reviewed and is unchanged by M0.
 
 - **Authorization** — The user's M1 brief approved M0 and authorized requirements and business rules only.
 - **Entry worktree** — Clean on `main` at `03af51e`, one commit ahead of the local `origin/main` tracking ref.
-- **Next gate** — Explicit approval for M2, conceptual database design and Chen notation.
+- **Handoff** — The later user brief approved M1 and authorized M2.
 
 - [x] Reviewed the existing planning baseline and original faculty sources.
 - [x] Established 17 functional requirements, 11 non-functional requirements, 17 business-rule entries, 16 use cases and 35 planned acceptance scenarios.
@@ -70,3 +72,34 @@ The ignore file was reviewed and is unchanged by M0.
 **Contract:** [SRS](SOFTWARE_REQUIREMENTS_SPECIFICATION.md), [business rules](BUSINESS_RULES.md), [permissions](ROLE_PERMISSION_MATRIX.md), [use cases](USE_CASE_SPECIFICATION.md), [scope](SCOPE_AND_LIMITATIONS.md), [billing](../database/BILLING_SPECIFICATION.md), [data lifecycle](../database/DATA_LIFECYCLE_POLICY.md), [acceptance cases](../testing/REQUIREMENTS_ACCEPTANCE_CASES.md), [Chapter 1](../academic/CHAPTER_01_INTRODUCTION.md) and [Chapter 2](../academic/CHAPTER_02_REQUIREMENT_SPECIFICATION.md).
 
 M2 should model the contract with conceptual cardinalities and participation for ownership, baseline and closing inputs, tariff version applicability, charges, payments, receipts, and complaint events. Keep physical design and enforcement choices for later milestones. [Open technical and academic decisions](DECISION_LOG.md#open-decisions-at-m1-close).
+
+## M2 handoff and acceptance
+
+- **Authorization** — The user approved M0 and M1 and authorized conceptual database design only.
+- **Entry worktree** — Clean on local `main` at `9b85968`, with the local `origin/main` tracking ref at the same commit.
+- **Model** — 13 entities (nine strong, four weak), including two supporting security entities, 22 named relationships and 22 nonlocal constraints.
+- **Next gate** — Explicit approval for M3. Begin with entity, weak identifier and relationship mapping. Validate conceptual candidate keys and derive functional dependencies before normalization. Treat conditional participation, optional exclusive complaint context, historical descriptors and issued monetary facts explicitly.
+
+### M2 quality gate
+
+- [x] Reviewed original faculty references and the approved M1 requirements. Traced persistent requirements to justified conceptual types.
+- [x] Verified chosen identifiers, both bounds at each relationship, four identifying relationships, separate opening and closing roles, tariff and line provenance, payment authority and complaint ownership.
+- [x] Completed 23 conceptual walkthroughs and reviewed conditional constraints. Database and application execution remain pending.
+- [x] Regenerated six Chen SVGs and two PNG exports. Inspected the four relationship panels, report-scale overview and all attribute panels for readability.
+- [x] Verified 195 local links, five source fingerprints and clean documentation whitespace checks. All 96 M1 requirement, business rule, use case and acceptance IDs are represented in traceability. No commit or push was run.
+
+The [model](../database/CONCEPTUAL_DATA_MODEL.md), [complete Chen diagram](../database/diagrams/voltledger-chen-complete.svg), [conceptual validation](../database/CONCEPTUAL_MODEL_VALIDATION.md) and [Chapter 4 draft](../academic/CHAPTER_04_CONCEPTUAL_DESIGN.md) are available for review. [M2 design decisions](DECISION_LOG.md#m2-conceptual-decisions) record explicit refinements to how M1 facts are represented; the approved M1 operations remain the same.
+
+## M3 acceptance and M4 handoff
+
+- **Authorization** — M0/M1 approved, conditional M2 review closed in M3, and M3 authorized for logical design only.
+- **Entry worktree** — main at 9b85968, with M2 artifacts present as existing working-tree changes. Those conceptual artifacts remain intact.
+- **Outcome** — 13 relations, 88 proposed columns, 30 unconditional candidate keys, 21 proposed FK definitions, all 22 conceptual relationships mapped, and all 22 conceptual constraints assigned enforcement and a later verification gate.
+- **Next gate** — Explicit approval for M4. Follow the [implementation sequence](../database/SCHEMA_IMPLEMENTATION_PLAN.md), starting with isolated privileges and capability checks for functional UQ, CHECK and FK metadata.
+
+- [x] Reinspected all 13 Chen entity maps, 22 relationships, 22 constraints and 23 M2 scenarios. Both input roles and the labelled overview checked. No conceptual diagram corrections were necessary.
+- [x] Assessed all base relations through 3NF under the documented FD basis and evaluated BCNF. Reviewed the worked UNF-to-3NF split and atomically scoped invariants.
+- [x] Walked through 32 logical scenarios. Checked key membership, optional branch shapes, historical retention, exact decimal capacity and due-date arithmetic offline.
+- [x] Verified relational SVG/PNG exports and editable source, Chapter 4, five source fingerprints, 265 local documentation links and whitespace. No application implementation, database execution, commit or push occurred.
+
+See [logical schema](../database/RELATIONAL_SCHEMA.md), [relational validation](../database/RELATIONAL_MODEL_VALIDATION.md), [Chapter 4 draft](../academic/CHAPTER_04_DATABASE_DESIGN.md) and [M3 design decisions](DECISION_LOG.md#m3-relational-decisions).

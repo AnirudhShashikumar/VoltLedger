@@ -1,6 +1,6 @@
 # Architecture overview
 
-**Design state:** M1 business rules are established. The proposed technical architecture, conceptual model, logical design and dependency versions remain subject to their later milestones.
+**Design state:** M1 business rules, the M2 conceptual model and the M3 logical schema are established. Physical DDL, runtime enforcement and dependency versions remain subject to later approvals.
 
 ## System boundaries
 
@@ -32,9 +32,11 @@ Baseline demo scope is the dependency-safe CRUD flow, reading-to-bill calculatio
 - Keep a uniqueness backstop for issued meter-month. Serialize payment postings and request identity checks, then use the fresh authoritative balance. Review the chosen isolation level, visibility after waiting and safe retries in M5. See [payment and tariff rules](../planning/BUSINESS_RULES.md).
 - Validate each complaint transition against its expected current state. Append the event with actor, instant and allowed note in the same atomic operation. Use the [complaint lifecycle](../planning/BUSINESS_RULES.md#complaint-lifecycle) for permitted actors and edges.
 
-## Data model questions for M2 and M3
+## Conceptual and logical data model
 
-The twelve candidates from the brief are `users`, `consumers`, `meters`, `meter_readings`, `tariffs`, `tariff_slabs`, `bills`, `bill_items`, `payments`, `complaints`, `complaint_history`, and `audit_logs`. Derive the actual table set from approved requirements. Evaluate account-to-consumer participation, whether server-side sessions need a separate relation, how to represent fixed lifetime meter ownership and protected historical input roles, and where payment idempotency belongs. Identify natural candidate keys in addition to surrogate IDs. Compare immutable historical facts and derived balances to duplicated source attributes. Show dependency preservation and lossless decompositions where applicable. Review restrictive deletion for posted records and a genuine permitted DELETE for controlled CRUD.
+The [M2 conceptual model](../database/CONCEPTUAL_DATA_MODEL.md) contains 13 entity types and 22 named relationships. It separates opening and closing input roles, preserves exact published tariff and bill line provenance and treats a receipt as an immutable payment reference and projection. A consumer may exist before enrollment and retaining an actor account supports access revocation without erasing history. The [conceptual constraint catalogue](../database/CONCEPTUAL_CONSTRAINTS.md) identifies conditions outside local relationship cardinalities.
+
+The [M3 schema](../database/RELATIONAL_SCHEMA.md) selects 13 relations, preserves contextual keys and separates structural FK paths from cross-record rules. See the [M4 plan](../database/SCHEMA_IMPLEMENTATION_PLAN.md) for creation order, privileges and verification. Session storage and technical diagnostics remain downstream choices.
 
 ## Routines, integrity and reporting
 

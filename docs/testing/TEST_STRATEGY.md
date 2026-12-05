@@ -73,6 +73,8 @@ Fixture examples use a valid meter and an authenticated administrator, two diffe
 
 ## Review and release gates
 
+M2 executed the RV-02 conceptual review. The [scenario walkthrough](../database/CONCEPTUAL_MODEL_VALIDATION.md) and [Chen exports](../database/ER_DIAGRAM_GUIDE.md) record the scope and evidence. M3 completed RV-03 as a logical assessment with a [32-scenario relational walkthrough](../database/RELATIONAL_MODEL_VALIDATION.md) and an [FD assessment](../database/FUNCTIONAL_DEPENDENCIES.md). The cases linked from those reviews remain pending database/application execution.
+
 | ID | Verification | Acceptance |
 | --- | --- | --- |
 | RV-01 | Cross-check faculty report checklist, render every page, inspect front matter and update TOC. | Exact template rules met or faculty-approved variance recorded. |
