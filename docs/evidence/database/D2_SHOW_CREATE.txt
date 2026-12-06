@@ -1,0 +1,231 @@
+*************************** 1. row ***************************
+       Table: consumers
+Create Table: CREATE TABLE `consumers` (
+  `consumer_id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `consumer_ref` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin NOT NULL,
+  `display_name` varchar(120) NOT NULL,
+  `contact_phone` varchar(25) DEFAULT NULL,
+  `operational_state` varchar(11) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin NOT NULL DEFAULT 'ACTIVE',
+  PRIMARY KEY (`consumer_id`),
+  UNIQUE KEY `uq_consumers_ref` (`consumer_ref`),
+  CONSTRAINT `ck_consumers_identity` CHECK (((char_length(trim(`consumer_ref`)) > 0) and (`consumer_ref` = trim(`consumer_ref`)) and (char_length(trim(`display_name`)) > 0) and (`display_name` = trim(`display_name`)))),
+  CONSTRAINT `ck_consumers_state` CHECK ((`operational_state` in (_utf8mb4'ACTIVE',_utf8mb4'DEACTIVATED')))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+*************************** 1. row ***************************
+       Table: user_accounts
+Create Table: CREATE TABLE `user_accounts` (
+  `account_id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `account_ref` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin NOT NULL,
+  `login_email` varchar(254) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin NOT NULL,
+  `credential_verifier` varbinary(255) NOT NULL,
+  `consumer_id` bigint unsigned DEFAULT NULL,
+  `access_state` varchar(8) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin NOT NULL DEFAULT 'ENABLED',
+  PRIMARY KEY (`account_id`),
+  UNIQUE KEY `uq_accounts_ref` (`account_ref`),
+  UNIQUE KEY `uq_accounts_login` (`login_email`),
+  UNIQUE KEY `uq_accounts_consumer` (`consumer_id`),
+  CONSTRAINT `fk_accounts_consumer` FOREIGN KEY (`consumer_id`) REFERENCES `consumers` (`consumer_id`),
+  CONSTRAINT `ck_accounts_identity` CHECK (((char_length(trim(`account_ref`)) > 0) and (`account_ref` = trim(`account_ref`)) and (char_length(trim(`login_email`)) > 0) and (`login_email` = trim(`login_email`)) and (length(`credential_verifier`) > 0))),
+  CONSTRAINT `ck_accounts_state` CHECK ((`access_state` in (_utf8mb4'ENABLED',_utf8mb4'DISABLED')))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+*************************** 1. row ***************************
+       Table: enrollment_invitations
+Create Table: CREATE TABLE `enrollment_invitations` (
+  `invitation_id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `invitation_ref` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin NOT NULL,
+  `consumer_id` bigint unsigned NOT NULL,
+  `issuer_account_id` bigint unsigned NOT NULL,
+  `intended_login_email` varchar(254) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin NOT NULL,
+  `token_verifier` binary(32) DEFAULT NULL,
+  `issued_at` datetime(6) NOT NULL,
+  `revoked_at` datetime(6) DEFAULT NULL,
+  `redeemed_at` datetime(6) DEFAULT NULL,
+  PRIMARY KEY (`invitation_id`),
+  UNIQUE KEY `uq_invites_ref` (`invitation_ref`),
+  UNIQUE KEY `uq_invites_verifier` (`token_verifier`),
+  UNIQUE KEY `uq_invites_redeemed_consumer` ((if((`redeemed_at` is not null),`consumer_id`,NULL))),
+  KEY `ix_invites_consumer_issued` (`consumer_id`,`issued_at`),
+  KEY `ix_invites_issuer` (`issuer_account_id`),
+  CONSTRAINT `fk_invites_consumer` FOREIGN KEY (`consumer_id`) REFERENCES `consumers` (`consumer_id`),
+  CONSTRAINT `fk_invites_issuer` FOREIGN KEY (`issuer_account_id`) REFERENCES `user_accounts` (`account_id`),
+  CONSTRAINT `ck_invites_outcome` CHECK ((((`revoked_at` is null) or (`redeemed_at` is null)) and ((`revoked_at` is null) or (`revoked_at` >= `issued_at`)) and ((`redeemed_at` is null) or ((`redeemed_at` >= `issued_at`) and (`redeemed_at` < (`issued_at` + interval 24 hour))))))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+*************************** 1. row ***************************
+       Table: meters
+Create Table: CREATE TABLE `meters` (
+  `meter_id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `serial_number` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin NOT NULL,
+  `consumer_id` bigint unsigned NOT NULL,
+  `predecessor_meter_id` bigint unsigned DEFAULT NULL,
+  `commissioned_from` date DEFAULT NULL,
+  `retired_on` date DEFAULT NULL,
+  PRIMARY KEY (`meter_id`),
+  UNIQUE KEY `uq_meters_serial` (`serial_number`),
+  UNIQUE KEY `uq_meters_predecessor` (`predecessor_meter_id`),
+  KEY `ix_meters_consumer` (`consumer_id`),
+  CONSTRAINT `fk_meters_consumer` FOREIGN KEY (`consumer_id`) REFERENCES `consumers` (`consumer_id`),
+  CONSTRAINT `fk_meters_predecessor` FOREIGN KEY (`predecessor_meter_id`) REFERENCES `meters` (`meter_id`),
+  CONSTRAINT `ck_meters_service_dates` CHECK ((((`commissioned_from` is null) and (`retired_on` is null) and (`predecessor_meter_id` is null)) or ((`commissioned_from` is not null) and (dayofmonth(`commissioned_from`) = 1) and ((`retired_on` is null) or ((dayofmonth(`retired_on`) = 1) and (`retired_on` > `commissioned_from`))))))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+*************************** 1. row ***************************
+       Table: meter_readings
+Create Table: CREATE TABLE `meter_readings` (
+  `reading_id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `meter_id` bigint unsigned NOT NULL,
+  `slot_month` date NOT NULL,
+  `reading_kind` varchar(8) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin NOT NULL,
+  `cumulative_kwh` decimal(12,3) NOT NULL,
+  `recorded_at` datetime(6) NOT NULL,
+  PRIMARY KEY (`reading_id`),
+  UNIQUE KEY `uq_readings_slot` (`meter_id`,`slot_month`,`reading_kind`),
+  UNIQUE KEY `uq_readings_baseline` ((if((`reading_kind` = _utf8mb4'BASELINE'),`meter_id`,NULL))),
+  CONSTRAINT `fk_readings_meter` FOREIGN KEY (`meter_id`) REFERENCES `meters` (`meter_id`),
+  CONSTRAINT `ck_readings_nonnegative` CHECK ((`cumulative_kwh` >= 0)),
+  CONSTRAINT `ck_readings_slot` CHECK (((`reading_kind` in (_utf8mb4'BASELINE',_utf8mb4'CLOSING')) and (dayofmonth(`slot_month`) = 1)))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+*************************** 1. row ***************************
+       Table: tariff_versions
+Create Table: CREATE TABLE `tariff_versions` (
+  `tariff_version_id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `version_ref` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin NOT NULL,
+  `version_name` varchar(120) NOT NULL,
+  `effective_month` date DEFAULT NULL,
+  `configured_fixed_inr` decimal(12,2) DEFAULT NULL,
+  `published_at` datetime(6) DEFAULT NULL,
+  PRIMARY KEY (`tariff_version_id`),
+  UNIQUE KEY `uq_tariff_versions_ref` (`version_ref`),
+  UNIQUE KEY `uq_tariff_versions_published_month` ((if((`published_at` is not null),`effective_month`,NULL))),
+  CONSTRAINT `ck_tariff_versions_draft_fields` CHECK ((((`effective_month` is null) or (dayofmonth(`effective_month`) = 1)) and ((`configured_fixed_inr` is null) or (`configured_fixed_inr` >= 0)))),
+  CONSTRAINT `ck_tariff_versions_publish_ready` CHECK (((`published_at` is null) or ((`effective_month` is not null) and (`configured_fixed_inr` is not null))))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+*************************** 1. row ***************************
+       Table: tariff_slabs
+Create Table: CREATE TABLE `tariff_slabs` (
+  `slab_id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `tariff_version_id` bigint unsigned NOT NULL,
+  `slab_no` bigint unsigned NOT NULL,
+  `lower_kwh` decimal(12,3) NOT NULL,
+  `upper_kwh` decimal(12,3) DEFAULT NULL,
+  `rate_inr_per_kwh` decimal(8,4) NOT NULL,
+  PRIMARY KEY (`slab_id`),
+  UNIQUE KEY `uq_tariff_slabs_ordinal` (`tariff_version_id`,`slab_no`),
+  CONSTRAINT `fk_slabs_version` FOREIGN KEY (`tariff_version_id`) REFERENCES `tariff_versions` (`tariff_version_id`),
+  CONSTRAINT `ck_tariff_slabs_band` CHECK (((`slab_no` > 0) and (`lower_kwh` >= 0) and (`rate_inr_per_kwh` >= 0) and ((`upper_kwh` is null) or (`upper_kwh` > `lower_kwh`))))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+*************************** 1. row ***************************
+       Table: bills
+Create Table: CREATE TABLE `bills` (
+  `bill_id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `bill_ref` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin NOT NULL,
+  `meter_id` bigint unsigned NOT NULL,
+  `billing_month` date NOT NULL,
+  `opening_reading_id` bigint unsigned NOT NULL,
+  `closing_reading_id` bigint unsigned NOT NULL,
+  `tariff_version_id` bigint unsigned NOT NULL,
+  `due_date` date NOT NULL,
+  `posted_total_inr` decimal(16,2) NOT NULL,
+  PRIMARY KEY (`bill_id`),
+  UNIQUE KEY `uq_bills_ref` (`bill_ref`),
+  UNIQUE KEY `uq_bills_meter_month` (`meter_id`,`billing_month`),
+  UNIQUE KEY `uq_bills_opening` (`opening_reading_id`),
+  UNIQUE KEY `uq_bills_closing` (`closing_reading_id`),
+  KEY `ix_bills_version` (`tariff_version_id`),
+  CONSTRAINT `fk_bills_closing` FOREIGN KEY (`closing_reading_id`) REFERENCES `meter_readings` (`reading_id`),
+  CONSTRAINT `fk_bills_meter` FOREIGN KEY (`meter_id`) REFERENCES `meters` (`meter_id`),
+  CONSTRAINT `fk_bills_opening` FOREIGN KEY (`opening_reading_id`) REFERENCES `meter_readings` (`reading_id`),
+  CONSTRAINT `fk_bills_version` FOREIGN KEY (`tariff_version_id`) REFERENCES `tariff_versions` (`tariff_version_id`),
+  CONSTRAINT `ck_bills_distinct_inputs` CHECK ((`opening_reading_id` <> `closing_reading_id`)),
+  CONSTRAINT `ck_bills_month_total` CHECK (((dayofmonth(`billing_month`) = 1) and (`posted_total_inr` >= 0)))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+*************************** 1. row ***************************
+       Table: bill_items
+Create Table: CREATE TABLE `bill_items` (
+  `bill_id` bigint unsigned NOT NULL,
+  `line_no` bigint unsigned NOT NULL,
+  `slab_id` bigint unsigned DEFAULT NULL,
+  `posted_line_inr` decimal(16,2) NOT NULL,
+  PRIMARY KEY (`bill_id`,`line_no`),
+  UNIQUE KEY `uq_bill_items_slab` (`bill_id`,`slab_id`),
+  UNIQUE KEY `uq_bill_items_fixed` ((if((`slab_id` is null),`bill_id`,NULL))),
+  KEY `ix_items_slab` (`slab_id`),
+  CONSTRAINT `fk_items_bill` FOREIGN KEY (`bill_id`) REFERENCES `bills` (`bill_id`),
+  CONSTRAINT `fk_items_slab` FOREIGN KEY (`slab_id`) REFERENCES `tariff_slabs` (`slab_id`),
+  CONSTRAINT `ck_bill_items_amount` CHECK (((`line_no` > 0) and (`posted_line_inr` >= 0)))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+*************************** 1. row ***************************
+       Table: payments
+Create Table: CREATE TABLE `payments` (
+  `payment_id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `payment_ref` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin NOT NULL,
+  `receipt_ref` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin NOT NULL,
+  `bill_id` bigint unsigned NOT NULL,
+  `initiator_account_id` bigint unsigned NOT NULL,
+  `request_token` varbinary(128) NOT NULL,
+  `posted_inr` decimal(16,2) NOT NULL,
+  `posted_at` datetime(6) NOT NULL,
+  PRIMARY KEY (`payment_id`),
+  UNIQUE KEY `uq_payments_ref` (`payment_ref`),
+  UNIQUE KEY `uq_payments_receipt` (`receipt_ref`),
+  UNIQUE KEY `uq_payments_actor_token` (`initiator_account_id`,`request_token`),
+  KEY `ix_payments_bill_posted` (`bill_id`,`posted_at`),
+  CONSTRAINT `fk_payments_bill` FOREIGN KEY (`bill_id`) REFERENCES `bills` (`bill_id`),
+  CONSTRAINT `fk_payments_initiator` FOREIGN KEY (`initiator_account_id`) REFERENCES `user_accounts` (`account_id`),
+  CONSTRAINT `ck_payments_positive` CHECK ((`posted_inr` > 0)),
+  CONSTRAINT `ck_payments_token_nonempty` CHECK ((length(`request_token`) > 0))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+*************************** 1. row ***************************
+       Table: complaints
+Create Table: CREATE TABLE `complaints` (
+  `complaint_id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `complaint_ref` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin NOT NULL,
+  `general_consumer_id` bigint unsigned DEFAULT NULL,
+  `context_bill_id` bigint unsigned DEFAULT NULL,
+  `context_meter_id` bigint unsigned DEFAULT NULL,
+  `subject` varchar(120) NOT NULL,
+  `description` varchar(1000) NOT NULL,
+  PRIMARY KEY (`complaint_id`),
+  UNIQUE KEY `uq_complaints_ref` (`complaint_ref`),
+  KEY `ix_complaints_general` (`general_consumer_id`),
+  KEY `ix_complaints_bill` (`context_bill_id`),
+  KEY `ix_complaints_meter` (`context_meter_id`),
+  CONSTRAINT `fk_complaints_bill` FOREIGN KEY (`context_bill_id`) REFERENCES `bills` (`bill_id`),
+  CONSTRAINT `fk_complaints_general` FOREIGN KEY (`general_consumer_id`) REFERENCES `consumers` (`consumer_id`),
+  CONSTRAINT `fk_complaints_meter` FOREIGN KEY (`context_meter_id`) REFERENCES `meters` (`meter_id`),
+  CONSTRAINT `ck_complaints_subject_path` CHECK (((((`general_consumer_id` is not null) + (`context_bill_id` is not null)) + (`context_meter_id` is not null)) = 1)),
+  CONSTRAINT `ck_complaints_text` CHECK (((char_length(trim(`subject`)) > 0) and (char_length(trim(`description`)) > 0)))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+*************************** 1. row ***************************
+       Table: complaint_events
+Create Table: CREATE TABLE `complaint_events` (
+  `complaint_id` bigint unsigned NOT NULL,
+  `event_seq` bigint unsigned NOT NULL,
+  `actor_account_id` bigint unsigned NOT NULL,
+  `new_status` varchar(11) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin NOT NULL,
+  `event_at` datetime(6) NOT NULL,
+  `event_note` varchar(1000) DEFAULT NULL,
+  `note_visibility` varchar(8) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin DEFAULT NULL,
+  PRIMARY KEY (`complaint_id`,`event_seq`),
+  KEY `ix_events_actor` (`actor_account_id`),
+  CONSTRAINT `fk_events_actor` FOREIGN KEY (`actor_account_id`) REFERENCES `user_accounts` (`account_id`),
+  CONSTRAINT `fk_events_complaint` FOREIGN KEY (`complaint_id`) REFERENCES `complaints` (`complaint_id`),
+  CONSTRAINT `ck_complaint_events_note` CHECK (((((`event_note` is null) and (`note_visibility` is null)) or ((`event_note` is not null) and (char_length(trim(`event_note`)) > 0) and (`note_visibility` is not null) and (`note_visibility` in (_utf8mb4'CONSUMER',_utf8mb4'INTERNAL')))) and ((`new_status` <> _utf8mb4'RESOLVED') or ((`event_note` is not null) and (`note_visibility` is not null) and (`note_visibility` = _utf8mb4'CONSUMER'))))),
+  CONSTRAINT `ck_complaint_events_state` CHECK ((((`event_seq` = 1) and (`new_status` = _utf8mb4'OPEN')) or ((`event_seq` > 1) and (`new_status` in (_utf8mb4'IN_PROGRESS',_utf8mb4'RESOLVED',_utf8mb4'CLOSED')))))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+*************************** 1. row ***************************
+       Table: audit_events
+Create Table: CREATE TABLE `audit_events` (
+  `audit_id` bigint unsigned NOT NULL AUTO_INCREMENT,
+  `audit_ref` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin NOT NULL,
+  `actor_account_id` bigint unsigned NOT NULL,
+  `action_code` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin NOT NULL,
+  `occurred_at` datetime(6) NOT NULL,
+  `target_kind` varchar(24) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin NOT NULL,
+  `target_ref` varchar(160) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin NOT NULL,
+  `reason` varchar(1000) DEFAULT NULL,
+  `safe_change_summary` varchar(1000) DEFAULT NULL,
+  PRIMARY KEY (`audit_id`),
+  UNIQUE KEY `uq_audit_events_ref` (`audit_ref`),
+  KEY `ix_audit_actor_occurred` (`actor_account_id`,`occurred_at`),
+  CONSTRAINT `fk_audit_actor` FOREIGN KEY (`actor_account_id`) REFERENCES `user_accounts` (`account_id`),
+  CONSTRAINT `ck_audit_events_descriptor_nonempty` CHECK (((char_length(trim(`action_code`)) > 0) and (char_length(trim(`target_kind`)) > 0) and (char_length(trim(`target_ref`)) > 0)))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci

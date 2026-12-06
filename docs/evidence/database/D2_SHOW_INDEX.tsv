@@ -1,0 +1,73 @@
+Table	Non_unique	Key_name	Seq_in_index	Column_name	Collation	Cardinality	Sub_part	Packed	Null	Index_type	Comment	Index_comment	Visible	Expression
+consumers	0	PRIMARY	1	consumer_id	A	0	NULL	NULL		BTREE			YES	NULL
+consumers	0	uq_consumers_ref	1	consumer_ref	A	0	NULL	NULL		BTREE			YES	NULL
+Table	Non_unique	Key_name	Seq_in_index	Column_name	Collation	Cardinality	Sub_part	Packed	Null	Index_type	Comment	Index_comment	Visible	Expression
+user_accounts	0	PRIMARY	1	account_id	A	0	NULL	NULL		BTREE			YES	NULL
+user_accounts	0	uq_accounts_ref	1	account_ref	A	0	NULL	NULL		BTREE			YES	NULL
+user_accounts	0	uq_accounts_login	1	login_email	A	0	NULL	NULL		BTREE			YES	NULL
+user_accounts	0	uq_accounts_consumer	1	consumer_id	A	0	NULL	NULL	YES	BTREE			YES	NULL
+Table	Non_unique	Key_name	Seq_in_index	Column_name	Collation	Cardinality	Sub_part	Packed	Null	Index_type	Comment	Index_comment	Visible	Expression
+enrollment_invitations	0	PRIMARY	1	invitation_id	A	0	NULL	NULL		BTREE			YES	NULL
+enrollment_invitations	0	uq_invites_ref	1	invitation_ref	A	0	NULL	NULL		BTREE			YES	NULL
+enrollment_invitations	0	uq_invites_verifier	1	token_verifier	A	0	NULL	NULL	YES	BTREE			YES	NULL
+enrollment_invitations	0	uq_invites_redeemed_consumer	1	NULL	A	0	NULL	NULL	YES	BTREE			YES	if((`redeemed_at` is not null),`consumer_id`,NULL)
+enrollment_invitations	1	ix_invites_consumer_issued	1	consumer_id	A	0	NULL	NULL		BTREE			YES	NULL
+enrollment_invitations	1	ix_invites_consumer_issued	2	issued_at	A	0	NULL	NULL		BTREE			YES	NULL
+enrollment_invitations	1	ix_invites_issuer	1	issuer_account_id	A	0	NULL	NULL		BTREE			YES	NULL
+Table	Non_unique	Key_name	Seq_in_index	Column_name	Collation	Cardinality	Sub_part	Packed	Null	Index_type	Comment	Index_comment	Visible	Expression
+meters	0	PRIMARY	1	meter_id	A	0	NULL	NULL		BTREE			YES	NULL
+meters	0	uq_meters_serial	1	serial_number	A	0	NULL	NULL		BTREE			YES	NULL
+meters	0	uq_meters_predecessor	1	predecessor_meter_id	A	0	NULL	NULL	YES	BTREE			YES	NULL
+meters	1	ix_meters_consumer	1	consumer_id	A	0	NULL	NULL		BTREE			YES	NULL
+Table	Non_unique	Key_name	Seq_in_index	Column_name	Collation	Cardinality	Sub_part	Packed	Null	Index_type	Comment	Index_comment	Visible	Expression
+meter_readings	0	PRIMARY	1	reading_id	A	0	NULL	NULL		BTREE			YES	NULL
+meter_readings	0	uq_readings_slot	1	meter_id	A	0	NULL	NULL		BTREE			YES	NULL
+meter_readings	0	uq_readings_slot	2	slot_month	A	0	NULL	NULL		BTREE			YES	NULL
+meter_readings	0	uq_readings_slot	3	reading_kind	A	0	NULL	NULL		BTREE			YES	NULL
+meter_readings	0	uq_readings_baseline	1	NULL	A	0	NULL	NULL	YES	BTREE			YES	if((`reading_kind` = _utf8mb4\'BASELINE\'),`meter_id`,NULL)
+Table	Non_unique	Key_name	Seq_in_index	Column_name	Collation	Cardinality	Sub_part	Packed	Null	Index_type	Comment	Index_comment	Visible	Expression
+tariff_versions	0	PRIMARY	1	tariff_version_id	A	0	NULL	NULL		BTREE			YES	NULL
+tariff_versions	0	uq_tariff_versions_ref	1	version_ref	A	0	NULL	NULL		BTREE			YES	NULL
+tariff_versions	0	uq_tariff_versions_published_month	1	NULL	A	0	NULL	NULL	YES	BTREE			YES	if((`published_at` is not null),`effective_month`,NULL)
+Table	Non_unique	Key_name	Seq_in_index	Column_name	Collation	Cardinality	Sub_part	Packed	Null	Index_type	Comment	Index_comment	Visible	Expression
+tariff_slabs	0	PRIMARY	1	slab_id	A	0	NULL	NULL		BTREE			YES	NULL
+tariff_slabs	0	uq_tariff_slabs_ordinal	1	tariff_version_id	A	0	NULL	NULL		BTREE			YES	NULL
+tariff_slabs	0	uq_tariff_slabs_ordinal	2	slab_no	A	0	NULL	NULL		BTREE			YES	NULL
+Table	Non_unique	Key_name	Seq_in_index	Column_name	Collation	Cardinality	Sub_part	Packed	Null	Index_type	Comment	Index_comment	Visible	Expression
+bills	0	PRIMARY	1	bill_id	A	0	NULL	NULL		BTREE			YES	NULL
+bills	0	uq_bills_ref	1	bill_ref	A	0	NULL	NULL		BTREE			YES	NULL
+bills	0	uq_bills_meter_month	1	meter_id	A	0	NULL	NULL		BTREE			YES	NULL
+bills	0	uq_bills_meter_month	2	billing_month	A	0	NULL	NULL		BTREE			YES	NULL
+bills	0	uq_bills_opening	1	opening_reading_id	A	0	NULL	NULL		BTREE			YES	NULL
+bills	0	uq_bills_closing	1	closing_reading_id	A	0	NULL	NULL		BTREE			YES	NULL
+bills	1	ix_bills_version	1	tariff_version_id	A	0	NULL	NULL		BTREE			YES	NULL
+Table	Non_unique	Key_name	Seq_in_index	Column_name	Collation	Cardinality	Sub_part	Packed	Null	Index_type	Comment	Index_comment	Visible	Expression
+bill_items	0	PRIMARY	1	bill_id	A	0	NULL	NULL		BTREE			YES	NULL
+bill_items	0	PRIMARY	2	line_no	A	0	NULL	NULL		BTREE			YES	NULL
+bill_items	0	uq_bill_items_slab	1	bill_id	A	0	NULL	NULL		BTREE			YES	NULL
+bill_items	0	uq_bill_items_slab	2	slab_id	A	0	NULL	NULL	YES	BTREE			YES	NULL
+bill_items	0	uq_bill_items_fixed	1	NULL	A	0	NULL	NULL	YES	BTREE			YES	if((`slab_id` is null),`bill_id`,NULL)
+bill_items	1	ix_items_slab	1	slab_id	A	0	NULL	NULL	YES	BTREE			YES	NULL
+Table	Non_unique	Key_name	Seq_in_index	Column_name	Collation	Cardinality	Sub_part	Packed	Null	Index_type	Comment	Index_comment	Visible	Expression
+payments	0	PRIMARY	1	payment_id	A	0	NULL	NULL		BTREE			YES	NULL
+payments	0	uq_payments_ref	1	payment_ref	A	0	NULL	NULL		BTREE			YES	NULL
+payments	0	uq_payments_receipt	1	receipt_ref	A	0	NULL	NULL		BTREE			YES	NULL
+payments	0	uq_payments_actor_token	1	initiator_account_id	A	0	NULL	NULL		BTREE			YES	NULL
+payments	0	uq_payments_actor_token	2	request_token	A	0	NULL	NULL		BTREE			YES	NULL
+payments	1	ix_payments_bill_posted	1	bill_id	A	0	NULL	NULL		BTREE			YES	NULL
+payments	1	ix_payments_bill_posted	2	posted_at	A	0	NULL	NULL		BTREE			YES	NULL
+Table	Non_unique	Key_name	Seq_in_index	Column_name	Collation	Cardinality	Sub_part	Packed	Null	Index_type	Comment	Index_comment	Visible	Expression
+complaints	0	PRIMARY	1	complaint_id	A	0	NULL	NULL		BTREE			YES	NULL
+complaints	0	uq_complaints_ref	1	complaint_ref	A	0	NULL	NULL		BTREE			YES	NULL
+complaints	1	ix_complaints_general	1	general_consumer_id	A	0	NULL	NULL	YES	BTREE			YES	NULL
+complaints	1	ix_complaints_bill	1	context_bill_id	A	0	NULL	NULL	YES	BTREE			YES	NULL
+complaints	1	ix_complaints_meter	1	context_meter_id	A	0	NULL	NULL	YES	BTREE			YES	NULL
+Table	Non_unique	Key_name	Seq_in_index	Column_name	Collation	Cardinality	Sub_part	Packed	Null	Index_type	Comment	Index_comment	Visible	Expression
+complaint_events	0	PRIMARY	1	complaint_id	A	0	NULL	NULL		BTREE			YES	NULL
+complaint_events	0	PRIMARY	2	event_seq	A	0	NULL	NULL		BTREE			YES	NULL
+complaint_events	1	ix_events_actor	1	actor_account_id	A	0	NULL	NULL		BTREE			YES	NULL
+Table	Non_unique	Key_name	Seq_in_index	Column_name	Collation	Cardinality	Sub_part	Packed	Null	Index_type	Comment	Index_comment	Visible	Expression
+audit_events	0	PRIMARY	1	audit_id	A	0	NULL	NULL		BTREE			YES	NULL
+audit_events	0	uq_audit_events_ref	1	audit_ref	A	0	NULL	NULL		BTREE			YES	NULL
+audit_events	1	ix_audit_actor_occurred	1	actor_account_id	A	0	NULL	NULL		BTREE			YES	NULL
+audit_events	1	ix_audit_actor_occurred	2	occurred_at	A	0	NULL	NULL		BTREE			YES	NULL

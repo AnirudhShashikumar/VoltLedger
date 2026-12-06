@@ -1,6 +1,6 @@
-# Keys and proposed constraints
+# Keys and constraints
 
-This register names the M4 declarative layer. All base relations have a NOT NULL primary key, many-to-one links use the [FK register](REFERENTIAL_ACTIONS.md), and optional participation uses the [mapping](RELATIONAL_MAPPING.md). Scoped uniqueness is distinguished from candidate keys over every tuple.
+This register names the D2 declarative layer verified in both schemas. All base relations have a NOT NULL primary key. Scoped uniqueness is distinguished from unconditional candidate keys. [FK register](REFERENTIAL_ACTIONS.md) · [mapping](RELATIONAL_MAPPING.md) · [physical verification](PHYSICAL_SCHEMA_VERIFICATION.md)
 
 ## Named keys
 
@@ -24,12 +24,12 @@ In each expression index, use the stated key in scope and NULL otherwise. The ex
 
 ## Row domains
 
-All checks below are proposals for single-row conditions. Meter predecessor self-comparison is deferred to the write guard because MySQL disallows CHECK references to an AUTO_INCREMENT column. FKs that overlap row checks use default restrictive action without a mutating cascade or SET NULL. For optional expressions, write explicit IS NULL/IS NOT NULL predicates in the active branches so UNKNOWN cannot admit malformed combinations. See [MySQL 8.4 CHECK constraints](https://dev.mysql.com/doc/refman/8.4/en/create-table-check-constraints.html) and [MySQL's CHECK/FK design notes](https://dev.mysql.com/worklog/task/?id=929).
+Each listed CHECK is enforced on a single row. Meter predecessor self-comparison is assigned to the write guard because MySQL disallows CHECK references to an AUTO_INCREMENT column. Explicit `NO ACTION` worked on the FKs used in the same-row checks. Optional active branches use explicit null tests where UNKNOWN would otherwise admit an invalid combination. [MySQL 8.4 CHECK constraints](https://dev.mysql.com/doc/refman/8.4/en/create-table-check-constraints.html) · [MySQL CHECK/FK design notes](https://dev.mysql.com/worklog/task/?id=929)
 
-| Relation | Proposed named row checks |
+| Relation | Implemented named row checks |
 | --- | --- |
-| consumers | ck_consumers_state enumerates ACTIVE/DEACTIVATED. Reference and display name must be trimmed nonempty. |
-| user_accounts | ck_accounts_state enumerates ENABLED/DISABLED. Canonical login/reference and nonempty verifier checked at boundary. NULL consumer is a structural administrator role; protect the creation path. |
+| consumers | ck_consumers_state enumerates ACTIVE/DEACTIVATED. ck_consumers_identity requires trimmed, nonempty reference and display name. |
+| user_accounts | ck_accounts_state enumerates ENABLED/DISABLED. ck_accounts_identity requires trimmed nonempty reference and login plus a nonempty verifier. Login normalization and verifier format stay at the write boundary. |
 | enrollment_invitations | ck_invites_outcome requires at most one terminal time, neither before issue, any redemption strictly before issue +24h. Verifier length obtained by digest contract. Live-branch requirement and cleanup are time-aware operational guards. |
 | meters | ck_meters_service_dates permits draft with no commissioned/retired dates, non-draft month-start commissioning and optional later month-start retirement. A predecessor requires commissioning; exact old/new boundary and nonself/cycle validation happen in transaction. |
 | meter_readings | ck_readings_slot: literal kind in BASELINE/CLOSING and month-start slot; ck_readings_nonnegative. Authoritative payload rejects excessive scale before database conversion. |
@@ -38,7 +38,7 @@ All checks below are proposals for single-row conditions. Meter predecessor self
 | bills | ck_bills_distinct_inputs, ck_bills_month_total: opening differs from closing, month starts on day 1 and total ≥0. Verify calendar date limits and the actual issued date at issuance. |
 | bill_items | ck_bill_items_amount: line_no positive and line amount ≥0. NULL slab denotes FIXED; a present slab denotes ENERGY and requires positive reconstructed allocation on the issue path. |
 | payments | ck_payments_positive and ck_payments_token_nonempty. All canonical key parts are NN. Validate token length and scale before conversion. |
-| complaints | ck_complaints_subject_path counts non-NULL subject anchors and requires exactly 1. General case uses the general consumer anchor; each contextual branch supplies the owner through its FK path. |
+| complaints | ck_complaints_subject_path requires exactly one non-NULL anchor. ck_complaints_text requires a nonblank subject and description. Each contextual branch supplies the owner through its FK path. |
 | complaint_events | ck_complaint_events_state: seq=1 requires OPEN; seq>1 permits only IN_PROGRESS/RESOLVED/CLOSED. ck_complaint_events_note: paired note/visibility, nonblank if noted and CONSUMER for required resolution note. Reopen reason and previous-state edge checked within write transaction. |
 | audit_events | ck_audit_events_descriptor_nonempty and service allowlists for action/target. Bounds and redaction for narratives. |
 

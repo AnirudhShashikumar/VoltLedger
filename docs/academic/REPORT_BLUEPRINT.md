@@ -2,6 +2,10 @@
 
 Use **Electricity Bill Management System** as the academic title and **VoltLedger** as the product name within the report. This blueprint follows the [faculty DBMS report template](../references/dbms-report-format.pdf), inspected across all 34 physical PDF pages. The page references below are physical PDF page numbers. Page 32 is a blank appendix continuation with a running header and footer.
 
+## Intermediate database submission
+
+The [faculty notice](../references/FACULTY_INTERMEDIATE_SUBMISSION_NOTICE.md) for Monday, 7 December 2026 calls for two complete diagram exports, normalization and table descriptions, SQL and numbered query outputs. Produce a standalone intermediate PDF from the reviewed Chapter 4, FD proof and verified 13-table metadata. Include the full worked UNF-to-3NF example, final relations and applicable constraints, including effective ON DELETE rules and conditional uniqueness. Use the relevant template rules for page size, readable typography and caption positions. The complete report's full front matter, application chapters and page-count target belong to the eventual M14 packet. [Intermediate package checklist](../planning/SUBMISSION_CHECKLIST.md).
+
 ## Formatting and submission checks
 
 | Item | Template instruction and VoltLedger action |
@@ -49,7 +53,7 @@ M1 produced report-ready text with the prescribed headings in [Chapter 1 Introdu
 
 ## SQL and evidence plan
 
-Section 5.4 asks for “at least 6–8 meaningful queries,” with one-line purpose and output screenshot per query. Use eight representative queries in the report to cover the specified mix independently. From the planned [SQL portfolio](../planning/PROJECT_MASTER_PLAN.md#sql-portfolio), select Q01, Q03 and Q04 for INSERT/UPDATE/DELETE, Q05 and Q06 for joins, Q09 and Q11 for nested queries and Q12 for aggregate/GROUP BY/HAVING. Include the optimization demonstration Q15 in §5.4.5 with its own plan capture. Retain the full project portfolio in the repository. Use §5.4.1 for DML, §5.4.2 for joins, §5.4.3 for subqueries, and §5.4.4 for aggregate and reporting queries.
+The intermediate [eight-query set](../planning/SQL_ASSESSMENT_QUERY_PLAN.md) has its own Q01–Q08 numbering and actual Workbench evidence targets. The following portfolio references apply to the eventual report. Section 5.4 asks for “at least 6–8 meaningful queries,” with one-line purpose and output screenshot per query. Use eight representative queries in the report to cover the specified mix independently. From the planned [SQL portfolio](../planning/PROJECT_MASTER_PLAN.md#sql-portfolio), select Q01, Q03 and Q04 for INSERT/UPDATE/DELETE, Q05 and Q06 for joins, Q09 and Q11 for nested queries and Q12 for aggregate/GROUP BY/HAVING. Include the optimization demonstration Q15 in §5.4.5 with its own plan capture. Retain the full project portfolio in the repository. Use §5.4.1 for DML, §5.4.2 for joins, §5.4.3 for subqueries, and §5.4.4 for aggregate and reporting queries.
 
 For §5.4.5, show the executed `EXPLAIN` output before and after an index change in a test copy, record row estimates and selected access paths, and explain the observed result and fixture limits. Identify real query outputs and all figure and table references at editorial review. Template sample SQL and Pass entries serve as examples only.
 

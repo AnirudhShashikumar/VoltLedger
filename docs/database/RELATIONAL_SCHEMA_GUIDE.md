@@ -4,7 +4,13 @@ The [complete logical SVG](diagrams/voltledger-relational-complete.svg) and [hig
 
 Use the [report overview SVG](diagrams/voltledger-relational-overview.svg) or [overview PNG](diagrams/voltledger-relational-overview.png) for the core Fig. 4.2 paths. The [identity and metering](diagrams/voltledger-relational-identity-and-metering.svg), [billing and tariffs](diagrams/voltledger-relational-billing-and-tariffs.svg), and [payments, complaints and audit](diagrams/voltledger-relational-payments-complaints-audit.svg) panels expose subsystem detail. They repeat target names consistently. Diagrams show the structural FK bounds and indicate additional minimum-child rules such as issued bill lines. The separately reviewed [Chen diagram](diagrams/voltledger-chen-complete.svg) remains Fig. 4.1's conceptual authority.
 
-## Rendering and verification
+## Faculty diagram verified in D2
+
+The [editable draw.io source](diagrams/drawio/VoltLedger_Relational_Schema.drawio) and [02 relational schema PDF](../../submission-staging/TXX_Electricity%20Bill%20Management%20System/02_Relational_Schema_Diagram.pdf) have three pages covering identity and metering, billing and tariffs, and payments, complaints and audit. They contain all 13 relations and 88 columns, including the composite primary keys on `bill_items` and `complaint_events`. Each of the 21 arrows starts at its referencing table row and ends at a labeled referenced primary-key row. Nullable paths are dashed. Repeated target rows keep the endpoints legible.
+
+Run `python3 docs/database/diagrams/drawio/render_drawio.py --check` from the repository root to validate both native sources. The revised diagram matches the test and development MySQL 8.4.13 metadata. Draw.io Desktop 32.8.0 exported all three pages. Visual review checked column rows, key flags, type labels, optional paths and arrow endpoints. All native text labels were present in the PDF. [D2 physical verification](PHYSICAL_SCHEMA_VERIFICATION.md)
+
+## Rendering and verification of the M3 reference figures
 
 The editable source is [render_relational.py](diagrams/render_relational.py) plus [data dictionary](DATA_DICTIONARY.md), [schema key groups](RELATIONAL_SCHEMA.md), and [FK register](REFERENTIAL_ACTIONS.md). Run from the repository root.
 

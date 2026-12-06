@@ -1,0 +1,19 @@
+1364e009f5a38546b9ec077d60d1073250573ace7ac1204189e04d84ca68f8ca  database/migrations/001_initial_schema.sql
+Test migration executed with the non-root voltledger_test@localhost account.
+Test retry produced the expected error and left structural metadata identical.
+ERROR 1050 (42S01) at line 6: Table 'consumers' already exists
+Pre-apply development guard returned anirudh@localhost:voltledger:1:1:0:0:0.
+Development migration executed with the non-root anirudh@localhost account. Test and development structural metadata matched byte-for-byte.
+consumers	0
+user_accounts	0
+enrollment_invitations	0
+meters	0
+meter_readings	0
+tariff_versions	0
+tariff_slabs	0
+bills	0
+bill_items	0
+payments	0
+complaints	0
+complaint_events	0
+audit_events	0

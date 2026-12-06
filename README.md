@@ -7,7 +7,7 @@ Academic DBMS mini project for **Database Management Systems (1BCS303)**, Third 
 
 ## Project status
 
-M0 and M1 were approved. M3 completed the conditional M2 Chen review, logical schema and normalization. Physical MySQL implementation awaits explicit M4 approval. See the [verified status and next gate](docs/planning/PROJECT_STATUS.md).
+M0 and M1 were approved. M3 completed the conditional M2 Chen review, logical schema and normalization. The faculty database-design and SQL submission is due Monday, 7 December 2026. D0 planning is complete. The immediate approval gate is D1 native draw.io diagrams. Physical MySQL implementation follows in D2 when authorized. See the [verified status and next gate](docs/planning/PROJECT_STATUS.md).
 
 The planned workflow starts with a consumer and a meter, records cumulative readings, calculates consumption and progressive slab charges, records payments and preserves complaint history. Administrators manage operations and reporting. Consumers view their own meters, bills with itemized slab charges, receipts and complaints. All payments in the project are simulations or academic records.
 
@@ -20,6 +20,7 @@ The planned workflow starts with a consumer and a meter, records cumulative read
 | M1 project contract | [Software requirements](docs/planning/SOFTWARE_REQUIREMENTS_SPECIFICATION.md), [business rules](docs/planning/BUSINESS_RULES.md), [role permissions](docs/planning/ROLE_PERMISSION_MATRIX.md), [use cases](docs/planning/USE_CASE_SPECIFICATION.md) |
 | M2 conceptual design | [Conceptual model](docs/database/CONCEPTUAL_DATA_MODEL.md), [Chen diagram](docs/database/diagrams/voltledger-chen-complete.svg), [rendering and viva guide](docs/database/ER_DIAGRAM_GUIDE.md) |
 | M3 relational design | [Logical schema](docs/database/RELATIONAL_SCHEMA.md), [relational diagram](docs/database/diagrams/voltledger-relational-complete.svg), [normalization](docs/database/NORMALIZATION_ANALYSIS.md), [Chapter 4 draft](docs/academic/CHAPTER_04_DATABASE_DESIGN.md) |
+| Faculty intermediate deadline | [Deadline plan](docs/planning/DEADLINE_SUBMISSION_PLAN.md), [faculty compliance](docs/planning/DEADLINE_REQUIREMENTS_TRACEABILITY.md), [staging checklist](docs/planning/SUBMISSION_CHECKLIST.md) |
 | Academic requirements and planned evidence | [Requirements traceability](docs/planning/REQUIREMENTS_TRACEABILITY.md) |
 | Rubric, acceptance targets and demo order | [Assessment strategy](docs/planning/ASSESSMENT_STRATEGY.md) |
 | Repository facts, environment verification and ignore review | [Project status](docs/planning/PROJECT_STATUS.md) |

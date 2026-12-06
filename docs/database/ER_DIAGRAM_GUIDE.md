@@ -1,6 +1,12 @@
 # Chen ER diagram and viva guide
 
-The [complete vector diagram](diagrams/voltledger-chen-complete.svg) is the authoritative visual representation. The [entity catalogue](ENTITY_CATALOGUE.md), [relationship catalogue](RELATIONSHIP_CATALOGUE.md) and [constraints](CONCEPTUAL_CONSTRAINTS.md) supply its exact semantics. The diagram uses panels because a single densely interwoven sheet would make reading roles and attribute labels too small. All 22 relationships and all 13 attribute maps appear in the complete sheet. Repeated names denote the same entity type, with identical identity and constraints.
+The [entity catalogue](ENTITY_CATALOGUE.md), [relationship catalogue](RELATIONSHIP_CATALOGUE.md) and [constraints](CONCEPTUAL_CONSTRAINTS.md) define the approved model. Both the D1 diagram and the M2 reference figures use panels to give reading roles and attribute labels room. Repeated names denote the same entity type.
+
+## D1 faculty diagram
+
+The [editable draw.io source](diagrams/drawio/VoltLedger_Chen_ER.drawio) and [01 ER diagram PDF](../../submission-staging/TXX_Electricity%20Bill%20Management%20System/01_ER_Diagram.pdf) have four pages. Page 1 shows all 13 entity types, 22 relationships and 44 endpoint bounds. Pages 2–4 show the 78 conceptual attributes across identity and metering, tariffs and billing, and payments, complaints and audit. Every attribute card states the corresponding logical primary key separately from the conceptual identifier. The four weak types use a dashed partial-key underline and an identifying owner relationship.
+
+Run `python3 docs/database/diagrams/drawio/render_drawio.py --check` from the repository root to validate the native sources against the approved catalogues. Omit `--check` to regenerate both sources. draw.io Desktop 32.8.0 opened, exported and re-serialized all four pages with the objects and connectors intact. Visual review checked relationship roles, labels, double shapes and lines, key underlines, and page boundaries. All native text labels were present in the PDF.
 
 ## Exports and report use
 
@@ -25,10 +31,10 @@ The report uses Fig. 4.1 for the overview. The complete diagram or the four pane
 | Branching ellipses | Composite attributes, such as the reading slot with kind and month. The model has no genuine multivalued attributes, so no double ellipse is used. |
 | Diamond, double diamond | Ordinary binary relationship or identifying relationship. |
 | Single line, double line | Partial or total participation at the corresponding entity end. |
-| (min,max), 1:1 and 1:N | Counts for one entity at the named end; relationship label summarizes maximums. In R06 old/new label the recursive predecessor/successor roles. Global bounds and state-specific restrictions are both documented. |
+| (min,max), 1:1 and 1:N | Counts for one entity at the named end. The relationship label summarizes maximums. R06 names the predecessor and successor roles. R09 names the opening role and R10 the closing role. |
 | CC-19 note | R18 and R19 are optional and mutually exclusive; context ownership must equal the complaint subject. |
 
-## Regenerating the artifacts
+## Regenerating the M2 reference figures
 
 The editable source is [render_chen.py](diagrams/render_chen.py) plus the entity and relationship catalogues it reads. Edit the catalogues for names, endpoints, cardinalities and attributes. Edit the panel placement in the renderer for legibility. Run from the repository root.
 

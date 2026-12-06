@@ -72,6 +72,10 @@ The [entity-to-requirement matrix](../database/ENTITY_REQUIREMENTS_TRACEABILITY.
 
 [Mapping](../database/RELATIONAL_MAPPING.md) covers the 13 conceptual types and 22 roles. [Logical validation](../database/RELATIONAL_MODEL_VALIDATION.md) and the [FD assessment](../database/FUNCTIONAL_DEPENDENCIES.md) provide RV-03 evidence for AC-04 and AC-05. The [enforcement matrix](../database/CONSTRAINT_ENFORCEMENT_MATRIX.md) maps every CC constraint and relevant operational rule to verification after implementation.
 
+## Intermediate database submission
+
+The [deadline compliance matrix](DEADLINE_REQUIREMENTS_TRACEABILITY.md) preserves the faculty notice wording and tracks actual export, SQL, fixture and screenshot gaps. FD-A01–FD-A03 provide intermediate CO2 design evidence. FD-A04–FD-A08 and FD-B01 support CO4. FD-B02–FD-B08 support CO3 with real data, eight assessed queries and index proof. The [deadline evidence plan](SUBMISSION_EVIDENCE_PLAN.md) defines how actual results will be verified. D0 establishes planning coverage. Full application CRUD and CO5 remain on their original milestones.
+
 ## Criterion-to-evidence matrix
 
 Report sections below use final report numbering. Each row maps the named rubric criterion to its planned proof, including how the proof will be accepted.

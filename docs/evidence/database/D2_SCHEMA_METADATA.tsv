@@ -1,0 +1,203 @@
+TABLE	audit_events	InnoDB	utf8mb4_0900_ai_ci
+TABLE	bill_items	InnoDB	utf8mb4_0900_ai_ci
+TABLE	bills	InnoDB	utf8mb4_0900_ai_ci
+TABLE	complaint_events	InnoDB	utf8mb4_0900_ai_ci
+TABLE	complaints	InnoDB	utf8mb4_0900_ai_ci
+TABLE	consumers	InnoDB	utf8mb4_0900_ai_ci
+TABLE	enrollment_invitations	InnoDB	utf8mb4_0900_ai_ci
+TABLE	meter_readings	InnoDB	utf8mb4_0900_ai_ci
+TABLE	meters	InnoDB	utf8mb4_0900_ai_ci
+TABLE	payments	InnoDB	utf8mb4_0900_ai_ci
+TABLE	tariff_slabs	InnoDB	utf8mb4_0900_ai_ci
+TABLE	tariff_versions	InnoDB	utf8mb4_0900_ai_ci
+TABLE	user_accounts	InnoDB	utf8mb4_0900_ai_ci
+COLUMN	audit_events	1	audit_id	bigint unsigned	NO	NULL	auto_increment	NULL
+COLUMN	audit_events	2	audit_ref	varchar(32)	NO	NULL		utf8mb4_0900_bin
+COLUMN	audit_events	3	actor_account_id	bigint unsigned	NO	NULL		NULL
+COLUMN	audit_events	4	action_code	varchar(32)	NO	NULL		utf8mb4_0900_bin
+COLUMN	audit_events	5	occurred_at	datetime(6)	NO	NULL		NULL
+COLUMN	audit_events	6	target_kind	varchar(24)	NO	NULL		utf8mb4_0900_bin
+COLUMN	audit_events	7	target_ref	varchar(160)	NO	NULL		utf8mb4_0900_bin
+COLUMN	audit_events	8	reason	varchar(1000)	YES	NULL		utf8mb4_0900_ai_ci
+COLUMN	audit_events	9	safe_change_summary	varchar(1000)	YES	NULL		utf8mb4_0900_ai_ci
+COLUMN	bill_items	1	bill_id	bigint unsigned	NO	NULL		NULL
+COLUMN	bill_items	2	line_no	bigint unsigned	NO	NULL		NULL
+COLUMN	bill_items	3	slab_id	bigint unsigned	YES	NULL		NULL
+COLUMN	bill_items	4	posted_line_inr	decimal(16,2)	NO	NULL		NULL
+COLUMN	bills	1	bill_id	bigint unsigned	NO	NULL	auto_increment	NULL
+COLUMN	bills	2	bill_ref	varchar(32)	NO	NULL		utf8mb4_0900_bin
+COLUMN	bills	3	meter_id	bigint unsigned	NO	NULL		NULL
+COLUMN	bills	4	billing_month	date	NO	NULL		NULL
+COLUMN	bills	5	opening_reading_id	bigint unsigned	NO	NULL		NULL
+COLUMN	bills	6	closing_reading_id	bigint unsigned	NO	NULL		NULL
+COLUMN	bills	7	tariff_version_id	bigint unsigned	NO	NULL		NULL
+COLUMN	bills	8	due_date	date	NO	NULL		NULL
+COLUMN	bills	9	posted_total_inr	decimal(16,2)	NO	NULL		NULL
+COLUMN	complaint_events	1	complaint_id	bigint unsigned	NO	NULL		NULL
+COLUMN	complaint_events	2	event_seq	bigint unsigned	NO	NULL		NULL
+COLUMN	complaint_events	3	actor_account_id	bigint unsigned	NO	NULL		NULL
+COLUMN	complaint_events	4	new_status	varchar(11)	NO	NULL		utf8mb4_0900_bin
+COLUMN	complaint_events	5	event_at	datetime(6)	NO	NULL		NULL
+COLUMN	complaint_events	6	event_note	varchar(1000)	YES	NULL		utf8mb4_0900_ai_ci
+COLUMN	complaint_events	7	note_visibility	varchar(8)	YES	NULL		utf8mb4_0900_bin
+COLUMN	complaints	1	complaint_id	bigint unsigned	NO	NULL	auto_increment	NULL
+COLUMN	complaints	2	complaint_ref	varchar(32)	NO	NULL		utf8mb4_0900_bin
+COLUMN	complaints	3	general_consumer_id	bigint unsigned	YES	NULL		NULL
+COLUMN	complaints	4	context_bill_id	bigint unsigned	YES	NULL		NULL
+COLUMN	complaints	5	context_meter_id	bigint unsigned	YES	NULL		NULL
+COLUMN	complaints	6	subject	varchar(120)	NO	NULL		utf8mb4_0900_ai_ci
+COLUMN	complaints	7	description	varchar(1000)	NO	NULL		utf8mb4_0900_ai_ci
+COLUMN	consumers	1	consumer_id	bigint unsigned	NO	NULL	auto_increment	NULL
+COLUMN	consumers	2	consumer_ref	varchar(32)	NO	NULL		utf8mb4_0900_bin
+COLUMN	consumers	3	display_name	varchar(120)	NO	NULL		utf8mb4_0900_ai_ci
+COLUMN	consumers	4	contact_phone	varchar(25)	YES	NULL		utf8mb4_0900_ai_ci
+COLUMN	consumers	5	operational_state	varchar(11)	NO	ACTIVE		utf8mb4_0900_bin
+COLUMN	enrollment_invitations	1	invitation_id	bigint unsigned	NO	NULL	auto_increment	NULL
+COLUMN	enrollment_invitations	2	invitation_ref	varchar(32)	NO	NULL		utf8mb4_0900_bin
+COLUMN	enrollment_invitations	3	consumer_id	bigint unsigned	NO	NULL		NULL
+COLUMN	enrollment_invitations	4	issuer_account_id	bigint unsigned	NO	NULL		NULL
+COLUMN	enrollment_invitations	5	intended_login_email	varchar(254)	NO	NULL		utf8mb4_0900_bin
+COLUMN	enrollment_invitations	6	token_verifier	binary(32)	YES	NULL		NULL
+COLUMN	enrollment_invitations	7	issued_at	datetime(6)	NO	NULL		NULL
+COLUMN	enrollment_invitations	8	revoked_at	datetime(6)	YES	NULL		NULL
+COLUMN	enrollment_invitations	9	redeemed_at	datetime(6)	YES	NULL		NULL
+COLUMN	meter_readings	1	reading_id	bigint unsigned	NO	NULL	auto_increment	NULL
+COLUMN	meter_readings	2	meter_id	bigint unsigned	NO	NULL		NULL
+COLUMN	meter_readings	3	slot_month	date	NO	NULL		NULL
+COLUMN	meter_readings	4	reading_kind	varchar(8)	NO	NULL		utf8mb4_0900_bin
+COLUMN	meter_readings	5	cumulative_kwh	decimal(12,3)	NO	NULL		NULL
+COLUMN	meter_readings	6	recorded_at	datetime(6)	NO	NULL		NULL
+COLUMN	meters	1	meter_id	bigint unsigned	NO	NULL	auto_increment	NULL
+COLUMN	meters	2	serial_number	varchar(64)	NO	NULL		utf8mb4_0900_bin
+COLUMN	meters	3	consumer_id	bigint unsigned	NO	NULL		NULL
+COLUMN	meters	4	predecessor_meter_id	bigint unsigned	YES	NULL		NULL
+COLUMN	meters	5	commissioned_from	date	YES	NULL		NULL
+COLUMN	meters	6	retired_on	date	YES	NULL		NULL
+COLUMN	payments	1	payment_id	bigint unsigned	NO	NULL	auto_increment	NULL
+COLUMN	payments	2	payment_ref	varchar(32)	NO	NULL		utf8mb4_0900_bin
+COLUMN	payments	3	receipt_ref	varchar(32)	NO	NULL		utf8mb4_0900_bin
+COLUMN	payments	4	bill_id	bigint unsigned	NO	NULL		NULL
+COLUMN	payments	5	initiator_account_id	bigint unsigned	NO	NULL		NULL
+COLUMN	payments	6	request_token	varbinary(128)	NO	NULL		NULL
+COLUMN	payments	7	posted_inr	decimal(16,2)	NO	NULL		NULL
+COLUMN	payments	8	posted_at	datetime(6)	NO	NULL		NULL
+COLUMN	tariff_slabs	1	slab_id	bigint unsigned	NO	NULL	auto_increment	NULL
+COLUMN	tariff_slabs	2	tariff_version_id	bigint unsigned	NO	NULL		NULL
+COLUMN	tariff_slabs	3	slab_no	bigint unsigned	NO	NULL		NULL
+COLUMN	tariff_slabs	4	lower_kwh	decimal(12,3)	NO	NULL		NULL
+COLUMN	tariff_slabs	5	upper_kwh	decimal(12,3)	YES	NULL		NULL
+COLUMN	tariff_slabs	6	rate_inr_per_kwh	decimal(8,4)	NO	NULL		NULL
+COLUMN	tariff_versions	1	tariff_version_id	bigint unsigned	NO	NULL	auto_increment	NULL
+COLUMN	tariff_versions	2	version_ref	varchar(32)	NO	NULL		utf8mb4_0900_bin
+COLUMN	tariff_versions	3	version_name	varchar(120)	NO	NULL		utf8mb4_0900_ai_ci
+COLUMN	tariff_versions	4	effective_month	date	YES	NULL		NULL
+COLUMN	tariff_versions	5	configured_fixed_inr	decimal(12,2)	YES	NULL		NULL
+COLUMN	tariff_versions	6	published_at	datetime(6)	YES	NULL		NULL
+COLUMN	user_accounts	1	account_id	bigint unsigned	NO	NULL	auto_increment	NULL
+COLUMN	user_accounts	2	account_ref	varchar(32)	NO	NULL		utf8mb4_0900_bin
+COLUMN	user_accounts	3	login_email	varchar(254)	NO	NULL		utf8mb4_0900_bin
+COLUMN	user_accounts	4	credential_verifier	varbinary(255)	NO	NULL		NULL
+COLUMN	user_accounts	5	consumer_id	bigint unsigned	YES	NULL		NULL
+COLUMN	user_accounts	6	access_state	varchar(8)	NO	ENABLED		utf8mb4_0900_bin
+FK	audit_events	fk_audit_actor	actor_account_id	user_accounts	account_id	1	NO ACTION	NO ACTION
+FK	bill_items	fk_items_bill	bill_id	bills	bill_id	1	NO ACTION	NO ACTION
+FK	bill_items	fk_items_slab	slab_id	tariff_slabs	slab_id	1	NO ACTION	NO ACTION
+FK	bills	fk_bills_closing	closing_reading_id	meter_readings	reading_id	1	NO ACTION	NO ACTION
+FK	bills	fk_bills_meter	meter_id	meters	meter_id	1	NO ACTION	NO ACTION
+FK	bills	fk_bills_opening	opening_reading_id	meter_readings	reading_id	1	NO ACTION	NO ACTION
+FK	bills	fk_bills_version	tariff_version_id	tariff_versions	tariff_version_id	1	NO ACTION	NO ACTION
+FK	complaint_events	fk_events_actor	actor_account_id	user_accounts	account_id	1	NO ACTION	NO ACTION
+FK	complaint_events	fk_events_complaint	complaint_id	complaints	complaint_id	1	NO ACTION	NO ACTION
+FK	complaints	fk_complaints_bill	context_bill_id	bills	bill_id	1	NO ACTION	NO ACTION
+FK	complaints	fk_complaints_general	general_consumer_id	consumers	consumer_id	1	NO ACTION	NO ACTION
+FK	complaints	fk_complaints_meter	context_meter_id	meters	meter_id	1	NO ACTION	NO ACTION
+FK	enrollment_invitations	fk_invites_consumer	consumer_id	consumers	consumer_id	1	NO ACTION	NO ACTION
+FK	enrollment_invitations	fk_invites_issuer	issuer_account_id	user_accounts	account_id	1	NO ACTION	NO ACTION
+FK	meter_readings	fk_readings_meter	meter_id	meters	meter_id	1	NO ACTION	NO ACTION
+FK	meters	fk_meters_consumer	consumer_id	consumers	consumer_id	1	NO ACTION	NO ACTION
+FK	meters	fk_meters_predecessor	predecessor_meter_id	meters	meter_id	1	NO ACTION	NO ACTION
+FK	payments	fk_payments_bill	bill_id	bills	bill_id	1	NO ACTION	NO ACTION
+FK	payments	fk_payments_initiator	initiator_account_id	user_accounts	account_id	1	NO ACTION	NO ACTION
+FK	tariff_slabs	fk_slabs_version	tariff_version_id	tariff_versions	tariff_version_id	1	NO ACTION	NO ACTION
+FK	user_accounts	fk_accounts_consumer	consumer_id	consumers	consumer_id	1	NO ACTION	NO ACTION
+CHECK	audit_events	ck_audit_events_descriptor_nonempty	YES	((char_length(trim(`action_code`)) > 0) and (char_length(trim(`target_kind`)) > 0) and (char_length(trim(`target_ref`)) > 0))
+CHECK	bill_items	ck_bill_items_amount	YES	((`line_no` > 0) and (`posted_line_inr` >= 0))
+CHECK	bills	ck_bills_distinct_inputs	YES	(`opening_reading_id` <> `closing_reading_id`)
+CHECK	bills	ck_bills_month_total	YES	((dayofmonth(`billing_month`) = 1) and (`posted_total_inr` >= 0))
+CHECK	complaint_events	ck_complaint_events_note	YES	((((`event_note` is null) and (`note_visibility` is null)) or ((`event_note` is not null) and (char_length(trim(`event_note`)) > 0) and (`note_visibility` is not null) and (`note_visibility` in (_utf8mb4\'CONSUMER\',_utf8mb4\'INTERNAL\')))) and ((`new_status` <> _utf8mb4\'RESOLVED\') or ((`event_note` is not null) and (`note_visibility` is not null) and (`note_visibility` = _utf8mb4\'CONSUMER\'))))
+CHECK	complaint_events	ck_complaint_events_state	YES	(((`event_seq` = 1) and (`new_status` = _utf8mb4\'OPEN\')) or ((`event_seq` > 1) and (`new_status` in (_utf8mb4\'IN_PROGRESS\',_utf8mb4\'RESOLVED\',_utf8mb4\'CLOSED\'))))
+CHECK	complaints	ck_complaints_subject_path	YES	((((`general_consumer_id` is not null) + (`context_bill_id` is not null)) + (`context_meter_id` is not null)) = 1)
+CHECK	complaints	ck_complaints_text	YES	((char_length(trim(`subject`)) > 0) and (char_length(trim(`description`)) > 0))
+CHECK	consumers	ck_consumers_identity	YES	((char_length(trim(`consumer_ref`)) > 0) and (`consumer_ref` = trim(`consumer_ref`)) and (char_length(trim(`display_name`)) > 0) and (`display_name` = trim(`display_name`)))
+CHECK	consumers	ck_consumers_state	YES	(`operational_state` in (_utf8mb4\'ACTIVE\',_utf8mb4\'DEACTIVATED\'))
+CHECK	enrollment_invitations	ck_invites_outcome	YES	(((`revoked_at` is null) or (`redeemed_at` is null)) and ((`revoked_at` is null) or (`revoked_at` >= `issued_at`)) and ((`redeemed_at` is null) or ((`redeemed_at` >= `issued_at`) and (`redeemed_at` < (`issued_at` + interval 24 hour)))))
+CHECK	meter_readings	ck_readings_nonnegative	YES	(`cumulative_kwh` >= 0)
+CHECK	meter_readings	ck_readings_slot	YES	((`reading_kind` in (_utf8mb4\'BASELINE\',_utf8mb4\'CLOSING\')) and (dayofmonth(`slot_month`) = 1))
+CHECK	meters	ck_meters_service_dates	YES	(((`commissioned_from` is null) and (`retired_on` is null) and (`predecessor_meter_id` is null)) or ((`commissioned_from` is not null) and (dayofmonth(`commissioned_from`) = 1) and ((`retired_on` is null) or ((dayofmonth(`retired_on`) = 1) and (`retired_on` > `commissioned_from`)))))
+CHECK	payments	ck_payments_positive	YES	(`posted_inr` > 0)
+CHECK	payments	ck_payments_token_nonempty	YES	(length(`request_token`) > 0)
+CHECK	tariff_slabs	ck_tariff_slabs_band	YES	((`slab_no` > 0) and (`lower_kwh` >= 0) and (`rate_inr_per_kwh` >= 0) and ((`upper_kwh` is null) or (`upper_kwh` > `lower_kwh`)))
+CHECK	tariff_versions	ck_tariff_versions_draft_fields	YES	(((`effective_month` is null) or (dayofmonth(`effective_month`) = 1)) and ((`configured_fixed_inr` is null) or (`configured_fixed_inr` >= 0)))
+CHECK	tariff_versions	ck_tariff_versions_publish_ready	YES	((`published_at` is null) or ((`effective_month` is not null) and (`configured_fixed_inr` is not null)))
+CHECK	user_accounts	ck_accounts_identity	YES	((char_length(trim(`account_ref`)) > 0) and (`account_ref` = trim(`account_ref`)) and (char_length(trim(`login_email`)) > 0) and (`login_email` = trim(`login_email`)) and (length(`credential_verifier`) > 0))
+CHECK	user_accounts	ck_accounts_state	YES	(`access_state` in (_utf8mb4\'ENABLED\',_utf8mb4\'DISABLED\'))
+INDEX	audit_events	ix_audit_actor_occurred	1	1	actor_account_id	NULL	NULL	YES	BTREE
+INDEX	audit_events	ix_audit_actor_occurred	1	2	occurred_at	NULL	NULL	YES	BTREE
+INDEX	audit_events	PRIMARY	0	1	audit_id	NULL	NULL	YES	BTREE
+INDEX	audit_events	uq_audit_events_ref	0	1	audit_ref	NULL	NULL	YES	BTREE
+INDEX	bill_items	ix_items_slab	1	1	slab_id	NULL	NULL	YES	BTREE
+INDEX	bill_items	PRIMARY	0	1	bill_id	NULL	NULL	YES	BTREE
+INDEX	bill_items	PRIMARY	0	2	line_no	NULL	NULL	YES	BTREE
+INDEX	bill_items	uq_bill_items_fixed	0	1	NULL	if((`slab_id` is null),`bill_id`,NULL)	NULL	YES	BTREE
+INDEX	bill_items	uq_bill_items_slab	0	1	bill_id	NULL	NULL	YES	BTREE
+INDEX	bill_items	uq_bill_items_slab	0	2	slab_id	NULL	NULL	YES	BTREE
+INDEX	bills	ix_bills_version	1	1	tariff_version_id	NULL	NULL	YES	BTREE
+INDEX	bills	PRIMARY	0	1	bill_id	NULL	NULL	YES	BTREE
+INDEX	bills	uq_bills_closing	0	1	closing_reading_id	NULL	NULL	YES	BTREE
+INDEX	bills	uq_bills_meter_month	0	1	meter_id	NULL	NULL	YES	BTREE
+INDEX	bills	uq_bills_meter_month	0	2	billing_month	NULL	NULL	YES	BTREE
+INDEX	bills	uq_bills_opening	0	1	opening_reading_id	NULL	NULL	YES	BTREE
+INDEX	bills	uq_bills_ref	0	1	bill_ref	NULL	NULL	YES	BTREE
+INDEX	complaint_events	ix_events_actor	1	1	actor_account_id	NULL	NULL	YES	BTREE
+INDEX	complaint_events	PRIMARY	0	1	complaint_id	NULL	NULL	YES	BTREE
+INDEX	complaint_events	PRIMARY	0	2	event_seq	NULL	NULL	YES	BTREE
+INDEX	complaints	ix_complaints_bill	1	1	context_bill_id	NULL	NULL	YES	BTREE
+INDEX	complaints	ix_complaints_general	1	1	general_consumer_id	NULL	NULL	YES	BTREE
+INDEX	complaints	ix_complaints_meter	1	1	context_meter_id	NULL	NULL	YES	BTREE
+INDEX	complaints	PRIMARY	0	1	complaint_id	NULL	NULL	YES	BTREE
+INDEX	complaints	uq_complaints_ref	0	1	complaint_ref	NULL	NULL	YES	BTREE
+INDEX	consumers	PRIMARY	0	1	consumer_id	NULL	NULL	YES	BTREE
+INDEX	consumers	uq_consumers_ref	0	1	consumer_ref	NULL	NULL	YES	BTREE
+INDEX	enrollment_invitations	ix_invites_consumer_issued	1	1	consumer_id	NULL	NULL	YES	BTREE
+INDEX	enrollment_invitations	ix_invites_consumer_issued	1	2	issued_at	NULL	NULL	YES	BTREE
+INDEX	enrollment_invitations	ix_invites_issuer	1	1	issuer_account_id	NULL	NULL	YES	BTREE
+INDEX	enrollment_invitations	PRIMARY	0	1	invitation_id	NULL	NULL	YES	BTREE
+INDEX	enrollment_invitations	uq_invites_redeemed_consumer	0	1	NULL	if((`redeemed_at` is not null),`consumer_id`,NULL)	NULL	YES	BTREE
+INDEX	enrollment_invitations	uq_invites_ref	0	1	invitation_ref	NULL	NULL	YES	BTREE
+INDEX	enrollment_invitations	uq_invites_verifier	0	1	token_verifier	NULL	NULL	YES	BTREE
+INDEX	meter_readings	PRIMARY	0	1	reading_id	NULL	NULL	YES	BTREE
+INDEX	meter_readings	uq_readings_baseline	0	1	NULL	if((`reading_kind` = _utf8mb4\'BASELINE\'),`meter_id`,NULL)	NULL	YES	BTREE
+INDEX	meter_readings	uq_readings_slot	0	1	meter_id	NULL	NULL	YES	BTREE
+INDEX	meter_readings	uq_readings_slot	0	2	slot_month	NULL	NULL	YES	BTREE
+INDEX	meter_readings	uq_readings_slot	0	3	reading_kind	NULL	NULL	YES	BTREE
+INDEX	meters	ix_meters_consumer	1	1	consumer_id	NULL	NULL	YES	BTREE
+INDEX	meters	PRIMARY	0	1	meter_id	NULL	NULL	YES	BTREE
+INDEX	meters	uq_meters_predecessor	0	1	predecessor_meter_id	NULL	NULL	YES	BTREE
+INDEX	meters	uq_meters_serial	0	1	serial_number	NULL	NULL	YES	BTREE
+INDEX	payments	ix_payments_bill_posted	1	1	bill_id	NULL	NULL	YES	BTREE
+INDEX	payments	ix_payments_bill_posted	1	2	posted_at	NULL	NULL	YES	BTREE
+INDEX	payments	PRIMARY	0	1	payment_id	NULL	NULL	YES	BTREE
+INDEX	payments	uq_payments_actor_token	0	1	initiator_account_id	NULL	NULL	YES	BTREE
+INDEX	payments	uq_payments_actor_token	0	2	request_token	NULL	NULL	YES	BTREE
+INDEX	payments	uq_payments_receipt	0	1	receipt_ref	NULL	NULL	YES	BTREE
+INDEX	payments	uq_payments_ref	0	1	payment_ref	NULL	NULL	YES	BTREE
+INDEX	tariff_slabs	PRIMARY	0	1	slab_id	NULL	NULL	YES	BTREE
+INDEX	tariff_slabs	uq_tariff_slabs_ordinal	0	1	tariff_version_id	NULL	NULL	YES	BTREE
+INDEX	tariff_slabs	uq_tariff_slabs_ordinal	0	2	slab_no	NULL	NULL	YES	BTREE
+INDEX	tariff_versions	PRIMARY	0	1	tariff_version_id	NULL	NULL	YES	BTREE
+INDEX	tariff_versions	uq_tariff_versions_published_month	0	1	NULL	if((`published_at` is not null),`effective_month`,NULL)	NULL	YES	BTREE
+INDEX	tariff_versions	uq_tariff_versions_ref	0	1	version_ref	NULL	NULL	YES	BTREE
+INDEX	user_accounts	PRIMARY	0	1	account_id	NULL	NULL	YES	BTREE
+INDEX	user_accounts	uq_accounts_consumer	0	1	consumer_id	NULL	NULL	YES	BTREE
+INDEX	user_accounts	uq_accounts_login	0	1	login_email	NULL	NULL	YES	BTREE
+INDEX	user_accounts	uq_accounts_ref	0	1	account_ref	NULL	NULL	YES	BTREE

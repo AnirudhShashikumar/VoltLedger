@@ -1,8 +1,8 @@
 # Referential actions and deletion policy
 
-Each FK references a parent primary key, with matching BIGINT UNSIGNED type. For all 21 FKs use InnoDB default **NO ACTION** on delete and update, with **immediate restrictive behavior**. Omit explicit action clauses in M4, including on columns meant to participate in same-row shape checks. No FK uses cascade, SET NULL or deferred enforcement. [MySQL 8.4 foreign key actions](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html).
+Each of the 21 FKs references a parent primary key with matching `BIGINT UNSIGNED` type. D2's migration specifies `ON DELETE NO ACTION ON UPDATE NO ACTION`. Both executed schemas reported `NO ACTION` in `INFORMATION_SCHEMA`, and an isolated delete case confirmed immediate restrictive behavior. The register uses “Restrict” for that effective behavior. MySQL may omit default clauses from `SHOW CREATE TABLE`. [MySQL 8.4 foreign key actions](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html) · [Physical verification](PHYSICAL_SCHEMA_VERIFICATION.md)
 
-| ID | Proposed name | Child field | Parent field | Null | On delete / update | Lifecycle reason |
+| ID | Constraint name | Child field | Parent field | Null | On delete / update | Lifecycle reason |
 | --- | --- | --- | --- | --- | --- | --- |
 | F01 | fk_accounts_consumer | user_accounts.consumer_id | consumers.consumer_id | N | Restrict / Restrict | Preserve established consumer-account history; admin branch has no link. |
 | F02 | fk_invites_consumer | enrollment_invitations.consumer_id | consumers.consumer_id | NN | Restrict / Restrict | Former grants remain dependencies even after verifier cleanup. |

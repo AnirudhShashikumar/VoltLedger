@@ -1,0 +1,61 @@
+Case	Result	Expected errno	Observed errno	SQLSTATE	Constraint or field	Scenario
+P01	PASS	0	0	00000	-	approved defaults and nullable FK uniqueness
+P02	PASS	0	0	00000	-	dated draft duplicates and multiple NULL invitation verifiers
+P03	PASS	0	0	00000	-	distinct bill-reading roles and recursive predecessor
+P04	PASS	0	0	00000	-	decimal and DATETIME(6) precision
+P05	PASS	0	0	00000	-	alternate complaint paths and tokens scoped by actor
+P06	PASS	0	0	00000	-	binary reference collation distinguishes case and allows generated ID
+N01	PASS	1062	1062	23000	uq_consumers_ref	duplicate consumer reference
+N02	PASS	1062	1062	23000	uq_accounts_login	duplicate login email
+N03	PASS	1062	1062	23000	uq_meters_serial	duplicate meter serial
+N04	PASS	1452	1452	23000	fk_meters_consumer	missing referenced consumer
+N05	PASS	1364	1364	HY000	display_name	missing mandatory field
+N06	PASS	3819	3819	HY000	ck_consumers_state	invalid operational state
+N07	PASS	3819	3819	HY000	ck_readings_nonnegative	negative cumulative reading
+N08	PASS	1062	1062	23000	uq_readings_slot	duplicate observation slot
+N09	PASS	1062	1062	23000	uq_readings_baseline	duplicate baseline in another slot
+N10	PASS	3819	3819	HY000	ck_tariff_slabs_band	slab upper bound equals lower
+N11	PASS	3819	3819	HY000	ck_tariff_slabs_band	negative tariff rate
+N12	PASS	1062	1062	23000	uq_tariff_versions_published_month	duplicate published period
+N13	PASS	1062	1062	23000	uq_bills_meter_month	duplicate monthly bill
+N14	PASS	1062	1062	23000	uq_bills_opening	duplicate opening reading
+N15	PASS	1062	1062	23000	uq_bills_closing	duplicate closing reading
+N16	PASS	1062	1062	23000	uq_bill_items_fixed	duplicate fixed line
+N17	PASS	1062	1062	23000	uq_bill_items_slab	duplicate allocated energy slab
+N18	PASS	3819	3819	HY000	ck_bills_month_total	negative bill amount
+N19	PASS	3819	3819	HY000	ck_payments_positive	zero payment
+N20	PASS	3819	3819	HY000	ck_payments_positive	negative payment
+N21	PASS	1062	1062	23000	uq_payments_ref	duplicate payment reference
+N22	PASS	1062	1062	23000	uq_payments_receipt	duplicate receipt reference
+N23	PASS	1062	1062	23000	uq_payments_actor_token	duplicate actor/token key
+N24	PASS	3819	3819	HY000	ck_complaints_subject_path	no complaint subject path
+N25	PASS	3819	3819	HY000	ck_complaints_subject_path	multiple complaint subject paths
+N26	PASS	1062	1062	23000	PRIMARY	duplicate complaint event sequence
+N27	PASS	3819	3819	HY000	ck_complaint_events_state	invalid complaint status
+N28	PASS	1451	1451	23000	fk_meters_consumer	referenced parent cannot be deleted
+N29	PASS	1062	1062	23000	uq_accounts_consumer	duplicate account for one consumer
+N30	PASS	1062	1062	23000	uq_invites_redeemed_consumer	second redemption of one subject
+N31	PASS	3819	3819	HY000	ck_invites_outcome	redemption at the exclusive expiry boundary
+N32	PASS	3819	3819	HY000	ck_meters_service_dates	invalid retirement boundary
+N33	PASS	3819	3819	HY000	ck_readings_slot	invalid reading kind
+N34	PASS	3819	3819	HY000	ck_tariff_versions_publish_ready	published tariff misses required fixed charge
+N35	PASS	3819	3819	HY000	ck_bills_distinct_inputs	equal opening and closing observations
+N36	PASS	3819	3819	HY000	ck_bill_items_amount	negative posted line amount
+N37	PASS	3819	3819	HY000	ck_complaint_events_note	resolution note lacks visibility
+N38	PASS	1062	1062	23000	uq_meters_predecessor	duplicate successor for one predecessor
+N39	PASS	1452	1452	23000	fk_meters_predecessor	missing self-referenced predecessor
+N40	PASS	1452	1452	23000	fk_complaints_meter	complaint context FK validates existence
+N41	PASS	3819	3819	HY000	ck_payments_token_nonempty	empty request token
+N42	PASS	3819	3819	HY000	ck_accounts_state	invalid login state
+N43	PASS	1062	1062	23000	uq_invites_verifier	duplicate retained invitation verifier
+N44	PASS	3819	3819	HY000	ck_complaints_text	empty complaint text
+N45	PASS	3819	3819	HY000	ck_audit_events_descriptor_nonempty	blank historical descriptor
+N46	PASS	3819	3819	HY000	ck_tariff_versions_draft_fields	invalid effective-month date shape
+N47	PASS	3819	3819	HY000	ck_consumers_identity	leading space on canonical consumer reference
+N48	PASS	3819	3819	HY000	ck_accounts_identity	empty credential verifier
+N49	PASS	3819	3819	HY000	ck_readings_slot	invalid reading-month coordinate
+N50	PASS	1264	1264	22003	rate_inr_per_kwh	strict decimal overflow
+P07	PASS	0	0	00000	-	unused consumer deletion preserves historical audit target
+P08	PASS	0	0	00000	-	rollback removes all temporary fixture rows
+Summary	58 passed	0 failed	0 unexpected errors
+Post-rollback exact row counts	consumers=0	user_accounts=0	enrollment_invitations=0	meters=0	meter_readings=0	tariff_versions=0	tariff_slabs=0	bills=0	bill_items=0	payments=0	complaints=0	complaint_events=0	audit_events=0

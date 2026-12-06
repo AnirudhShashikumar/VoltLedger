@@ -4,6 +4,12 @@ Work proceeds from approved domain rules through conceptual and logical design, 
 
 Each checkpoint below is a proposed Git message. Commit and push require permission. Verification commands for future milestones describe the scripts or paths to deliver in those milestones. Run all database commands with the dedicated authorized identity and an appropriate target. Keep evidence under `docs/evidence/` with fixture and command context. Verify [project status](PROJECT_STATUS.md) before starting any milestone.
 
+## Intermediate faculty deadline track
+
+The [D0–D9 plan](DEADLINE_SUBMISSION_PLAN.md) sets the immediate order for the **Monday, 7 December 2026** database-design and SQL submission. D0 is complete. **D1 awaits explicit approval** and finishes the native draw.io ER review before D2 physical table creation. D1 also produces the native relational drawing. The [faculty notice](../references/FACULTY_INTERMEDIATE_SUBMISSION_NOTICE.md) specifies this intermediate packet. D2 maps to a defined slice of M4, D3 to optional M5 demonstrations, D4 to part of M6, D5–D7 to parts of M12/M13/M14, D8 to report design and D9 to integration and submission checks. See the deadline plan for all gates and durations.
+
+Each original milestone retains its full scope and acceptance criteria. Backend and frontend milestones are deferred until the database packet is ready. Deadline query IDs belong to the [intermediate SQL plan](SQL_ASSESSMENT_QUERY_PLAN.md); the 18-query original portfolio below retains its existing numbering.
+
 ## M0 — Workspace and project context initialization
 
 - **Objective and dependency.** Convert the supplied brief and faculty sources into durable workspace instructions. Use the existing repository, references and prior environment evidence.

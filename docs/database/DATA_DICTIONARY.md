@@ -1,12 +1,14 @@
 # VoltLedger data dictionary
 
-Proposed MySQL 8.4 column definitions. **NN** is required, **N** is nullable with NULL default, and **—** means no supplied default. **I** internal, **P** personal, **F** financial, **S** security-restricted. All examples are synthetic. ID means BIGINT UNSIGNED; generated only for single-column surrogate PKs. B marks VARCHAR with utf8mb4_0900_bin, code text is case-sensitive, and other text inherits utf8mb4_0900_ai_ci. Canonical identifiers reject leading/trailing whitespace and controls. UTC means DATETIME(6) supplied explicitly in UTC. See the [key register](KEYS_AND_CONSTRAINTS.md) for named row and uniqueness predicates.
+These 88 column definitions match the executed MySQL 8.4.13 schema in both D2 targets. **NN** is required, **N** is nullable with a `DEFAULT NULL`, and **—** means no supplied default. **I** means internal, **P** personal, **F** financial and **S** security-restricted. Examples are synthetic. ID means `BIGINT UNSIGNED`. The 11 single-column surrogate PKs use `AUTO_INCREMENT`. B means `utf8mb4_0900_bin` on `VARCHAR`. Other text inherits `utf8mb4_0900_ai_ci`. The write boundary validates canonical identifiers, including surrounding whitespace and controls. UTC means the caller supplies `DATETIME(6)` values in UTC.
+
+The two non-NULL business defaults are `consumers.operational_state = 'ACTIVE'` and `user_accounts.access_state = 'ENABLED'`. Both were observed in metadata and exercised by omitting the columns on insert. The key register and verification report identify the 21 CHECKs and eight scoped unique indexes. Functional index parts are internal to MySQL and do not add visible columns. [Keys and constraints](KEYS_AND_CONSTRAINTS.md) · [Physical verification](PHYSICAL_SCHEMA_VERIFICATION.md)
 
 ## consumers
 
 Operational profiles. BR-AUTH-01, BR-METER-01, BR-COMPLAINT-01, BR-RETENTION-01.
 
-| Column | Proposed type | Null/default | Key | Meaning and lifecycle | Class / example |
+| Column | MySQL type | Null/default | Key | Meaning and lifecycle | Class / example |
 | --- | --- | --- | --- | --- | --- |
 | consumer_id | ID | NN/generated | PK | Stable internal identity | I / 101 |
 | consumer_ref | VARCHAR(32) B | NN/— | AK | Immutable nonempty reference | P / CV-101 |
@@ -18,7 +20,7 @@ Operational profiles. BR-AUTH-01, BR-METER-01, BR-COMPLAINT-01, BR-RETENTION-01.
 
 Credentials and enduring actor identities. BR-AUTH-01, BR-PAYMENT-02, BR-COMPLAINT-02, BR-RETENTION-01.
 
-| Column | Proposed type | Null/default | Key | Meaning and lifecycle | Class / example |
+| Column | MySQL type | Null/default | Key | Meaning and lifecycle | Class / example |
 | --- | --- | --- | --- | --- | --- |
 | account_id | ID | NN/generated | PK | Stable actor | I / 10 |
 | account_ref | VARCHAR(32) B | NN/— | AK | Immutable canonical reference | I / AC-010 |
@@ -31,7 +33,7 @@ Credentials and enduring actor identities. BR-AUTH-01, BR-PAYMENT-02, BR-COMPLAI
 
 Grant and historical outcome. BR-AUTH-01, BR-RETENTION-01, CC-01–CC-02.
 
-| Column | Proposed type | Null/default | Key | Meaning and lifecycle | Class / example |
+| Column | MySQL type | Null/default | Key | Meaning and lifecycle | Class / example |
 | --- | --- | --- | --- | --- | --- |
 | invitation_id | ID | NN/generated | PK | Stable invitation identity | I / 20 |
 | invitation_ref | VARCHAR(32) B | NN/— | AK | Immutable grant reference | I / INV-020 |
@@ -47,7 +49,7 @@ Grant and historical outcome. BR-AUTH-01, BR-RETENTION-01, CC-01–CC-02.
 
 Service and ownership. BR-METER-01, BR-METER-02, BR-RETENTION-01.
 
-| Column | Proposed type | Null/default | Key | Meaning and lifecycle | Class / example |
+| Column | MySQL type | Null/default | Key | Meaning and lifecycle | Class / example |
 | --- | --- | --- | --- | --- | --- |
 | meter_id | ID | NN/generated | PK | Stable asset identity | I / 201 |
 | serial_number | VARCHAR(64) B | NN/— | AK | Immutable serial reserved while retained | I / MTR-A1 |
@@ -60,7 +62,7 @@ Service and ownership. BR-METER-01, BR-METER-02, BR-RETENTION-01.
 
 Observed cumulative values. BR-READING-01, BR-READING-02, BR-BILL-01, BR-CALENDAR-01.
 
-| Column | Proposed type | Null/default | Key | Meaning and lifecycle | Class / example |
+| Column | MySQL type | Null/default | Key | Meaning and lifecycle | Class / example |
 | --- | --- | --- | --- | --- | --- |
 | reading_id | ID | NN/generated | PK | Stable identity for either input role | I / 302 |
 | meter_id | ID | NN/— | FK F06, composite AK | Owning meter; immutable | I / 201 |
@@ -73,7 +75,7 @@ Observed cumulative values. BR-READING-01, BR-READING-02, BR-BILL-01, BR-CALENDA
 
 Shared tariff schedule. BR-TARIFF-01, BR-TARIFF-02.
 
-| Column | Proposed type | Null/default | Key | Meaning and lifecycle | Class / example |
+| Column | MySQL type | Null/default | Key | Meaning and lifecycle | Class / example |
 | --- | --- | --- | --- | --- | --- |
 | tariff_version_id | ID | NN/generated | PK | Stable version identity | I / 401 |
 | version_ref | VARCHAR(32) B | NN/— | AK | Immutable draft/published reference | I / TV-001 |
@@ -86,12 +88,12 @@ Shared tariff schedule. BR-TARIFF-01, BR-TARIFF-02.
 
 Ordered bands. BR-TARIFF-01, BR-TARIFF-02, BR-BILL-02.
 
-| Column | Proposed type | Null/default | Key | Meaning and lifecycle | Class / example |
+| Column | MySQL type | Null/default | Key | Meaning and lifecycle | Class / example |
 | --- | --- | --- | --- | --- | --- |
 | slab_id | ID | NN/generated | PK | Stable band target for posted items | I / 410 |
 | tariff_version_id | ID | NN/— | FK F07, composite AK | Owning version | I / 401 |
 | slab_no | BIGINT UNSIGNED | NN/— | composite AK | Positive ordinal, frozen at publication | I / 1 |
-| lower_kwh | DECIMAL(12,3) | NN/— | scoped published uniqueness within version | Inclusive nonnegative bound | I / 0.000 |
+| lower_kwh | DECIMAL(12,3) | NN/— | Publication rule (guarded) | Inclusive nonnegative bound. The publication operation verifies distinct, contiguous lower bounds within the version. | I / 0.000 |
 | upper_kwh | DECIMAL(12,3) | N/NULL | — | Exclusive bound greater than lower; NULL is open end | I / 100.000 |
 | rate_inr_per_kwh | DECIMAL(8,4) | NN/— | — | Exact nonnegative rate frozen on publication | F / 3.0000 |
 
@@ -99,7 +101,7 @@ Ordered bands. BR-TARIFF-01, BR-TARIFF-02, BR-BILL-02.
 
 Issued immutable obligations. BR-BILL-01–BR-BILL-03, BR-CALENDAR-01.
 
-| Column | Proposed type | Null/default | Key | Meaning and lifecycle | Class / example |
+| Column | MySQL type | Null/default | Key | Meaning and lifecycle | Class / example |
 | --- | --- | --- | --- | --- | --- |
 | bill_id | ID | NN/generated | PK | Issued record identity | I / 501 |
 | bill_ref | VARCHAR(32) B | NN/— | AK | Immutable bill number | F / B-501 |
@@ -115,7 +117,7 @@ Issued immutable obligations. BR-BILL-01–BR-BILL-03, BR-CALENDAR-01.
 
 Immutable posted lines. BR-BILL-02, BR-BILL-03, CC-14–CC-15.
 
-| Column | Proposed type | Null/default | Key | Meaning and lifecycle | Class / example |
+| Column | MySQL type | Null/default | Key | Meaning and lifecycle | Class / example |
 | --- | --- | --- | --- | --- | --- |
 | bill_id | ID | NN/— | PK component, FK F12, scoped UQs | Owning bill | I / 501 |
 | line_no | BIGINT UNSIGNED | NN/— | PK component | Positive within bill | I / 1 |
@@ -126,7 +128,7 @@ Immutable posted lines. BR-BILL-02, BR-BILL-03, CC-14–CC-15.
 
 Successful simulated postings only. BR-PAYMENT-01, BR-PAYMENT-02.
 
-| Column | Proposed type | Null/default | Key | Meaning and lifecycle | Class / example |
+| Column | MySQL type | Null/default | Key | Meaning and lifecycle | Class / example |
 | --- | --- | --- | --- | --- | --- |
 | payment_id | ID | NN/generated | PK | Successful posting identity | I / 601 |
 | payment_ref | VARCHAR(32) B | NN/— | AK | Immutable canonical payment reference | F / PAY-601 |
@@ -141,7 +143,7 @@ Successful simulated postings only. BR-PAYMENT-01, BR-PAYMENT-02.
 
 Service cases. BR-COMPLAINT-01, BR-COMPLAINT-02.
 
-| Column | Proposed type | Null/default | Key | Meaning and lifecycle | Class / example |
+| Column | MySQL type | Null/default | Key | Meaning and lifecycle | Class / example |
 | --- | --- | --- | --- | --- | --- |
 | complaint_id | ID | NN/generated | PK | Stable case identity | I / 701 |
 | complaint_ref | VARCHAR(32) B | NN/— | AK | Immutable case reference | P / CMP-701 |
@@ -155,7 +157,7 @@ Service cases. BR-COMPLAINT-01, BR-COMPLAINT-02.
 
 Ordered immutable event history. BR-COMPLAINT-01, BR-COMPLAINT-02.
 
-| Column | Proposed type | Null/default | Key | Meaning and lifecycle | Class / example |
+| Column | MySQL type | Null/default | Key | Meaning and lifecycle | Class / example |
 | --- | --- | --- | --- | --- | --- |
 | complaint_id | ID | NN/— | PK component, FK F19 | Event owner | I / 701 |
 | event_seq | BIGINT UNSIGNED | NN/— | PK component | Positive, contiguous from 1 in one complaint | I / 1 |
@@ -169,7 +171,7 @@ Ordered immutable event history. BR-COMPLAINT-01, BR-COMPLAINT-02.
 
 Durable actor attribution. BR-RETENTION-01, BR-READING-02, NFR-AUDIT-01, CC-22.
 
-| Column | Proposed type | Null/default | Key | Meaning and lifecycle | Class / example |
+| Column | MySQL type | Null/default | Key | Meaning and lifecycle | Class / example |
 | --- | --- | --- | --- | --- | --- |
 | audit_id | ID | NN/generated | PK | Independent event identity | I / 801 |
 | audit_ref | VARCHAR(32) B | NN/— | AK | Immutable evidence reference | I / AUD-801 |

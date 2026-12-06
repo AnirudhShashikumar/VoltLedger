@@ -5,7 +5,10 @@
 - **M1** — Requirements and business rule documentation complete and approved.
 - **M2** — Conceptual design and Chen model verification complete.
 - **M3** — Logical relational design and normalization complete.
-- **Next gate** — Explicit authorization for M4, physical MySQL implementation.
+- **D0** — Intermediate faculty submission planning complete for Monday, 7 December 2026.
+- **D1** — Native draw.io diagrams generated, opened, exported and verified. Both PDFs are in local submission staging.
+- **D2** — Complete. The approved initial migration ran in isolated test and development. Metadata matched and all 58 isolated constraint cases passed.
+- **Next gate** — Authorize D4 for mandatory sample data. D3 remains optional and separately gated.
 
 ## Verified during M0
 
@@ -103,3 +106,33 @@ The [model](../database/CONCEPTUAL_DATA_MODEL.md), [complete Chen diagram](../da
 - [x] Verified relational SVG/PNG exports and editable source, Chapter 4, five source fingerprints, 265 local documentation links and whitespace. No application implementation, database execution, commit or push occurred.
 
 See [logical schema](../database/RELATIONAL_SCHEMA.md), [relational validation](../database/RELATIONAL_MODEL_VALIDATION.md), [Chapter 4 draft](../academic/CHAPTER_04_DATABASE_DESIGN.md) and [M3 design decisions](DECISION_LOG.md#m3-relational-decisions).
+
+## D0 intermediate submission baseline
+
+- **Authorization and status at D0** — D0 complete. D1–D9 awaited approval at that checkpoint.
+- **Deadline** — Monday, 7 December 2026. Exact cutoff/timezone, team number and official Drive URL are pending. Use Asia/Kolkata for internal planning.
+- **Entry repository** — Clean main, aligned with local origin/main at 39cc878. Original references, baseline Workbench screenshot and approved M0–M3 design retained.
+- **Reusable** — Full 13-entity Chen source, relational designs for 13 relations and 21 FK paths, 3NF/FD proof, data dictionary and Chapter 4. Existing diagrams are programmatically rendered.
+- **Evidence owed** — Native draw.io sources opened, reviewed and exported in draw.io. Physical MySQL schema, deterministic sample rows, eight genuine Workbench outputs, selected-index EXPLAIN, final PDFs and clean execution of the consolidated script.
+- **Scope** — D0 added planning Markdown and a verbatim copy of the supplied notice. It performed no MySQL work, draw.io edits/exports, implementation, upload, commit or push. D1 is the shortest authorized next step once approved.
+- **Checks** — Verified the notice byte-for-byte, all 28 compliance entries, the 10 deadline stages, eight planned screenshot IDs, 332 local links and five original fingerprints. Git whitespace checks passed.
+
+[D0 plan](DEADLINE_SUBMISSION_PLAN.md), [faculty compliance](DEADLINE_REQUIREMENTS_TRACEABILITY.md), [query plan](SQL_ASSESSMENT_QUERY_PLAN.md), [evidence plan](SUBMISSION_EVIDENCE_PLAN.md), [release checklist](SUBMISSION_CHECKLIST.md).
+
+## D1 faculty diagrams
+
+| Check | Verified result |
+| --- | --- |
+| Chen structure | Four pages, 13 entity types, 78 attributes, 22 relationships and 44 endpoints. Nine strong types, four weak types and four identifying relationships. Verified both reading roles, recursive meter roles, key notation and the logical primary-key crosswalk. [Native source](../database/diagrams/drawio/VoltLedger_Chen_ER.drawio) · [01 ER diagram PDF](../../submission-staging/TXX_Electricity%20Bill%20Management%20System/01_ER_Diagram.pdf) |
+| Relational structure | Three pages, 13 relations, 88 columns and 21 FK-to-PK arrows. Verified referencing columns, referenced primary keys, alternate-key groups, composite primary keys, types and nullable paths. [Native source](../database/diagrams/drawio/VoltLedger_Relational_Schema.drawio) · [02 relational schema PDF](../../submission-staging/TXX_Electricity%20Bill%20Management%20System/02_Relational_Schema_Diagram.pdf) |
+| Native editor and PDFs | draw.io Desktop 32.8.0 opened both native files through its CLI and exported all seven PDF pages. Its XML export preserved each native object ID, label, parent and connector terminal. All seven PDF pages were visually inspected and their text was checked against the native labels. |
+| Preservation and whitespace | The original reference and environment fingerprints, the D0 faculty notice and the original M2/M3 figure hashes match. `git diff --check` passed. |
+| Release boundary | The M3 logical diagram is ready for D2 comparison. Staging uses `TXX` until the team number is confirmed. Exact cutoff and official Drive details remain pending for handoff. |
+
+## D2 authentication checkpoint
+
+The initial local socket attempts returned error `1045`. Both schema-scoped non-root login paths subsequently authenticated, and cross-schema access was denied in both directions. [Initial checkpoint](../evidence/database/D2_MYSQL_PREFLIGHT.md) · [Authenticated evidence](../evidence/database/D2_AUTHENTICATED_PREFLIGHT.txt)
+
+## D2 physical schema verification
+
+The 13 relations, 88 columns, 21 FK paths, 30 unconditional candidate keys, eight scoped unique indexes and 21 enforced CHECKs matched across both schemas. The test suite passed eight positive and 50 expected negative cases. Test rollback and a separate development count confirmed zero persisted fixtures. The data dictionary, editable relational diagram and staged PDF now reflect executed MySQL metadata. [Physical verification and per-table results](../database/PHYSICAL_SCHEMA_VERIFICATION.md)

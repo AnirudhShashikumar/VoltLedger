@@ -94,3 +94,13 @@ Open design work remains M3 relation mapping and FD analysis, M5 transactional g
 | DL-35 | Use immediate restrictive FK defaults and explicit eligible deletions. Keep actor links, not live audit-target links. M4 verifies FK/CHECK coexistence and accounts/grants. | M4/M5/M7. No credentials, databases or migrations introduced in M3. |
 
 M4 must verify proposed syntax and catalogue metadata on the recorded server. M5 owns transactional correctness and lock/isolation choices. M7 owns credential and session configuration. M12 owns measured physical index decisions.
+
+## Faculty intermediate submission decisions
+
+| ID | Decision and rationale | Gate |
+| --- | --- | --- |
+| DL-36 | Preserve the faculty's 7 December notice verbatim. Run a temporary database-only D0–D9 track while retaining all M0–M15 acceptance gates and approved M1–M3 semantics. | D0 planning verified. Exact cutoff and timezone, real team number, official Drive link pending. |
+| DL-37 | Preserve the programmatic design and use native editable draw.io versions for both complete diagrams, opened and exported in the editor. The complete Chen view satisfies tool and model scope and precedes table creation. | D1 requires explicit authorization and actual editor/export evidence. |
+| DL-38 | Keep exactly eight primary deadline demonstrations and corresponding Workbench captures. Record optimizer and optional SQL evidence under separate IDs. The full project retains its original query numbering. | D5–D7, D9 execution. |
+| DL-39 | Prioritize mandatory correctness and evidence. If time tightens, defer the optional routine, immutable-payment trigger and separate COMMIT/ROLLBACK demonstrations. Keep verified numeric seed facts and use isolated targets. | D2–D9, no change to approved schema or eventual operational transaction standards. |
+| DL-40 | Treat the final packet as a separately staged artifact set with verified execution and no real data or secrets. Use TXX as a local placeholder and require the official folder and approval for upload. | D9, after administrative details are confirmed. |
