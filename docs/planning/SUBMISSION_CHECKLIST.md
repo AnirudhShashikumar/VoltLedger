@@ -20,7 +20,7 @@ This is the database-design and SQL packet due **Monday, 7 December 2026**. The 
 
 ## Local staging directory
 
-The two D1 PDFs are staged under `TXX`. Apply the confirmed team number at handoff. The directory layout for the full packet is shown below.
+All five submission entries are staged and verified under `TXX`. Apply the confirmed team number at handoff.
 
     submission-staging/
       TXX_Electricity Bill Management System/
@@ -29,18 +29,20 @@ The two D1 PDFs are staged under `TXX`. Apply the confirmed team number at hando
         03_Normalisation_and_Table_Descriptions.pdf
         04_VoltLedger_Complete_SQL.sql
         05_Query_Output_Screenshots/
-          Q01_Insert_Consumer.png
-          Q02_Update_Consumer.png
-          Q03_Delete_Unused_Consumer.png
-          Q04_Consumer_Bills_Meter_Tariff.png
-          Q05_Outstanding_Bills.png
-          Q06_Above_Average_Consumption.png
-          Q07_Unresolved_Complaints.png
-          Q08_High_Consumption_Report.png
-          O01a_EXPLAIN_Before.png
-          O01b_EXPLAIN_After.png
+          Q01_INSERT.png
+          Q02_UPDATE.png
+          Q03_DELETE.png
+          Q04_JOIN_BILLING.png
+          Q05_JOIN_OUTSTANDING.png
+          Q06_SUBQUERY_CONSUMPTION.png
+          Q07_SUBQUERY_COMPLAINTS.png
+          Q08_GROUP_BY_HAVING.png
+          O01_01_EXPLAIN_BEFORE.png
+          O01_02_CREATE_INDEX.png
+          O01_03_EXPLAIN_AFTER.png
+          O01_04_RESULT_COMPARISON.png
 
-Use permitted PNG filenames for diagrams only if exporting approved PNGs. Record any optional O01c or X-series evidence under its separate identifier and keep Q01–Q08 ordered. Native sources, review notes, execution logs and metadata stay outside the submitted folder unless faculty requests them.
+Use permitted PNG filenames for diagrams only if exporting approved PNGs. Record any optional X-series evidence under its separate identifier and keep Q01–Q08 ordered. Native sources, review notes, execution logs and metadata stay outside the submitted folder unless faculty requests them.
 
 ## D2 physical schema acceptance
 
@@ -52,14 +54,52 @@ Use permitted PNG filenames for diagrams only if exporting approved PNGs. Record
 ## Mandatory release checks
 
 - [x] **02 after D2** Reconcile the staged relational diagram with tested and executed MySQL metadata. The updated three-page PDF is staged and verified.
-- [ ] **03:** Include the approved entity/relationship mapping, all 13 normalization assessments, candidate keys and dependencies, full worked UNF-to-3NF example, final decomposition, and one column/type/constraint/description table per relation. Include PK, FK and effective ON DELETE rules, NOT NULL, unique/conditional keys, CHECK and applicable defaults. Follow the [report blueprint](../academic/REPORT_BLUEPRINT.md) for relevant typography, captions, margins and evidence distinction. Render and inspect every page.
-- [ ] **04:** Consolidate from modular source. Include authorized isolated database creation/selection, table definitions, constraints, index definitions, synthetic inserts, Q01–Q08 with verification SELECTs, and supplementary EXPLAIN. Include optional routines, triggers and COMMIT/ROLLBACK demonstrations only if verified. Mark any larger optimizer fixture experiment as opt-in for the isolated proof environment.
-- [ ] **04 clean run:** Verify an empty approved target before running. Use a schema-scoped authorized account and a client configured to stop on errors. Capture actual results of the exact final script hash. Confirm the chosen target, table count, main-table seed counts, reconciled bills and payments, Q01–Q08, and expected selected-index evidence. Intentional error probes execute in a separate controlled pass. Exclude credentials, machine-specific paths, unrelated destructive commands and unsafe defaults.
-- [ ] **05:** Verify all eight genuine Workbench images against the final SQL and capture manifest. Check numbered filenames, dates, filters, no stale screenshots, real DML verification, legible grids, and O01a–O01b selected-index proof.
+- [x] **03** Staged the 29-page normalization and table descriptions PDF. Verified the full worked UNF-to-3NF example, all 13 proofs and dictionary tables, 88 columns and the implemented constraints. [D8 verification and page crosswalk](../evidence/database/D8_DOCUMENT_VERIFICATION.md)
+- [x] **04 assembly** Staged the eight-section SQL from the approved migration, fixture and eight assessed queries. Verified the empty-schema contract, protected-target rejection and O01 cleanup statement. [D9 SQL audit](../evidence/database/D9_FINAL_SUBMISSION_AUDIT.md)
+- [x] **04 clean run** Ran the exact file as the non-root replay account in an empty target with stop-on-error. Exit 0, empty stderr and final PASS. Verified D2 schema, all D4 fingerprints, financial totals, Q01–Q08 and O01 plans and cleanup. [Replay output](../evidence/database/D9_REPLAY_EXECUTION.tsv)
+- [x] **05** Verified eight assessed query images and four O01 Workbench images against the SQL and capture manifest. Checked filenames, dates, filters, mutation results, legible grids and the selected key. [Screenshot inventory](../evidence/database/D7_SCREENSHOT_INVENTORY.tsv)
 - [ ] **Handoff:** Confirm faculty's exact cutoff/timezone, real team number, official Drive folder and access. Validate the local package filenames and open all files. Only upload with authorization and retain the actual receipt or Drive verification if uploaded.
+
+## D4 sample data acceptance
+
+- [x] Load the exact portable SQL first in isolated test, verify rollback and confirm the repeat-load guard. Load the same SQL in the empty development target.
+- [x] Verify 532 rows and matching fingerprints across all 13 relations. Record zero integrity violations and independently reconcile all 36 bills and 118 line items.
+- [x] Verify sample-data minimums in the main relations and record the reason for the smaller tariff configuration tables.
+- [x] Record Q01–Q08 fixture coverage and reserve the absent `CV-D5-CRUD` reference. [D4 verification evidence](../evidence/database/D4_SEED_VERIFICATION.md)
+
+## D5 assessed query acceptance
+
+- [x] Implement eight canonical SQL modules and one verified portable bundle.
+- [x] Execute two runs per schema, verify one affected row per mutation and reconcile Q04–Q08 independently.
+- [x] Check the ledger controls, 532 original rows, all 13 fingerprints and the absent disposable reference after each rollback. Record the legitimate counter advancement.
+- [x] Record real CLI outputs, viva explanations and all eight D7 screenshot names. [D5 evidence](../evidence/database/D5_QUERY_EXECUTION_RESULTS.md) · [D7 manifest](../evidence/database/D7_QUERY_CAPTURE_MANIFEST.md)
+
+## D6 index comparison acceptance
+
+- [x] Capture actual baseline and indexed plans on identical data, query text and UTC bounds. Verify natural `range` selection and equal financial results.
+- [x] Record estimated and actual iterator rows, nine-run medians and timing limits. Preserve all three EXPLAIN formats.
+- [x] Remove the test-only index. Confirm both schemas match the D2 constraints and D4 fixture and reserve four O01 captures. [D6 execution evidence](../evidence/database/D6_OPTIMIZATION_RESULTS.md)
+
+## D7 Workbench screenshot acceptance
+
+- [x] Run the eight canonical query blocks and capture native Workbench output with a non-root connection to `voltledger_test`. Verify the CRUD rollback and zero demo rows.
+- [x] Stage the four O01 images with matching date bounds, selected-key proof, estimated rows of 32 and 2, and two payments totaling INR 931.04 in each phase.
+- [x] Inspect all 12 staged PNGs and match filenames and SHA-256 values. Verify both live schemas against D2 and D4 after cleanup and recheck the faculty reference fingerprints. [D7 verification results](../evidence/database/D7_SCREENSHOT_CAPTURE_RESULTS.md)
+
+## D8 academic document acceptance
+
+- [x] Export the faculty PDF and retain the editable DOCX in academic documentation. Inspect every page and verify text extraction, contents and embedded fonts.
+- [x] Reconcile entity relationships, keys, 3NF proofs and the complete dictionary to D2. Map A1–A8 to actual pages across the three staged PDFs.
+- [x] Verify the original faculty references, both diagrams, 12 staged screenshot hashes and live D2 and D4 evidence. [D8 verification](../evidence/database/D8_DOCUMENT_VERIFICATION.md)
+
+## D9 release acceptance
+
+- [x] Verify the exact package layout, 16 artifact checksums, three approved PDF page counts and all 12 D7 PNG dimensions. [Final artifact inventory](../evidence/database/D9_FINAL_ARTIFACT_INVENTORY.tsv)
+- [x] Verify original faculty references and the live read-only D2 and D4 baselines in both original databases.
+- [x] Executed the exact staged file as the non-root replay identity. D2 metadata, 13 D4 fingerprints, 759 integrity assertions, eight D5 grids, O01 actual plans and cleanup all passed. [Replay integrity evidence](../evidence/database/D9_REPLAY_FIXTURE.tsv)
+- [x] Record the A1–A8 and B1–B9 requirements, actual replay outputs and administrative handoff. [D9 audit](../evidence/database/D9_FINAL_SUBMISSION_AUDIT.md)
 
 ## Optional material
 
 - [ ] If time allows, independently run and review the progressive slab procedure, immutable-payment trigger and controlled COMMIT/ROLLBACK examples. Stage actual X-series evidence only for completed work.
-- [ ] If useful, retain O01c EXPLAIN ANALYZE with observed rows and timing for the read-only test.
 - [ ] If optional work is deferred, record the omission while preserving the mandatory package and clean-run proof.

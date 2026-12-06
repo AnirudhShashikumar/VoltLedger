@@ -1,0 +1,177 @@
+SEED_SHA256	810b76d5b96c9df9186318cdeb8ff0ff450254cc9547f6bdaa8c8d44d0e3c53f	AS_OF	2026-12-06T12:00:00+05:30
+PRELOAD	test	voltledger_test	voltledger_test@localhost	8.4.13	consumers=0	user_accounts=0	enrollment_invitations=0	meters=0	meter_readings=0	tariff_versions=0	tariff_slabs=0	bills=0	bill_items=0	payments=0	complaints=0	complaint_events=0	audit_events=0
+SCHEMA	test-rehearsal	voltledger_test	voltledger_test@localhost	8.4.13	UTC	FK checks 1
+TABLE	consumers	18	de5009fe3204df07436afa958126210fcb7e1a466f024ca845ba809a6b291a8f
+TABLE	user_accounts	17	a6d7a9426cc9dddddd56ba04bb32dd7b18a51ef82c01beed2f0f9f68945e653c
+TABLE	enrollment_invitations	18	6e1fe151e2ae9008e9c924386201ba02e409264eb8b46cb3fb018e17040a29ae
+TABLE	meters	18	5b5572f29e86c9ac4f99ec2504d40528c1e7f14750bcd779db452a11d318d3da
+TABLE	meter_readings	54	918b06891bfe183b800cca3b93f320bd4a7720e67fb3514c37e805ea2607b3e6
+TABLE	tariff_versions	2	3ae61ba15dfe06a73be4596df742835a2b1d6ed808515d281d8a9115ad50de91
+TABLE	tariff_slabs	8	7dcd07fb7f8fd4583278f826f8f1d1b79940c86648b1dbe94c5fc42796d142df
+TABLE	bills	36	5336167aca43445dbcbb437315772b2004f1ff48a8bea3f34bc792be2a23b55a
+TABLE	bill_items	118	8046d0a1da72f38c4c5f07cbf8a580d40890faca8ddb19cf560a6f92241a70d4
+TABLE	payments	32	ea0ca6907c98a20550e7f19f0369c277b8f57b167e2de6675191794d94692b60
+TABLE	complaints	18	4ac81d3d35cbb85d671e549517f34753f07f9d2876fb212330c63260912dd9ed
+TABLE	complaint_events	49	4ad66a5112e0fb0dfa1d3b62fc9b5c5c30b936d4c84c0d8069cfb773fe42b74f
+TABLE	audit_events	144	a916f20812631339064a480cc95c6a39c8eaf922eed224d5911790ef85744539
+TOTAL	532	916f9eeb4a406cc36179de1ee3e3c484e848963aa5ce5450f1683baf14ad1e9e
+INVITATION	expired	1
+INVITATION	pending	1
+INVITATION	redeemed	15
+INVITATION	revoked	1
+PAYMENT	billed_paise	4331996
+PAYMENT	late	6
+PAYMENT	multiple_bills	4
+PAYMENT	not_due_open_bills	11
+PAYMENT	on_time	26
+PAYMENT	outstanding_paise	2193242
+PAYMENT	overdue_bills	9
+PAYMENT	paid_paise	2138754
+COMPLAINT_PATH	bill	6
+COMPLAINT_PATH	general	6
+COMPLAINT_PATH	meter	6
+COMPLAINT_LATEST	CLOSED	4
+COMPLAINT_LATEST	IN_PROGRESS	5
+COMPLAINT_LATEST	OPEN	4
+COMPLAINT_LATEST	RESOLVED	5
+REOPENED_BY	admin	1
+REOPENED_BY	owner	1
+BILL_STATUS	2026-10-01	PAID	NOT_OVERDUE	9
+BILL_STATUS	2026-10-01	PARTIALLY_PAID	OVERDUE	6
+BILL_STATUS	2026-10-01	UNPAID	OVERDUE	3
+BILL_STATUS	2026-11-01	PAID	NOT_OVERDUE	7
+BILL_STATUS	2026-11-01	PARTIALLY_PAID	NOT_OVERDUE	6
+BILL_STATUS	2026-11-01	UNPAID	NOT_OVERDUE	5
+BASELINE_TARIFF	0.000	100.00
+BASELINE_TARIFF	100.000	400.00
+BASELINE_TARIFF	200.000	850.00
+BASELINE_TARIFF	300.000	1450.00
+BASELINE_TARIFF	301.000	1457.50
+BASELINE_TARIFF	350.000	1825.00
+BASELINE_TARIFF	0.005	100.02
+BASELINE_TARIFF	100.010	400.05
+CONSUMPTION	min_kWh=0.000	max_kWh=1138.745
+QUERY_FIXTURE	Q06	November cohort=18	average_kWh=250.125	above=7	equal=1
+QUERY_FIXTURE	Q07	unique_unresolved_owners=8	unresolved_cases=9
+QUERY_FIXTURE	Q08	qualifying_owners=5	CV-D4-001_kWh=340.000	CV-D4-002_kWh=300.000
+CHECK	exact relation counts	13	0
+CHECK	21 FK paths without orphans	21	0
+CHECK	synthetic account and linked profile	17	0
+CHECK	invitation issuer, timeline and allowed state	18	0
+CHECK	redeemed grant matches its unique account	15	0
+CHECK	live invitation has verifier and unenrolled subject	1	0
+CHECK	each consumer account follows redemption	1	0
+CHECK	enrollment scenario coverage	1	0
+CHECK	approved audit action types, chronology and safe narrative	144	0
+CHECK	audit event provenance	143	0
+CHECK	commissioned baseline and two exact closing slots	18	0
+CHECK	reading chronology and nondecreasing cumulative register	54	0
+CHECK	late capture reason	1	0
+CHECK	late-entry demonstration present	1	0
+CHECK	published tariff rates, chronology and ordered contiguous bands	2	0
+CHECK	successor publication order and complete tariff periods	1	0
+CHECK	eligible billing period, pinned reading roles, historical tariff and due date	36	0
+CHECK	integer-paise recomputation of every bill item	36	0
+CHECK	exact bill total and posted item sum	36	0
+CHECK	approved academic tariff examples	8	0
+CHECK	exact billing cohort	1	0
+CHECK	payment cap, chronology and authorized actor	32	0
+CHECK	account-scoped request tokens and receipts	32	0
+CHECK	nonnegative derived balances	36	0
+CHECK	payment demonstration coverage	1	0
+CHECK	exactly one approved complaint subject path	18	0
+CHECK	complaint has initial OPEN event	18	0
+CHECK	complaint chronology, authorized transitions and note rules	49	0
+CHECK	complaint demonstration coverage	1	0
+CHECK	Q01-Q03 reference available	1	0
+CHECK	Q06 above, equal and below same cohort average	1	0
+CHECK	Q07 unresolved owners across context branches with deduplication	1	0
+CHECK	Q08 multi-meter qualification and exact threshold exclusion	1	0
+ROLLBACK	test-rehearsal	all 13 tables empty
+SCHEMA	test	voltledger_test	voltledger_test@localhost	8.4.13	UTC	FK checks 1
+TABLE	consumers	18	de5009fe3204df07436afa958126210fcb7e1a466f024ca845ba809a6b291a8f
+TABLE	user_accounts	17	a6d7a9426cc9dddddd56ba04bb32dd7b18a51ef82c01beed2f0f9f68945e653c
+TABLE	enrollment_invitations	18	6e1fe151e2ae9008e9c924386201ba02e409264eb8b46cb3fb018e17040a29ae
+TABLE	meters	18	5b5572f29e86c9ac4f99ec2504d40528c1e7f14750bcd779db452a11d318d3da
+TABLE	meter_readings	54	918b06891bfe183b800cca3b93f320bd4a7720e67fb3514c37e805ea2607b3e6
+TABLE	tariff_versions	2	3ae61ba15dfe06a73be4596df742835a2b1d6ed808515d281d8a9115ad50de91
+TABLE	tariff_slabs	8	7dcd07fb7f8fd4583278f826f8f1d1b79940c86648b1dbe94c5fc42796d142df
+TABLE	bills	36	5336167aca43445dbcbb437315772b2004f1ff48a8bea3f34bc792be2a23b55a
+TABLE	bill_items	118	8046d0a1da72f38c4c5f07cbf8a580d40890faca8ddb19cf560a6f92241a70d4
+TABLE	payments	32	ea0ca6907c98a20550e7f19f0369c277b8f57b167e2de6675191794d94692b60
+TABLE	complaints	18	4ac81d3d35cbb85d671e549517f34753f07f9d2876fb212330c63260912dd9ed
+TABLE	complaint_events	49	4ad66a5112e0fb0dfa1d3b62fc9b5c5c30b936d4c84c0d8069cfb773fe42b74f
+TABLE	audit_events	144	a916f20812631339064a480cc95c6a39c8eaf922eed224d5911790ef85744539
+TOTAL	532	916f9eeb4a406cc36179de1ee3e3c484e848963aa5ce5450f1683baf14ad1e9e
+INVITATION	expired	1
+INVITATION	pending	1
+INVITATION	redeemed	15
+INVITATION	revoked	1
+PAYMENT	billed_paise	4331996
+PAYMENT	late	6
+PAYMENT	multiple_bills	4
+PAYMENT	not_due_open_bills	11
+PAYMENT	on_time	26
+PAYMENT	outstanding_paise	2193242
+PAYMENT	overdue_bills	9
+PAYMENT	paid_paise	2138754
+COMPLAINT_PATH	bill	6
+COMPLAINT_PATH	general	6
+COMPLAINT_PATH	meter	6
+COMPLAINT_LATEST	CLOSED	4
+COMPLAINT_LATEST	IN_PROGRESS	5
+COMPLAINT_LATEST	OPEN	4
+COMPLAINT_LATEST	RESOLVED	5
+REOPENED_BY	admin	1
+REOPENED_BY	owner	1
+BILL_STATUS	2026-10-01	PAID	NOT_OVERDUE	9
+BILL_STATUS	2026-10-01	PARTIALLY_PAID	OVERDUE	6
+BILL_STATUS	2026-10-01	UNPAID	OVERDUE	3
+BILL_STATUS	2026-11-01	PAID	NOT_OVERDUE	7
+BILL_STATUS	2026-11-01	PARTIALLY_PAID	NOT_OVERDUE	6
+BILL_STATUS	2026-11-01	UNPAID	NOT_OVERDUE	5
+BASELINE_TARIFF	0.000	100.00
+BASELINE_TARIFF	100.000	400.00
+BASELINE_TARIFF	200.000	850.00
+BASELINE_TARIFF	300.000	1450.00
+BASELINE_TARIFF	301.000	1457.50
+BASELINE_TARIFF	350.000	1825.00
+BASELINE_TARIFF	0.005	100.02
+BASELINE_TARIFF	100.010	400.05
+CONSUMPTION	min_kWh=0.000	max_kWh=1138.745
+QUERY_FIXTURE	Q06	November cohort=18	average_kWh=250.125	above=7	equal=1
+QUERY_FIXTURE	Q07	unique_unresolved_owners=8	unresolved_cases=9
+QUERY_FIXTURE	Q08	qualifying_owners=5	CV-D4-001_kWh=340.000	CV-D4-002_kWh=300.000
+CHECK	exact relation counts	13	0
+CHECK	21 FK paths without orphans	21	0
+CHECK	synthetic account and linked profile	17	0
+CHECK	invitation issuer, timeline and allowed state	18	0
+CHECK	redeemed grant matches its unique account	15	0
+CHECK	live invitation has verifier and unenrolled subject	1	0
+CHECK	each consumer account follows redemption	1	0
+CHECK	enrollment scenario coverage	1	0
+CHECK	approved audit action types, chronology and safe narrative	144	0
+CHECK	audit event provenance	143	0
+CHECK	commissioned baseline and two exact closing slots	18	0
+CHECK	reading chronology and nondecreasing cumulative register	54	0
+CHECK	late capture reason	1	0
+CHECK	late-entry demonstration present	1	0
+CHECK	published tariff rates, chronology and ordered contiguous bands	2	0
+CHECK	successor publication order and complete tariff periods	1	0
+CHECK	eligible billing period, pinned reading roles, historical tariff and due date	36	0
+CHECK	integer-paise recomputation of every bill item	36	0
+CHECK	exact bill total and posted item sum	36	0
+CHECK	approved academic tariff examples	8	0
+CHECK	exact billing cohort	1	0
+CHECK	payment cap, chronology and authorized actor	32	0
+CHECK	account-scoped request tokens and receipts	32	0
+CHECK	nonnegative derived balances	36	0
+CHECK	payment demonstration coverage	1	0
+CHECK	exactly one approved complaint subject path	18	0
+CHECK	complaint has initial OPEN event	18	0
+CHECK	complaint chronology, authorized transitions and note rules	49	0
+CHECK	complaint demonstration coverage	1	0
+CHECK	Q01-Q03 reference available	1	0
+CHECK	Q06 above, equal and below same cohort average	1	0
+CHECK	Q07 unresolved owners across context branches with deduplication	1	0
+CHECK	Q08 multi-meter qualification and exact threshold exclusion	1	0

@@ -8,7 +8,13 @@
 - **D0** — Intermediate faculty submission planning complete for Monday, 7 December 2026.
 - **D1** — Native draw.io diagrams generated, opened, exported and verified. Both PDFs are in local submission staging.
 - **D2** — Complete. The approved initial migration ran in isolated test and development. Metadata matched and all 58 isolated constraint cases passed.
-- **Next gate** — Authorize D4 for mandatory sample data. D3 remains optional and separately gated.
+- **D4** — Complete. The deterministic fixture loaded in test and development. Both contain 532 matching rows, with zero integrity violations.
+- **D5** — Complete. Eight assessed statements passed two runs in each schema, and all 13 fixture fingerprints matched D4 afterward.
+- **D6** — Complete. O01 selected the experimental payment-date index naturally. The access iterator went from 32 rows to two, and the financial result matched. The test index was removed after capture.
+- **D7** — Complete. Twelve authentic Workbench PNGs passed visual review and are staged. Both schemas passed D2 and D4 integrity checks after capture.
+- **D8** — Complete. The 29-page normalization and table descriptions PDF is staged, and the editable DOCX and A1–A8 page crosswalk are verified.
+- **D9** — Complete. The checksum-matched SQL passed the isolated replay, and the 16-file intermediate database package is technically ready.
+- **Next action** — Confirm the team number, exact faculty cutoff and official Drive location for the administrative handoff.
 
 ## Verified during M0
 
@@ -136,3 +142,27 @@ The initial local socket attempts returned error `1045`. Both schema-scoped non-
 ## D2 physical schema verification
 
 The 13 relations, 88 columns, 21 FK paths, 30 unconditional candidate keys, eight scoped unique indexes and 21 enforced CHECKs matched across both schemas. The test suite passed eight positive and 50 expected negative cases. Test rollback and a separate development count confirmed zero persisted fixtures. The data dictionary, editable relational diagram and staged PDF now reflect executed MySQL metadata. [Physical verification and per-table results](../database/PHYSICAL_SCHEMA_VERIFICATION.md)
+
+## D4 synthetic sample data verification
+
+The same seed committed in the isolated test and development schemas after a rollback rehearsal. All per-table content fingerprints match. Both schemas passed 759 integrity assertions with zero violations, including independent exact-arithmetic verification of 36 bills and 118 line items. October and November are the billed months and 6 December 2026 is the evaluation date. The reserved CRUD consumer reference is absent. [Seed design and D5 handoff](../database/SAMPLE_DATA_DESIGN.md) · [D4 execution evidence](../evidence/database/D4_SEED_VERIFICATION.md)
+
+## D5 assessed SQL verification
+
+Q01–Q03 each affected one disposable row and returned the fixture to its original logical state. Q04–Q08 returned 36, 20, seven, eight and five rows per run. Independent reconciliation matched the full result values, INR 21,932.42 outstanding and all 13 original relation fingerprints. The canonical bundle and raw CLI grids are ready for the D6 and D7 gates. [SQL portfolio](../database/ASSESSED_SQL_QUERIES.md) · [D5 execution evidence](../evidence/database/D5_QUERY_EXECUTION_RESULTS.md) · [D7 capture manifest](../evidence/database/D7_QUERY_CAPTURE_MANIFEST.md)
+
+## D6 index optimization verification
+
+The fixed 20 November collections report used the original 32-payment fixture. Its natural plan changed from `ALL` to `range` on `ix_payments_posted_at`. Actual access rows fell from 32 to two and the result remained two postings totaling INR 931.04. Both schemas retained 532 original rows and matching D2 metadata following test cleanup. The index is experiment-only, with no application migration. [Observed D6 comparison](../evidence/database/D6_OPTIMIZATION_RESULTS.md) · [D7 capture manifest](../evidence/database/D7_QUERY_CAPTURE_MANIFEST.md)
+
+## D7 Workbench execution evidence
+
+The eight assessed queries and four O01 steps are staged as native-resolution PNGs with a visual check and SHA-256 for each. The Q01–Q03 transaction rolled back and the O01 trial index was removed. Both schemas retained all 532 records, 13 matching content fingerprints, identical D2 metadata and the verified financial control totals. [Capture results](../evidence/database/D7_SCREENSHOT_CAPTURE_RESULTS.md) · [Screenshot inventory](../evidence/database/D7_SCREENSHOT_INVENTORY.tsv)
+
+## D8 normalization and table descriptions
+
+The report maps 13 Chen entities and 22 relationships, proves 3NF for each implemented relation, and documents 88 physical columns and all key and constraint categories. The B-501 example follows the independent line and payment streams from UNF to 3NF. All 29 PDF pages passed visual and searchable-text checks. Live read-only checks confirmed D2 structure and D4 fingerprints, and the staged diagrams and screenshots matched their preserved hashes. [D8 verification and A1–A8 page crosswalk](../evidence/database/D8_DOCUMENT_VERIFICATION.md)
+
+## D9 consolidated SQL and package audit
+
+The exact staged SQL ran as `voltledger_replay@localhost` in the empty replay schema. It matched the D2 metadata, all 13 D4 fingerprints and all eight D5 grids, and passed 759 integrity assertions with zero violations. O01 reproduced the 32-to-two actual access-row change with equal results, and the script removed both demonstration artifacts. Both original schemas and all prior submission files matched their baselines. [D9 audit and handoff](../evidence/database/D9_FINAL_SUBMISSION_AUDIT.md)

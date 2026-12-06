@@ -1,6 +1,6 @@
 # Faculty intermediate database submission plan
 
-**Due Monday, 7 December 2026.** The exact time, team number and official Google Drive link remain unknown. Use Asia/Kolkata for internal scheduling pending the faculty cutoff. Only D0 is authorized. [Verbatim notice](../references/FACULTY_INTERMEDIATE_SUBMISSION_NOTICE.md).
+**Due Monday, 7 December 2026.** The exact time, team number and official Google Drive link remain unknown. Use Asia/Kolkata for internal scheduling pending the faculty cutoff. D9 is complete and the staged intermediate database package is technically ready. [Verbatim notice](../references/FACULTY_INTERMEDIATE_SUBMISSION_NOTICE.md) · [Current project status](PROJECT_STATUS.md)
 
 The intermediate submission covers database design and SQL, particularly CO2, CO3 and CO4. It reuses the approved M1–M3 decisions. The full-stack project and complete report continue on the [M0–M15 roadmap](PROJECT_MASTER_PLAN.md). Deadline work advances only the mapped subset. Backend, frontend, authentication/session implementation and full application QA are deferred until this database package is ready and their milestones are authorized.
 
@@ -8,24 +8,24 @@ The intermediate submission covers database design and SQL, particularly CO2, CO
 
 - **Reusable conceptual design.** Thirteen entities, four weak types, 22 relationships, 22 constraints, 23 walkthroughs, complete diagram exports and rendering sources. [Conceptual model](../database/CONCEPTUAL_DATA_MODEL.md), [entity keys](../database/ENTITY_CATALOGUE.md), [relationship catalogue](../database/RELATIONSHIP_CATALOGUE.md).
 - **Reusable logical design.** Thirteen relations, 88 proposed columns, 30 unconditional candidate keys, 21 proposed FKs, separate relational diagrams, an FD and 3NF assessment, 32 logical cases and draft Chapter 4. [Schema](../database/RELATIONAL_SCHEMA.md), [normalization](../database/NORMALIZATION_ANALYSIS.md), [dictionary](../database/DATA_DICTIONARY.md), [Chapter 4](../academic/CHAPTER_04_DATABASE_DESIGN.md).
-- **Outstanding execution.** The existing programmatic diagrams provide design references. D1 needs native editor work and exports. There is an environment screenshot and no tracked native draw.io source, executable SQL, sample load, query screenshot or observed EXPLAIN output. The submit-ready PDFs and clean consolidated SQL run remain outstanding.
+- **Outstanding submission work.** Confirm the team number, exact cutoff and timezone, and official Drive folder and access. Apply the confirmed team number for the handoff. [D9 audit](../evidence/database/D9_FINAL_SUBMISSION_AUDIT.md)
 
 ## Ordered stages and approval gates
 
 | Stage | Maps to roadmap | Expected deliverable and evidence gate | Hands-on estimate |
 | --- | --- | --- | --- |
 | D0 Faculty reconciliation | M0/M1/M14 planning | Notice, compliance matrix, stage/evidence plans and checklist verified. **Complete.** | Completed planning |
-| D1 Faculty-compliant diagrams | M2/M3/M14 | Open both native draw.io sources, review scope and export readable diagrams. Complete full ER review before table creation. **Awaiting explicit approval.** | 2.5–4 h |
+| D1 Faculty-compliant diagrams | M2/M3/M14 | Open both native draw.io sources, review scope and export readable diagrams. Complete full ER review before table creation. | 2.5–4 h |
 | D2 Physical MySQL implementation | M4 and database-side M13 | Apply the approved 13-table schema on an isolated MySQL 8.4 target and verify constraints and privileges. Freeze the physical dictionary. | 2–3 h |
 | D3 Advanced SQL | M5 subset | Optional assessed billing procedure, immutable-payment trigger and transaction examples. Prove them in isolated trials. | 2–3.5 h additional |
 | D4 Meaningful sample data | M6 and database-side M13 | Deterministic fixture with minimum counts, exact totals and history/ownership reconciliation. | 1.5–2.5 h |
 | D5 Eight assessed queries | M12 subset | Execute exactly Q01–Q08 in order with the designated fixture and verify their results. | 0.75–1.25 h |
 | D6 Index optimization | M12 and database-side M13 | Matched EXPLAIN evidence showing an actual selected index and unchanged results. | 0.75–1.5 h |
-| D7 Workbench screenshots | M12/M13/M14 subsets | Capture eight real result grids and the optimization evidence. Number optional images separately. | 0.5–1 h |
-| D8 Tables and normalization PDF | M3/M14 | Final 13-table and 3NF PDF reconciled to D2. May overlap authorized D4–D7 after the schema freeze with separate team capacity. | 1–1.5 h |
-| D9 Consolidated script and release audit | M4/M6/M12/M13/M14/M15 subsets | Run exact final SQL on a fresh isolated target, reconcile evidence, and stage the folder. Upload only through the authorized handoff. | 0.75–1.5 h |
+| D7 Workbench screenshots | M12/M13/M14 subsets | **Complete.** Eight assessed outputs and four O01 screenshots staged and visually verified. [Capture results](../evidence/database/D7_SCREENSHOT_CAPTURE_RESULTS.md) | 0.5–1 h |
+| D8 Tables and normalization PDF | M3/M14 | **Complete.** Final 29-page PDF, editable DOCX and A1–A8 page crosswalk verified against D2. [Document verification](../evidence/database/D8_DOCUMENT_VERIFICATION.md) | 1–1.5 h |
+| D9 Consolidated script and release audit | M4/M6/M12/M13/M14/M15 subsets | **Complete.** The exact staged SQL passed isolated replay, data and query comparisons, cleanup and the final package audit. [D9 audit](../evidence/database/D9_FINAL_SUBMISSION_AUDIT.md) | 0.75–1.5 h |
 
-D2–D9 are planned. Advance within explicit authorization. Record partial milestone coverage and omitted optional work in [project status](PROJECT_STATUS.md).
+Advance within explicit authorization. Record partial milestone coverage and omitted optional work in [project status](PROJECT_STATUS.md).
 
 ## Critical path and fallback
 

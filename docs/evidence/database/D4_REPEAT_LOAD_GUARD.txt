@@ -1,0 +1,3 @@
+SEED_SHA256	810b76d5b96c9df9186318cdeb8ff0ff450254cc9547f6bdaa8c8d44d0e3c53f	AS_OF	2026-12-06T12:00:00+05:30
+PRELOAD	test	voltledger_test	voltledger_test@localhost	8.4.13	consumers=18	user_accounts=17	enrollment_invitations=18	meters=18	meter_readings=54	tariff_versions=2	tariff_slabs=8	bills=36	bill_items=118	payments=32	complaints=18	complaint_events=49	audit_events=144
+test target is nonempty. Refusing to load or alter existing fixtures.

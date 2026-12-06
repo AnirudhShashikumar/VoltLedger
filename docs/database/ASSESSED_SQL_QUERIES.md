@@ -1,0 +1,36 @@
+# D5 assessed SQL portfolio
+
+The eight statements use the approved D4 fixture. Execute Q01–Q03 in one dedicated database session and in order. Q01 starts a transaction and Q03 rolls it back after proving the DELETE. Run Q04–Q08 as standalone reports or through the combined script. The supporting SELECTs show exact mutation results and are outside the eight assessed statements. [Combined SQL](../../database/queries/assessed_queries.sql) · [Observed evidence](../evidence/database/D5_QUERY_EXECUTION_RESULTS.md)
+
+| SQL statement | Business objective | Main SQL concepts | Tables | Expected | Observed on each run | D7 screenshot |
+| --- | --- | --- | --- | ---: | ---: | --- |
+| [Q01 Register a new consumer](../../database/queries/Q01_insert_consumer.sql) | Open a service profile before enrollment or meter installation. | INSERT, explicit columns, schema default | `consumers` | 1 inserted | 1 inserted | `Q01_INSERT.png` |
+| [Q02 Update contact information](../../database/queries/Q02_update_consumer.sql) | Correct the new profile's contact number. | UPDATE by alternate key and session-scoped PK, before/after read | `consumers` | 1 changed | 1 changed | `Q02_UPDATE.png` |
+| [Q03 Delete an unused consumer](../../database/queries/Q03_delete_consumer.sql) | Withdraw an unused registration after checking dependencies. | DELETE, NOT EXISTS, ROW_COUNT, transaction rollback | `consumers`, `user_accounts`, `enrollment_invitations`, `meters`, `complaints` | 1 deleted, 0 remaining | 1 deleted, 0 remaining | `Q03_DELETE.png` |
+| [Q04 Detailed electricity billing](../../database/queries/Q04_detailed_billing_report.sql) | Explain which customer, meter inputs and rate version produced each bill. | Multi-table INNER JOIN, role-specific aliases, exact subtraction | `bills`, `meters`, `consumers`, `meter_readings`, `tariff_versions` | 36 rows | 36 rows | `Q04_JOIN_BILLING.png` |
+| [Q05 Outstanding electricity bills](../../database/queries/Q05_outstanding_bills.sql) | Identify balances for collections and separate overdue bills from those still within term. | LEFT JOIN, SUM, GROUP BY, COALESCE, CASE | `bills`, `payments`, `meters`, `consumers` | 20 rows | 20 rows | `Q05_JOIN_OUTSTANDING.png` |
+| [Q06 Above-average November consumption](../../database/queries/Q06_above_average_consumption.sql) | Find unusually high meter-month usage within November. | Scalar AVG subquery, exact decimal comparison | `bills`, `meter_readings`, `meters`, `consumers` | 7 rows | 7 rows | `Q06_SUBQUERY_CONSUMPTION.png` |
+| [Q07 Consumers with unresolved complaints](../../database/queries/Q07_unresolved_complaints.sql) | Identify consumers requiring support follow-up across all context branches. | Correlated EXISTS, MAX of the event sequence, COALESCE | `consumers`, `complaints`, `meters`, `bills`, `complaint_events` | 8 rows | 8 rows | `Q07_SUBQUERY_COMPLAINTS.png` |
+| [Q08 High-consumption consumers](../../database/queries/Q08_high_consumption_consumers.sql) | Find consumers whose combined November metered usage exceeds 300 kWh. | Grouped SUM and COUNT DISTINCT, HAVING, full group-by compliance | `bills`, `meters`, `consumers`, `meter_readings` | 5 rows | 5 rows | `Q08_GROUP_BY_HAVING.png` |
+
+## Query logic and viva
+
+- **Q01.** The INSERT supplies an explicit list of profile fields and leaves operational state to the schema default. The returned row showed `ACTIVE`. Explain how the unique reference prevents duplicate profiles and why meter and account creation are separate operations.
+- **Q02.** The update matches `CV-D5-CRUD`, the PK generated in Q01 and the original phone. The result shows `+1-202-555-0100` changing to `+1-202-555-0101`, with the same identity and state. Explain why `ROW_COUNT()` is captured immediately and how the before and after columns demonstrate a real change. Both phone numbers use a reserved fictional range. [NANPA 555 line numbers](https://www.nanpa.com/numbering/555-line-numbers)
+- **Q03.** The eligibility grid reports zero linked accounts, invitations, meters and direct complaints. The DELETE repeats those guards and requires an active profile. Bills, payments and contextual complaints require a meter, so the absence of meters rules out those indirect dependencies. The proof grid shows one deletion and zero remaining rows before rollback. Explain the difference between the disposable demonstration and a committed, audited application deletion.
+- **Q04.** Each role uses its own FK in the join to `meter_readings`, and the bill's pinned tariff identifies historical rates. The primary-key joins preserve one row per bill. Explain why meter usage is the closing value minus the opening value. The October bill `B-D4-001` showed 350.000 kWh at INR 1,825.00 under `TV-D4-OCT`.
+- **Q05.** Sum successful postings by bill through the UTC cutoff, then LEFT JOIN that one-row-per-bill aggregate. Missing payments become zero. The positive-balance filter leaves only unpaid and partially paid bills. Compare due dates with 6 December Asia/Kolkata. Explain how aggregating before the join avoids duplicating the bill total. The result contained eight unpaid and 12 partially paid bills, nine overdue, totaling INR 21,932.42 outstanding.
+- **Q06.** The scalar AVG subquery uses the same 18 November meter-months as the outer comparison. The predicate compares the decimal consumption with the unrounded average, and the result displays kWh to three decimal places. Explain how the same-cohort filter and strict greater-than exclude the bill equal to 250.125 kWh.
+- **Q07.** Resolve the owner through the general consumer, the context meter or the billed meter. At the cutoff, choose the greatest event sequence for each case. Only `OPEN` and `IN_PROGRESS` qualify. Explain why an old OPEN event is insufficient and why `EXISTS` emits a consumer once even with multiple qualifying cases. Nine qualifying cases reduced to eight consumers, including the owner-reopened case.
+- **Q08.** Group November's issued bills by consumer and sum the usage of all of that consumer's billed meters. Use `HAVING` after aggregation and count distinct meters. Explain why a per-bill filter would miss `CV-D4-001`, whose two meters together reached 340.000 kWh. `CV-D4-002` reached exactly 300.000 kWh and was excluded by the strict threshold.
+
+## Run and verify
+
+Select a schema with the approved D4 data. The script uses relative table references, performs no DDL and expects a client configured to stop on errors. Run Q01–Q03 in a fresh connection with no existing transaction. The result columns are designed for the later Workbench capture. [D7 capture manifest](../evidence/database/D7_QUERY_CAPTURE_MANIFEST.md)
+
+```sh
+mysql --login-path=voltledger-d2-test --database=voltledger_test --batch --raw --skip-force \
+  < database/queries/assessed_queries.sql
+```
+
+`python3 database/verification/verify_assessed_queries.py` checks the SQL bundle, runs the sequence twice per schema and reconciles every result against independent D4 snapshot calculations. Use `--assemble` to rebuild the bundle from its eight modules. Use `--record` to capture new raw evidence deliberately. [Verification runner](../../database/verification/verify_assessed_queries.py) · [Read-only control SQL](../../database/verification/verify_assessed_queries.sql)

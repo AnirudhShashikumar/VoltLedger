@@ -1,0 +1,83 @@
+O01 AFTER | voltledger_test
+
+Executed CREATE INDEX
+-- O01 experiment only. Execute after capturing the baseline in voltledger_test.
+CREATE INDEX ix_payments_posted_at ON voltledger_test.payments (posted_at);
+
+Index inventory and fixture controls
+target_schema	authenticated_account	server_version	session_time_zone	foreign_key_checks	sql_mode
+voltledger_test	voltledger_test@localhost	8.4.13	+00:00	1	ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION
+Table	Non_unique	Key_name	Seq_in_index	Column_name	Collation	Cardinality	Sub_part	Packed	Null	Index_type	Comment	Index_comment	Visible	Expression
+payments	0	PRIMARY	1	payment_id	A	32	NULL	NULL		BTREE			YES	NULL
+payments	0	uq_payments_ref	1	payment_ref	A	32	NULL	NULL		BTREE			YES	NULL
+payments	0	uq_payments_receipt	1	receipt_ref	A	32	NULL	NULL		BTREE			YES	NULL
+payments	0	uq_payments_actor_token	1	initiator_account_id	A	16	NULL	NULL		BTREE			YES	NULL
+payments	0	uq_payments_actor_token	2	request_token	A	32	NULL	NULL		BTREE			YES	NULL
+payments	1	ix_payments_bill_posted	1	bill_id	A	28	NULL	NULL		BTREE			YES	NULL
+payments	1	ix_payments_bill_posted	2	posted_at	A	32	NULL	NULL		BTREE			YES	NULL
+payments	1	ix_payments_posted_at	1	posted_at	A	32	NULL	NULL		BTREE			YES	NULL
+INDEX_NAME	NON_UNIQUE	SEQ_IN_INDEX	COLUMN_NAME	INDEX_TYPE	IS_VISIBLE
+ix_payments_bill_posted	1	1	bill_id	BTREE	YES
+ix_payments_bill_posted	1	2	posted_at	BTREE	YES
+ix_payments_posted_at	1	1	posted_at	BTREE	YES
+PRIMARY	0	1	payment_id	BTREE	YES
+uq_payments_actor_token	0	1	initiator_account_id	BTREE	YES
+uq_payments_actor_token	0	2	request_token	BTREE	YES
+uq_payments_receipt	0	1	receipt_ref	BTREE	YES
+uq_payments_ref	0	1	payment_ref	BTREE	YES
+payment_rows	posted_inr
+32	21387.54
+
+ANALYZE TABLE
+Table	Op	Msg_type	Msg_text
+voltledger_test.payments	analyze	status	OK
+
+Query result
+payment_count	revenue_inr
+2	931.04
+
+Traditional EXPLAIN
+id	select_type	table	partitions	type	possible_keys	key	key_len	ref	rows	filtered	Extra
+1	SIMPLE	payments	NULL	range	ix_payments_posted_at	ix_payments_posted_at	8	NULL	2	100.00	Using index condition
+
+EXPLAIN FORMAT=JSON
+EXPLAIN
+{
+  "query_block": {
+    "select_id": 1,
+    "cost_info": {
+      "query_cost": "1.16"
+    },
+    "table": {
+      "table_name": "payments",
+      "access_type": "range",
+      "possible_keys": [
+        "ix_payments_posted_at"
+      ],
+      "key": "ix_payments_posted_at",
+      "used_key_parts": [
+        "posted_at"
+      ],
+      "key_length": "8",
+      "rows_examined_per_scan": 2,
+      "rows_produced_per_join": 2,
+      "filtered": "100.00",
+      "index_condition": "((`voltledger_test`.`payments`.`posted_at` >= TIMESTAMP'2026-11-19 18:30:00') and (`voltledger_test`.`payments`.`posted_at` < TIMESTAMP'2026-11-20 18:30:00'))",
+      "cost_info": {
+        "read_cost": "0.96",
+        "eval_cost": "0.20",
+        "prefix_cost": "1.16",
+        "data_read_per_join": "864"
+      },
+      "used_columns": [
+        "posted_inr",
+        "posted_at"
+      ]
+    }
+  }
+}
+
+EXPLAIN ANALYZE
+EXPLAIN
+-> Aggregate: sum(payments.posted_inr), count(0)  (cost=1.36 rows=1) (actual time=0.0278..0.0279 rows=1 loops=1)
+    -> Index range scan on payments using ix_payments_posted_at over ('2026-11-19 18:30:00.000000' <= posted_at < '2026-11-20 18:30:00.000000'), with index condition: ((payments.posted_at >= TIMESTAMP'2026-11-19 18:30:00') and (payments.posted_at < TIMESTAMP'2026-11-20 18:30:00'))  (cost=1.16 rows=2) (actual time=0.0218..0.0242 rows=2 loops=1)

@@ -1,6 +1,6 @@
 # Logical index and query access strategy
 
-No query plan or benchmark has been executed. Adopt necessary integrity and FK indexes in M4; prioritize covering representative query paths in M12 only after measured EXPLAIN. Leading prefixes matter. Compare the index inventory because InnoDB may create a required FK support index automatically. Use actual candidate-key indexes as access paths. [MySQL 8.4 index definitions](https://dev.mysql.com/doc/refman/8.4/en/create-index.html), [FK support indexes](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html).
+D2 verified the integrity and FK-supporting indexes. D6 measured a separate, date-leading payment index in the isolated academic fixture and restored the D2 index set afterward. Later workload candidates require their own EXPLAIN evidence. [D6 index analysis](INDEX_OPTIMIZATION_ANALYSIS.md) · [MySQL index definitions](https://dev.mysql.com/doc/refman/8.4/en/create-index.html) · [FK support indexes](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html)
 
 | Relation | Index or key columns (in order) | Unique | Query and order rationale | Overlap or expected benefit |
 | --- | --- | --- | --- | --- |
@@ -16,7 +16,7 @@ No query plan or benchmark has been executed. Adopt necessary integrity and FK i
 | bills | (tariff_version_id), candidate (billing_month, bill_id) | No | Parent protection/version review; cross-meter monthly book or reconciliation | Tariff column backs F11. Global month index is optional M12; owner-period UQ starts with meter. |
 | bill_items | (bill_id, line_no) and (bill_id, slab_id) | Yes | Ordered statement and duplicate-energy protection | PK covers F12; separate (slab_id) needed for F13. |
 | payments | (initiator_account_id, request_token) | Yes | Retry equality regardless of bill | AK covers F15; retain independent reference/receipt AKs. |
-| payments | (bill_id, posted_at), candidate (posted_at, bill_id) | No | History and balance by bill; UTC date range for monthly revenue | First covers F14. Global date-leading candidate serves different workload; size/order in M12. |
+| payments | (bill_id, posted_at), D6 trial (posted_at) | No | Per-bill history and global collections by posting date | First covers F14. D6 confirmed natural range access on the date-leading trial, which remains experiment-only. |
 | complaints | (general_consumer_id), (context_bill_id), (context_meter_id) | No | Separate owner branches use equality on respective anchors | F16–F18 coverage. Use UNION ALL over mutually exclusive branches; stable sort by PK/event dates. |
 | complaint_events | (complaint_id, event_seq), (actor_account_id) | PK yes, actor no | History/current event by complaint, actor provenance | PK covers F19; actor index needed for F20. Optional creation-range index (event_seq, event_at) if measured. |
 | audit_events | (actor_account_id, occurred_at), candidate (target_kind, target_ref, occurred_at) | No | Actor history and date order; optional descriptor lookup | Actor prefix covers F21. Target lookup optional, audit fields are historical text. |

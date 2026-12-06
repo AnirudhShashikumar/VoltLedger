@@ -1,0 +1,9 @@
+check_name	violations
+bill items with a missing or wrong amount	0
+unexpected bill items	0
+usage not fully allocated	0
+bill totals that differ from the recomputed sums	0
+negative outstanding balances	0
+reserved D5 reference unexpectedly present	0
+bills	bill_items	payments	billed_inr	paid_inr	outstanding_inr
+36	118	32	43319.96	21387.54	21932.42
