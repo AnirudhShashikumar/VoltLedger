@@ -1,0 +1,139 @@
+case	group	result	observed
+CN-01	consumer	PASS	ACTIVE / NULL
+CN-02	consumer	PASS	MySQL 1062 (23000) Duplicate entry 'R3-A' for key 'consumer.ak_consumer_ref'
+CN-03	consumer	PASS	MySQL 1048 (23000) Column 'full_name' cannot be null
+CN-04	consumer	PASS	MySQL 3819 (HY000) Check constraint 'ck_consumer_status' is violated.
+CN-05	consumer	PASS	MySQL 3819 (HY000) Check constraint 'ck_consumer_email' is violated.
+CN-06	consumer	PASS	MySQL 3819 (HY000) Check constraint 'ck_consumer_ref' is violated.
+CN-07	consumer	PASS	MySQL 3819 (HY000) Check constraint 'ck_consumer_name' is violated.
+CN-08	consumer	PASS	MySQL 3819 (HY000) Check constraint 'ck_consumer_phone' is violated.
+CN-09	consumer	PASS	MySQL 3819 (HY000) Check constraint 'ck_consumer_address' is violated.
+MT-01	meter	PASS	910001 / ACTIVE
+MT-02	meter	PASS	MySQL 1452 (23000) Cannot add or update a child row: a foreign key constraint fails (`voltledger_v2_test`.`meter`, CONSTRAINT `fk_meter_consumer` FOREIGN KEY (`consumer_id`) REFERENCES `consumer` (`consumer_id`))
+MT-03	meter	PASS	MySQL 1062 (23000) Duplicate entry 'R3-910100' for key 'meter.ak_meter_number'
+MT-04	meter	PASS	MySQL 1451 (23000) Cannot delete or update a parent row: a foreign key constraint fails (`voltledger_v2_test`.`meter`, CONSTRAINT `fk_meter_consumer` FOREIGN KEY (`consumer_id`) REFERENCES `consumer` (`consumer_id`))
+MT-05	meter	PASS	MySQL 3819 (HY000) Check constraint 'ck_meter_number' is violated.
+MT-06	meter	PASS	MySQL 3819 (HY000) Check constraint 'ck_meter_status' is violated.
+CN-10	consumer	PASS	1
+RD-01	reading	PASS	accepted
+RD-02	reading	PASS	MySQL 1062 (23000) Duplicate entry '910120-2023-11-01' for key 'meter_reading.PRIMARY'
+RD-03	reading	PASS	MySQL 3819 (HY000) Check constraint 'ck_reading_month' is violated.
+RD-04	reading	PASS	MySQL 3819 (HY000) Check constraint 'ck_reading_kwh' is violated.
+RD-05	reading	PASS	MySQL 1452 (23000) Cannot add or update a child row: a foreign key constraint fails (`voltledger_v2_test`.`meter_reading`, CONSTRAINT `fk_reading_meter` FOREIGN KEY (`meter_id`) REFERENCES `meter` (`meter_id`))
+RD-06	reading	PASS	MySQL 1644 (45000) Observation would make the register decrease
+RD-07	reading	PASS	MySQL 1644 (45000) Observation would make the register decrease
+RD-08	reading	PASS	MySQL 1644 (45000) Invalid observation month, register value or correction flag
+RD-09	reading	PASS	MySQL 1644 (45000) Invalid observation month, register value or correction flag
+RD-10	reading	PASS	MySQL 1644 (45000) Observation is outside an active meter period
+RD-11	reading	PASS	14.000 / 2026-12-09 17:36:59.600707
+RD-12	reading	PASS	MySQL 1451 (23000) Cannot delete or update a parent row: a foreign key constraint fails (`voltledger_v2_test`.`meter_reading`, CONSTRAINT `fk_reading_meter` FOREIGN KEY (`meter_id`) REFERENCES `meter` (`meter_id`))
+RD-13	reading	PASS	accepted
+RD-14	reading	PASS	accepted
+RD-15	reading	PASS	MySQL 1644 (45000) Observation is outside an active meter period
+RD-16	reading	PASS	accepted
+RD-17	reading	PASS	accepted
+RD-18	reading	PASS	MySQL 1644 (45000) Observation is outside an active meter period
+TA-01	tariff	PASS	MySQL 1644 (45000) No tariff applies to this billing month
+TA-02	tariff	PASS	0.000 / 100.000 / 3.0000 | 100.000 / 200.000 / 4.5000 | 200.000 / 300.000 / 6.0000 | 300.000 / NULL / 7.5000
+TA-03	tariff	PASS	MySQL 1062 (23000) Duplicate entry '2023-12-01-100.000' for key 'tariff.ak_tariff_breakpoint'
+TA-04	tariff	PASS	MySQL 3819 (HY000) Check constraint 'ck_tariff_rate' is violated.
+TA-05	tariff	PASS	MySQL 3819 (HY000) Check constraint 'ck_tariff_month' is violated.
+TA-06	tariff	PASS	MySQL 3819 (HY000) Check constraint 'ck_tariff_lower' is violated.
+TA-07	tariff	PASS	MySQL 1644 (45000) Invalid progressive tariff schedule
+TA-08	tariff	PASS	MySQL 1644 (45000) Invalid progressive tariff schedule
+TA-09	tariff	PASS	MySQL 1062 (23000) Duplicate entry '2024-01-01-0.000' for key 'tariff.ak_tariff_breakpoint'
+TA-10	tariff	PASS	MySQL 1644 (45000) Invalid progressive tariff schedule
+TA-11	tariff	PASS	MySQL 1644 (45000) Tariff breakpoints or rates have invalid precision
+TA-12	tariff	PASS	MySQL 1644 (45000) Supply a first-of-month date and at least two tariff breakpoints
+TA-13	tariff	PASS	0
+TA-14	tariff	PASS	MySQL 1644 (45000) Tariff month must follow all published tariffs and posted bill months
+TA-15	tariff	PASS	MySQL 1142 (42000) UPDATE command denied to user 'voltledger_v2_test_run'@'localhost' for table 'tariff'
+TA-16	tariff	PASS	MySQL 1142 (42000) DELETE command denied to user 'voltledger_v2_test_run'@'localhost' for table 'tariff'
+TA-17	tariff	PASS	MySQL 1142 (42000) INSERT command denied to user 'voltledger_v2_test_run'@'localhost' for table 'tariff'
+BL-01	bill	PASS	MySQL 1452 (23000) Cannot add or update a child row: a foreign key constraint fails (`voltledger_v2_test`.`bill`, CONSTRAINT `fk_bill_closing` FOREIGN KEY (`meter_id`, `closing_month`) REFERENCES `meter_reading` (`meter_id`, `reading_month`))
+BL-02	bill	PASS	MySQL 1452 (23000) Cannot add or update a child row: a foreign key constraint fails (`voltledger_v2_test`.`bill`, CONSTRAINT `fk_bill_opening` FOREIGN KEY (`meter_id`, `opening_month`) REFERENCES `meter_reading` (`meter_id`, `reading_month`))
+BL-03	bill	PASS	MySQL 1644 (45000) Both boundary observations are required
+BL-04	bill	PASS	MySQL 1644 (45000) Both boundary observations are required
+BL-05	bill	PASS	accepted
+BL-06	bill	PASS	MySQL 1644 (45000) Closing observation is below the opening reading
+BL-07	bill	PASS	MySQL 1644 (45000) Meter does not exist or predates eligibility for the period
+BL-08	bill	PASS	MySQL 1644 (45000) Bill must follow period closure and precede its due date
+BL-09	bill	PASS	MySQL 1644 (45000) Invalid billing month or issue date
+SL-01	slab billing	PASS	0 kWh = INR 0.00
+SL-02	slab billing	PASS	50 kWh = INR 150.00
+SL-03	slab billing	PASS	100 kWh = INR 300.00
+SL-04	slab billing	PASS	150 kWh = INR 525.00
+SL-05	slab billing	PASS	200 kWh = INR 750.00
+SL-06	slab billing	PASS	250 kWh = INR 1050.00
+SL-07	slab billing	PASS	300 kWh = INR 1350.00
+SL-08	slab billing	PASS	350 kWh = INR 1725.00
+SL-09	slab billing	PASS	400 kWh = INR 2100.00
+SL-10	slab billing	PASS	0.005 kWh = INR 0.02
+SL-11	slab billing	PASS	100.010 kWh = INR 300.05
+BL-10	bill	PASS	2024-01-01 / 2024-01-17
+BL-11	bill	PASS	MySQL 1062 (23000) Duplicate entry '910100-2023-12-01' for key 'bill.ak_bill_opening'
+BL-12	bill	PASS	MySQL 1644 (45000) Bill already exists for this meter and month
+BL-13	bill	PASS	MySQL 3819 (HY000) Check constraint 'ck_bill_due' is violated.
+BL-14	bill	PASS	MySQL 1451 (23000) Cannot delete or update a parent row: a foreign key constraint fails (`voltledger_v2_test`.`bill`, CONSTRAINT `fk_bill_closing` FOREIGN KEY (`meter_id`, `closing_month`) REFERENCES `meter_reading` (`meter_id`, `reading_month`))
+BL-15	bill	PASS	MySQL 1644 (45000) A posted bill pins this observation
+BL-16	bill	PASS	MySQL 3105 (HY000) The value specified for generated column 'closing_month' in table 'bill' is not allowed.
+BL-17	bill	PASS	MySQL 3105 (HY000) The value specified for generated column 'closing_month' in table 'bill' is not allowed.
+BL-18	bill	PASS	MySQL 3819 (HY000) Check constraint 'ck_bill_amount' is violated.
+BL-19	bill	PASS	MySQL 1644 (45000) Bill must follow period closure and precede its due date
+BL-20	bill	PASS	MySQL 1644 (45000) A posted bill pins this observation
+TA-18	tariff	PASS	accepted
+TA-19	tariff	PASS	1725.00 / 2023-12-01
+SL-12	slab billing	PASS	0.009 kWh = INR 0.02 from two separately rounded INR 0.005 charges
+BL-21	bill	PASS	2024-03-01 / 2024-03-20 / 0.00
+TA-20	tariff	PASS	MySQL 1644 (45000) Tariff month must follow all published tariffs and posted bill months
+TA-21	tariff	PASS	accepted
+TA-22	tariff concurrency	PASS	Both callers queued on shared lock; bill applied 2024-04-01 at INR 125.00; publication committed first
+BL-22	bill concurrency	PASS	1
+BL-23	bill concurrency	PASS	Two qualifying callers waited; one bill committed
+PY-01	payment	PASS	INR 600.00 posted; INR 1125.00 outstanding; PARTIALLY_PAID
+PY-02	payment	PASS	1 / 1 / 600.00 / 1125.00 / PARTIALLY_PAID
+PY-03	payment	PASS	MySQL 1062 (23000) Duplicate entry 'R3-PARTIAL' for key 'payment.ak_payment_receipt'
+PY-04	payment	PASS	MySQL 1644 (45000) Receipt is already used for a different payment
+PY-05	payment	PASS	MySQL 1644 (45000) Invalid receipt, amount or payment method
+PY-06	payment	PASS	MySQL 1644 (45000) Payment must be positive
+PY-07	payment	PASS	MySQL 1644 (45000) Payment exceeds the outstanding balance
+PY-08	payment	PASS	MySQL 1644 (45000) Invalid receipt, amount or payment method
+PY-09	payment	PASS	MySQL 1644 (45000) Payment exceeds the outstanding balance
+PY-10	payment	PASS	MySQL 1644 (45000) Bill is unavailable
+PY-11	payment	PASS	MySQL 1644 (45000) Payment must be posted between issue and the current time
+PY-12	payment	PASS	MySQL 3819 (HY000) Check constraint 'ck_payment_amount' is violated.
+PY-13	payment	PASS	MySQL 3819 (HY000) Check constraint 'ck_payment_amount' is violated.
+PY-14	payment	PASS	MySQL 3819 (HY000) Check constraint 'ck_payment_method' is violated.
+PY-15	payment	PASS	MySQL 3819 (HY000) Check constraint 'ck_payment_receipt' is violated.
+PY-16	payment	PASS	INR 1125.00 posted; INR 1725.00 settled; PAID
+PY-17	payment	PASS	MySQL 1644 (45000) Payment exceeds the outstanding balance
+PY-18	payment	PASS	MySQL 1142 (42000) UPDATE command denied to user 'voltledger_v2_test_run'@'localhost' for table 'payment'
+PY-19	payment concurrency	PASS	1 / 200.00
+PY-20	payment concurrency	PASS	Two sessions waited behind the bill lock; one INR 200.00 payment committed and the other was rejected as overpayment on an INR 300.00 bill
+PY-21	payment	PASS	MySQL 1452 (23000) Cannot add or update a child row: a foreign key constraint fails (`voltledger_v2_test`.`payment`, CONSTRAINT `fk_payment_bill` FOREIGN KEY (`bill_id`) REFERENCES `bill` (`bill_id`))
+CP-01	complaint	PASS	910002 / OPEN | 910001 / OPEN
+CP-02	complaint	PASS	MySQL 1644 (45000) Bill is unavailable to this consumer
+CP-03	complaint	PASS	MySQL 3819 (HY000) Check constraint 'ck_complaint_context' is violated.
+CP-04	complaint	PASS	MySQL 3819 (HY000) Check constraint 'ck_complaint_context' is violated.
+CP-05	complaint	PASS	MySQL 1452 (23000) Cannot add or update a child row: a foreign key constraint fails (`voltledger_v2_test`.`complaint`, CONSTRAINT `fk_complaint_bill` FOREIGN KEY (`bill_id`) REFERENCES `bill` (`bill_id`))
+CP-06	complaint	PASS	MySQL 3819 (HY000) Check constraint 'ck_complaint_resolution' is violated.
+CP-07	complaint	PASS	MySQL 3819 (HY000) Check constraint 'ck_complaint_resolution' is violated.
+CP-08	complaint	PASS	MySQL 3819 (HY000) Check constraint 'ck_complaint_resolution' is violated.
+CP-09	complaint	PASS	RESOLVED / 1 / Readings verified
+CP-10	complaint	PASS	MySQL 1644 (45000) Invalid complaint transition
+CP-11	complaint	PASS	MySQL 1644 (45000) Complaint is unavailable or its state has changed
+CP-12	complaint	PASS	MySQL 3819 (HY000) Check constraint 'ck_complaint_subject' is violated.
+CP-13	complaint	PASS	MySQL 3819 (HY000) Check constraint 'ck_complaint_description' is violated.
+CP-14	complaint	PASS	MySQL 1452 (23000) Cannot add or update a child row: a foreign key constraint fails (`voltledger_v2_test`.`complaint`, CONSTRAINT `fk_complaint_consumer` FOREIGN KEY (`general_consumer_id`) REFERENCES `consumer` (`consumer_id`))
+CP-15	complaint	PASS	MySQL 3819 (HY000) Check constraint 'ck_complaint_resolution' is violated.
+CP-16	complaint	PASS	MySQL 3819 (HY000) Check constraint 'ck_complaint_resolution' is violated.
+CP-17	complaint	PASS	accepted
+CP-18	complaint	PASS	MySQL 1451 (23000) Cannot delete or update a parent row: a foreign key constraint fails (`voltledger_v2_test`.`complaint`, CONSTRAINT `fk_complaint_bill` FOREIGN KEY (`bill_id`) REFERENCES `bill` (`bill_id`))
+CP-19	complaint concurrency	PASS	RESOLVED / 1
+CP-20	complaint concurrency	PASS	Two qualifying callers waited; one resolution committed
+SG-01	privileges	PASS	MySQL 1644 (45000) Use a clean autocommit session with integrity checks enabled
+SG-02	privileges	PASS	MySQL 1644 (45000) Use a clean autocommit session with integrity checks enabled
+SG-03	transactions	PASS	MySQL 1568 (25001) Transaction characteristics can't be changed while a transaction is in progress
+SG-04	privileges	PASS	MySQL 1142 (42000) UPDATE command denied to user 'voltledger_v2_test_run'@'localhost' for table 'meter_reading'
+SG-05	privileges	PASS	MySQL 1142 (42000) INSERT command denied to user 'voltledger_v2_test_run'@'localhost' for table 'payment'
+RT-01	cleanup	PASS	0 | 0 | 0 | 0 | 0 | 0 | 0

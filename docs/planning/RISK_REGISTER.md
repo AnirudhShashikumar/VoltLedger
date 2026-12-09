@@ -1,5 +1,7 @@
 # Risk register
 
+The seven-entity redesign has a separate [V2 risk and decision list](../../v2/docs/MASTER_PLAN.md#risks-and-decisions-to-close).
+
 Risks remain open until implementation or report evidence closes them. M1 established the domain mitigations below. Likelihood and impact are planning judgments. H means high and M means medium. At each gate review the trigger, update the owner’s action and close the risk only when evidence demonstrates the mitigation.
 
 | ID | Risk and trigger | Likelihood / impact | Mitigation, owner and gate | Closure evidence |

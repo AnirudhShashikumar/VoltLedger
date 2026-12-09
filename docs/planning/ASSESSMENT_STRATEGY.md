@@ -1,5 +1,7 @@
 # CCA assessment strategy
 
+For the seven-entity revision, use the [V2 course and intermediate assessment crosswalk](../../v2/docs/REQUIREMENTS_TRACEABILITY.md#course-requirements-and-assessment). The original demonstrations below describe the V1 planning baseline.
+
 The [faculty assessment image](../references/assessment-rubric.png) defines five CO components of 2 marks each, 10 total. The [report template](../references/dbms-report-format.pdf), physical pp. 4–5, supplies the faculty-use evaluation and allotment pages and the performance descriptors. Ratings are Excellent (2), Good (1.5) and Average (1). All ratings remain for faculty evaluation.
 
 ## Exact criteria from the assessment image

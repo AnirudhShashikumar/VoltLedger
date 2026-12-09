@@ -1,0 +1,33 @@
+server (version, schema, account, socket only, FK checks, unique checks, engine, strict, full GROUP BY)	8.4.13	voltledgerv2probe	voltledger_probe@localhost	1	1	1	InnoDB	1	1
+DDL probes	PASS	accepted
+stored nonnullable generated column	PASS	date:NO:STORED GENERATED	(`opening_month` + interval 1 month)
+PK and required bill FK index prefixes	PASS	bill	ak_bill_closing	0	meter_id,closing_month | bill	ak_bill_opening	0	meter_id,opening_month | bill	PRIMARY	0	bill_id | meter_reading	PRIMARY	0	meter_id,reading_month
+bill referential actions	PASS	fk_bill_closing	NO ACTION	NO ACTION | fk_bill_meter	NO ACTION	NO ACTION | fk_bill_opening	NO ACTION	NO ACTION
+first eligible boundary after mid-month installation	PASS	2026-10-01	2026-10-01
+non-boundary observation rejected	PASS	MySQL rejected as expected (3819)
+duplicate reading key rejected	PASS	MySQL rejected as expected (1062)
+valid bill plus shared boundary and year rollover	PASS	1	2026-10-01	2026-11-01 | 1	2026-11-01	2026-12-01 | 3	2026-12-01	2027-01-01
+both reading FKs resolve the billed meter	PASS	1	1	1	350.000 | 1	1	1	0.000 | 3	3	3	25.000
+missing opening, even with other meter's reading	PASS	MySQL rejected as expected (1452)
+missing closing, even with other meter's reading	PASS	MySQL rejected as expected (1452)
+duplicate meter-month rejected	PASS	MySQL rejected as expected (1062)
+explicit override of generated date rejected	PASS	MySQL rejected as expected (3105)
+opening deletion restricted	PASS	MySQL rejected as expected (1451)
+closing deletion restricted	PASS	MySQL rejected as expected (1451)
+closing key update restricted	PASS	MySQL rejected as expected (1451)
+duplicate tariff breakpoint rejected	PASS	MySQL rejected as expected (1062)
+negative tariff breakpoint rejected	PASS	MySQL rejected as expected (3819)
+derived contiguous tariff ends and final infinity	PASS	0.000	100.000 | 100.000	200.000 | 200.000	300.000 | 300.000	NULL
+DECIMAL pricing including 350 kWh, zero, boundaries and half-paise	PASS	0.000	0.00 | 0.005	0.02 | 100.000	300.00 | 200.000	750.00 | 300.000	1350.00 | 350.000	1725.00
+round each slab before summing	PASS	0.02	0.01
+schedule selected by opening month	PASS	2026-10-01	2026-10-01 | 2026-11-01	2026-11-01
+publication cutoff rejects dates already billed, permits later append	PASS	2026-10-01	0 | 2026-12-01	0 | 2027-01-01	1
+later complete schedule leaves earlier selection unchanged	PASS	2026-10-01	2026-10-01 | 2026-11-01	2026-11-01
+direct and bill-linked complaint ownership	PASS	1	2 | 2	1
+complaint missing both contexts	PASS	MySQL rejected as expected (3819)
+complaint with both contexts	PASS	MySQL rejected as expected (3819)
+complaint with nonexistent contextual bill	PASS	MySQL rejected as expected (1452)
+partial payment, derived balance and state	PASS	1125.00	PARTIALLY_PAID
+zero payment rejected	PASS	MySQL rejected as expected (3819)
+duplicate receipt rejected	PASS	MySQL rejected as expected (1062)
+isolation	PASS	Disposable server stopped and its data directory removed.

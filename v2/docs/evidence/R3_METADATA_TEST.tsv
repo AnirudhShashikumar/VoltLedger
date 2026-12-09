@@ -1,0 +1,111 @@
+TABLE	bill	InnoDB	utf8mb4_0900_ai_ci
+TABLE	complaint	InnoDB	utf8mb4_0900_ai_ci
+TABLE	consumer	InnoDB	utf8mb4_0900_ai_ci
+TABLE	meter	InnoDB	utf8mb4_0900_ai_ci
+TABLE	meter_reading	InnoDB	utf8mb4_0900_ai_ci
+TABLE	payment	InnoDB	utf8mb4_0900_ai_ci
+TABLE	tariff	InnoDB	utf8mb4_0900_ai_ci
+COLUMN	bill	1	bill_id	int unsigned	NO	NULL	auto_increment	NULL
+COLUMN	bill	2	meter_id	int unsigned	NO	NULL		NULL
+COLUMN	bill	3	opening_month	date	NO	NULL		NULL
+COLUMN	bill	4	closing_month	date	NO	NULL	STORED GENERATED	NULL
+COLUMN	bill	5	issued_on	date	NO	NULL		NULL
+COLUMN	bill	6	due_on	date	NO	NULL		NULL
+COLUMN	bill	7	posted_amount_inr	decimal(16,2)	NO	NULL		NULL
+COLUMN	complaint	1	complaint_id	int unsigned	NO	NULL	auto_increment	NULL
+COLUMN	complaint	2	general_consumer_id	int unsigned	YES	NULL		NULL
+COLUMN	complaint	3	bill_id	int unsigned	YES	NULL		NULL
+COLUMN	complaint	4	subject	varchar(120)	NO	NULL		utf8mb4_0900_ai_ci
+COLUMN	complaint	5	description	varchar(1000)	NO	NULL		utf8mb4_0900_ai_ci
+COLUMN	complaint	6	opened_at	datetime(6)	NO	CURRENT_TIMESTAMP(6)	DEFAULT_GENERATED	NULL
+COLUMN	complaint	7	status	varchar(11)	NO	OPEN		utf8mb4_0900_bin
+COLUMN	complaint	8	resolved_at	datetime(6)	YES	NULL		NULL
+COLUMN	complaint	9	resolution_note	varchar(500)	YES	NULL		utf8mb4_0900_ai_ci
+COLUMN	consumer	1	consumer_id	int unsigned	NO	NULL	auto_increment	NULL
+COLUMN	consumer	2	consumer_ref	varchar(24)	NO	NULL		utf8mb4_0900_bin
+COLUMN	consumer	3	full_name	varchar(120)	NO	NULL		utf8mb4_0900_ai_ci
+COLUMN	consumer	4	contact_phone	varchar(24)	NO	NULL		utf8mb4_0900_ai_ci
+COLUMN	consumer	5	contact_email	varchar(254)	YES	NULL		utf8mb4_0900_ai_ci
+COLUMN	consumer	6	postal_address	varchar(255)	NO	NULL		utf8mb4_0900_ai_ci
+COLUMN	consumer	7	status	varchar(8)	NO	ACTIVE		utf8mb4_0900_bin
+COLUMN	meter	1	meter_id	int unsigned	NO	NULL	auto_increment	NULL
+COLUMN	meter	2	consumer_id	int unsigned	NO	NULL		NULL
+COLUMN	meter	3	meter_number	varchar(32)	NO	NULL		utf8mb4_0900_bin
+COLUMN	meter	4	installed_on	date	NO	NULL		NULL
+COLUMN	meter	5	status	varchar(7)	NO	ACTIVE		utf8mb4_0900_bin
+COLUMN	meter_reading	1	meter_id	int unsigned	NO	NULL		NULL
+COLUMN	meter_reading	2	reading_month	date	NO	NULL		NULL
+COLUMN	meter_reading	3	cumulative_kwh	decimal(12,3)	NO	NULL		NULL
+COLUMN	meter_reading	4	recorded_at	datetime(6)	NO	CURRENT_TIMESTAMP(6)	DEFAULT_GENERATED	NULL
+COLUMN	payment	1	payment_id	int unsigned	NO	NULL	auto_increment	NULL
+COLUMN	payment	2	bill_id	int unsigned	NO	NULL		NULL
+COLUMN	payment	3	receipt_ref	varchar(32)	NO	NULL		utf8mb4_0900_bin
+COLUMN	payment	4	amount_inr	decimal(16,2)	NO	NULL		NULL
+COLUMN	payment	5	posted_at	datetime(6)	NO	CURRENT_TIMESTAMP(6)	DEFAULT_GENERATED	NULL
+COLUMN	payment	6	method	varchar(13)	NO	NULL		utf8mb4_0900_bin
+COLUMN	tariff	1	tariff_id	int unsigned	NO	NULL	auto_increment	NULL
+COLUMN	tariff	2	effective_month	date	NO	NULL		NULL
+COLUMN	tariff	3	lower_kwh	decimal(12,3)	NO	NULL		NULL
+COLUMN	tariff	4	rate_inr_per_kwh	decimal(8,4)	NO	NULL		NULL
+FK	bill	fk_bill_closing	meter_id	meter_reading	meter_id	1	NO ACTION	NO ACTION
+FK	bill	fk_bill_closing	closing_month	meter_reading	reading_month	1	NO ACTION	NO ACTION
+FK	bill	fk_bill_meter	meter_id	meter	meter_id	1	NO ACTION	NO ACTION
+FK	bill	fk_bill_opening	meter_id	meter_reading	meter_id	1	NO ACTION	NO ACTION
+FK	bill	fk_bill_opening	opening_month	meter_reading	reading_month	1	NO ACTION	NO ACTION
+FK	complaint	fk_complaint_bill	bill_id	bill	bill_id	1	NO ACTION	NO ACTION
+FK	complaint	fk_complaint_consumer	general_consumer_id	consumer	consumer_id	1	NO ACTION	NO ACTION
+FK	meter	fk_meter_consumer	consumer_id	consumer	consumer_id	1	NO ACTION	NO ACTION
+FK	meter_reading	fk_reading_meter	meter_id	meter	meter_id	1	NO ACTION	NO ACTION
+FK	payment	fk_payment_bill	bill_id	bill	bill_id	1	NO ACTION	NO ACTION
+CHECK	bill	ck_bill_amount	YES	(`posted_amount_inr` >= 0)
+CHECK	bill	ck_bill_due	YES	(`due_on` > `issued_on`)
+CHECK	complaint	ck_complaint_context	YES	((`general_consumer_id` is not null) <> (`bill_id` is not null))
+CHECK	complaint	ck_complaint_description	YES	(char_length(trim(`description`)) > 0)
+CHECK	complaint	ck_complaint_resolution	YES	(((`status` in (_utf8mb4\'OPEN\',_utf8mb4\'IN_PROGRESS\')) and (`resolved_at` is null) and (`resolution_note` is null)) or ((`status` = _utf8mb4\'RESOLVED\') and (`resolved_at` is not null) and (`resolved_at` >= `opened_at`) and (`resolution_note` is not null) and (char_length(trim(`resolution_note`)) > 0)))
+CHECK	complaint	ck_complaint_status	YES	(`status` in (_utf8mb4\'OPEN\',_utf8mb4\'IN_PROGRESS\',_utf8mb4\'RESOLVED\'))
+CHECK	complaint	ck_complaint_subject	YES	(char_length(trim(`subject`)) > 0)
+CHECK	consumer	ck_consumer_address	YES	(char_length(trim(`postal_address`)) > 0)
+CHECK	consumer	ck_consumer_email	YES	((`contact_email` is null) or (char_length(trim(`contact_email`)) > 0))
+CHECK	consumer	ck_consumer_name	YES	(char_length(trim(`full_name`)) > 0)
+CHECK	consumer	ck_consumer_phone	YES	(char_length(trim(`contact_phone`)) > 0)
+CHECK	consumer	ck_consumer_ref	YES	(char_length(trim(`consumer_ref`)) > 0)
+CHECK	consumer	ck_consumer_status	YES	(`status` in (_utf8mb4\'ACTIVE\',_utf8mb4\'INACTIVE\'))
+CHECK	meter	ck_meter_number	YES	(char_length(trim(`meter_number`)) > 0)
+CHECK	meter	ck_meter_status	YES	(`status` in (_utf8mb4\'ACTIVE\',_utf8mb4\'RETIRED\'))
+CHECK	meter_reading	ck_reading_kwh	YES	(`cumulative_kwh` >= 0)
+CHECK	meter_reading	ck_reading_month	YES	(dayofmonth(`reading_month`) = 1)
+CHECK	payment	ck_payment_amount	YES	(`amount_inr` > 0)
+CHECK	payment	ck_payment_method	YES	(`method` in (_utf8mb4\'CASH\',_utf8mb4\'UPI\',_utf8mb4\'BANK_TRANSFER\'))
+CHECK	payment	ck_payment_receipt	YES	(char_length(trim(`receipt_ref`)) > 0)
+CHECK	tariff	ck_tariff_lower	YES	(`lower_kwh` >= 0)
+CHECK	tariff	ck_tariff_month	YES	(dayofmonth(`effective_month`) = 1)
+CHECK	tariff	ck_tariff_rate	YES	(`rate_inr_per_kwh` > 0)
+INDEX	bill	ak_bill_closing	0	1	meter_id	NULL	NULL	YES	BTREE
+INDEX	bill	ak_bill_closing	0	2	closing_month	NULL	NULL	YES	BTREE
+INDEX	bill	ak_bill_opening	0	1	meter_id	NULL	NULL	YES	BTREE
+INDEX	bill	ak_bill_opening	0	2	opening_month	NULL	NULL	YES	BTREE
+INDEX	bill	PRIMARY	0	1	bill_id	NULL	NULL	YES	BTREE
+INDEX	complaint	ix_complaint_bill	1	1	bill_id	NULL	NULL	YES	BTREE
+INDEX	complaint	ix_complaint_consumer	1	1	general_consumer_id	NULL	NULL	YES	BTREE
+INDEX	complaint	PRIMARY	0	1	complaint_id	NULL	NULL	YES	BTREE
+INDEX	consumer	ak_consumer_ref	0	1	consumer_ref	NULL	NULL	YES	BTREE
+INDEX	consumer	PRIMARY	0	1	consumer_id	NULL	NULL	YES	BTREE
+INDEX	meter	ak_meter_number	0	1	meter_number	NULL	NULL	YES	BTREE
+INDEX	meter	ix_meter_consumer	1	1	consumer_id	NULL	NULL	YES	BTREE
+INDEX	meter	PRIMARY	0	1	meter_id	NULL	NULL	YES	BTREE
+INDEX	meter_reading	PRIMARY	0	1	meter_id	NULL	NULL	YES	BTREE
+INDEX	meter_reading	PRIMARY	0	2	reading_month	NULL	NULL	YES	BTREE
+INDEX	payment	ak_payment_receipt	0	1	receipt_ref	NULL	NULL	YES	BTREE
+INDEX	payment	ix_payment_bill	1	1	bill_id	NULL	NULL	YES	BTREE
+INDEX	payment	PRIMARY	0	1	payment_id	NULL	NULL	YES	BTREE
+INDEX	tariff	ak_tariff_breakpoint	0	1	effective_month	NULL	NULL	YES	BTREE
+INDEX	tariff	ak_tariff_breakpoint	0	2	lower_kwh	NULL	NULL	YES	BTREE
+INDEX	tariff	PRIMARY	0	1	tariff_id	NULL	NULL	YES	BTREE
+GENERATED	bill	closing_month	NO	STORED GENERATED	(`opening_month` + interval 1 month)
+ROUTINE	assert_tariff_schedule	PROCEDURE	READS SQL DATA	INVOKER	ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION	69f8d694f239942144248e32ced670d69336c4d670277e5132bf941efacdc7c6
+ROUTINE	file_complaint	PROCEDURE	MODIFIES SQL DATA	DEFINER	ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION	649a7339bff38d509241838373090740411e3f90ee22ef132ed177161b425db1
+ROUTINE	issue_bill	PROCEDURE	MODIFIES SQL DATA	DEFINER	ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION	a53e7933b6a6e069b63c6a33efa9e6cd8d5e8c21469f2549c0b31587b822eaa4
+ROUTINE	post_payment	PROCEDURE	MODIFIES SQL DATA	DEFINER	ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION	87b847592006eaec0cbae09ca7e1b2e7eaf93243e07ee0c79cce5f1e9742e155
+ROUTINE	publish_tariff	PROCEDURE	MODIFIES SQL DATA	DEFINER	ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION	cedec59fdadfe2a40f110fec3ed0d8557e494289d1bf984744f1ce9b4f131acc
+ROUTINE	record_reading	PROCEDURE	MODIFIES SQL DATA	DEFINER	ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION	931efcdfcff9cfeeaa5c5546ba4efc24712cd052b2eb8a658fc58ec3eff5f6c5
+ROUTINE	transition_complaint	PROCEDURE	MODIFIES SQL DATA	DEFINER	ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION	8ca3419f93c2a0c2282f8ae2d63475d1b9114b97dca4077b37da31843a2736b5

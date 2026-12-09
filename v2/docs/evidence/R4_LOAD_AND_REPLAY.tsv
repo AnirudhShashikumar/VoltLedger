@@ -1,0 +1,8 @@
+target	operation	result	detail
+test_rehearsal	rollback	PASS	Fixture audited before rollback. All seven tables remained empty.
+test	load	PASS	Committed exact SQL SHA-256 c1394c5d400c66efd1d6b5d0a501cd2ddb05cb4d8809888441f7c086aa2b1436
+test	repeat_load	PASS	MySQL 3141 at emptiness guard. All seven fingerprints unchanged.
+test	schema_and_snapshot	PASS	R3 metadata and canonical row snapshot verified.
+dev	load	PASS	Committed exact SQL SHA-256 c1394c5d400c66efd1d6b5d0a501cd2ddb05cb4d8809888441f7c086aa2b1436
+dev	repeat_load	PASS	MySQL 3141 at emptiness guard. All seven fingerprints unchanged.
+dev	schema_and_snapshot	PASS	R3 metadata and canonical row snapshot verified.

@@ -1,0 +1,78 @@
+target	run	check	result	detail
+test	preflight	owner	PASS	voltledger_v2_test | voltledger_v2_test@localhost | 8.4.13 | 1 | 1 | 0 | NONE | voltledger\_v2\_test | CREATE,CREATE ROUTINE,DELETE,EXECUTE,INSERT,REFERENCES,SELECT,UPDATE | voltledger:1044,voltledger_test:1044,voltledger_replay:1044,voltledger_v2:1044
+test	preflight	runtime	PASS	voltledger_v2_test | voltledger_v2_test_run@localhost | 8.4.13 | 1 | 1 | 0 | NONE | voltledger\_v2\_test | EXECUTE,SELECT | voltledger:1044,voltledger_test:1044,voltledger_replay:1044,voltledger_v2:1044
+test	1	Q01	PASS	1 affected row, complete results matched
+test	1	Q02	PASS	1 affected row, complete results matched
+test	1	Q03	PASS	1 affected row, complete results matched
+test	1	Q04	PASS	72 result rows, complete results matched
+test	1	Q05	PASS	39 result rows, complete results matched
+test	1	Q06	PASS	11 result rows, complete results matched
+test	1	Q07	PASS	9 result rows, complete results matched
+test	1	Q08	PASS	4 result rows, complete results matched
+test	1	ledger	PASS	R4 financial metrics unchanged before and after
+test	1	Q05_outstanding_subset	PASS	billed / paid / outstanding INR = 37405.27 / 9697.47 / 27707.80
+test	1	Q06_population	PASS	24 bills / 5358.010 kWh / MySQL average 223.2504167 kWh
+test	1	Q07_ownership	PASS	6 direct / 6 bill-linked / 3 in both / 9 distinct
+test	1	Q08_combined_only	PASS	{"1": ["275.250", "260.125"], "4": ["228.375", "326.125"]}
+test	1	reserved_consumer	PASS	absent before INSERT, after DELETE and after ROLLBACK
+test	1	auto_increment	PASS	next before=910004; demo ID=910004; next after=910005
+test	1	schema	PASS	00487ff4c5c6f73579c697269077c9daf48e660833e24e9f731a3cc3191adf22
+test	1	fixture	PASS	449c1384bc8c29ec85a57a6114e5d190e82cd0881f0075fbeea77ba86f744114
+test	1	R6_candidate	PASS	VL-R4-R021 is the single receipt in the 54-payment fixture
+test	2	Q01	PASS	1 affected row, complete results matched
+test	2	Q02	PASS	1 affected row, complete results matched
+test	2	Q03	PASS	1 affected row, complete results matched
+test	2	Q04	PASS	72 result rows, complete results matched
+test	2	Q05	PASS	39 result rows, complete results matched
+test	2	Q06	PASS	11 result rows, complete results matched
+test	2	Q07	PASS	9 result rows, complete results matched
+test	2	Q08	PASS	4 result rows, complete results matched
+test	2	ledger	PASS	R4 financial metrics unchanged before and after
+test	2	Q05_outstanding_subset	PASS	billed / paid / outstanding INR = 37405.27 / 9697.47 / 27707.80
+test	2	Q06_population	PASS	24 bills / 5358.010 kWh / MySQL average 223.2504167 kWh
+test	2	Q07_ownership	PASS	6 direct / 6 bill-linked / 3 in both / 9 distinct
+test	2	Q08_combined_only	PASS	{"1": ["275.250", "260.125"], "4": ["228.375", "326.125"]}
+test	2	reserved_consumer	PASS	absent before INSERT, after DELETE and after ROLLBACK
+test	2	auto_increment	PASS	next before=910005; demo ID=910005; next after=910006
+test	2	schema	PASS	00487ff4c5c6f73579c697269077c9daf48e660833e24e9f731a3cc3191adf22
+test	2	fixture	PASS	449c1384bc8c29ec85a57a6114e5d190e82cd0881f0075fbeea77ba86f744114
+test	2	R6_candidate	PASS	VL-R4-R021 is the single receipt in the 54-payment fixture
+dev	preflight	owner	PASS	voltledger_v2 | voltledger_v2@localhost | 8.4.13 | 1 | 1 | 0 | NONE | voltledger\_v2 | CREATE,CREATE ROUTINE,DELETE,EXECUTE,INSERT,REFERENCES,SELECT,UPDATE | voltledger:1044,voltledger_test:1044,voltledger_replay:1044,voltledger_v2_test:1044
+dev	preflight	runtime	PASS	voltledger_v2 | voltledger_v2_run@localhost | 8.4.13 | 1 | 1 | 0 | NONE | voltledger\_v2 | EXECUTE,SELECT | voltledger:1044,voltledger_test:1044,voltledger_replay:1044,voltledger_v2_test:1044
+dev	1	Q01	PASS	1 affected row, complete results matched
+dev	1	Q02	PASS	1 affected row, complete results matched
+dev	1	Q03	PASS	1 affected row, complete results matched
+dev	1	Q04	PASS	72 result rows, complete results matched
+dev	1	Q05	PASS	39 result rows, complete results matched
+dev	1	Q06	PASS	11 result rows, complete results matched
+dev	1	Q07	PASS	9 result rows, complete results matched
+dev	1	Q08	PASS	4 result rows, complete results matched
+dev	1	ledger	PASS	R4 financial metrics unchanged before and after
+dev	1	Q05_outstanding_subset	PASS	billed / paid / outstanding INR = 37405.27 / 9697.47 / 27707.80
+dev	1	Q06_population	PASS	24 bills / 5358.010 kWh / MySQL average 223.2504167 kWh
+dev	1	Q07_ownership	PASS	6 direct / 6 bill-linked / 3 in both / 9 distinct
+dev	1	Q08_combined_only	PASS	{"1": ["275.250", "260.125"], "4": ["228.375", "326.125"]}
+dev	1	reserved_consumer	PASS	absent before INSERT, after DELETE and after ROLLBACK
+dev	1	auto_increment	PASS	next before=19; demo ID=19; next after=20
+dev	1	schema	PASS	00487ff4c5c6f73579c697269077c9daf48e660833e24e9f731a3cc3191adf22
+dev	1	fixture	PASS	449c1384bc8c29ec85a57a6114e5d190e82cd0881f0075fbeea77ba86f744114
+dev	1	R6_candidate	PASS	VL-R4-R021 is the single receipt in the 54-payment fixture
+dev	2	Q01	PASS	1 affected row, complete results matched
+dev	2	Q02	PASS	1 affected row, complete results matched
+dev	2	Q03	PASS	1 affected row, complete results matched
+dev	2	Q04	PASS	72 result rows, complete results matched
+dev	2	Q05	PASS	39 result rows, complete results matched
+dev	2	Q06	PASS	11 result rows, complete results matched
+dev	2	Q07	PASS	9 result rows, complete results matched
+dev	2	Q08	PASS	4 result rows, complete results matched
+dev	2	ledger	PASS	R4 financial metrics unchanged before and after
+dev	2	Q05_outstanding_subset	PASS	billed / paid / outstanding INR = 37405.27 / 9697.47 / 27707.80
+dev	2	Q06_population	PASS	24 bills / 5358.010 kWh / MySQL average 223.2504167 kWh
+dev	2	Q07_ownership	PASS	6 direct / 6 bill-linked / 3 in both / 9 distinct
+dev	2	Q08_combined_only	PASS	{"1": ["275.250", "260.125"], "4": ["228.375", "326.125"]}
+dev	2	reserved_consumer	PASS	absent before INSERT, after DELETE and after ROLLBACK
+dev	2	auto_increment	PASS	next before=20; demo ID=20; next after=21
+dev	2	schema	PASS	00487ff4c5c6f73579c697269077c9daf48e660833e24e9f731a3cc3191adf22
+dev	2	fixture	PASS	449c1384bc8c29ec85a57a6114e5d190e82cd0881f0075fbeea77ba86f744114
+dev	2	R6_candidate	PASS	VL-R4-R021 is the single receipt in the 54-payment fixture
+all	four runs	assessed_bundle_sha256	PASS	089603e218e3440cf2e75f9ce9a8a7f76734d2d0e438b1df5b970145e1daaf68

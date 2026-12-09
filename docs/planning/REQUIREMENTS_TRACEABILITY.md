@@ -1,5 +1,7 @@
 # Requirements and assessment traceability
 
+The [V2 traceability matrix](../../v2/docs/REQUIREMENTS_TRACEABILITY.md) maps the seven-entity revision to the same faculty authorities. The original requirement and evidence history is retained below.
+
 Source keys are [PS](../references/problem-statement.png) for faculty topic 21, [PR](../references/project-requirements.png) for project requirements, [AR](../references/assessment-rubric.png) for rubric and [RF](../references/dbms-report-format.pdf) for report template. RF citations use physical PDF page numbers. The project brief adds engineering requirements. Test IDs are defined in the [test strategy](../testing/TEST_STRATEGY.md), demo IDs in the [assessment strategy](ASSESSMENT_STRATEGY.md), and query IDs in the [master plan](PROJECT_MASTER_PLAN.md#sql-portfolio).
 
 Faculty obligations were reviewed against the references in M1. Requirements, Chapter 1 and 2 drafts, the M2 conceptual model and the consolidated M3 Chapter 4 draft now exist. Product implementation, executed system tests and faculty scoring remain planned. Update the status with exact evidence when each milestone closes.

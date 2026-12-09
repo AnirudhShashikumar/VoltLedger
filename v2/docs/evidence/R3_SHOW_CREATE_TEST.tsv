@@ -1,0 +1,111 @@
+bill	CREATE TABLE `bill` (
+  `bill_id` int unsigned NOT NULL AUTO_INCREMENT,
+  `meter_id` int unsigned NOT NULL,
+  `opening_month` date NOT NULL,
+  `closing_month` date GENERATED ALWAYS AS ((`opening_month` + interval 1 month)) STORED NOT NULL,
+  `issued_on` date NOT NULL,
+  `due_on` date NOT NULL,
+  `posted_amount_inr` decimal(16,2) NOT NULL,
+  PRIMARY KEY (`bill_id`),
+  UNIQUE KEY `ak_bill_opening` (`meter_id`,`opening_month`),
+  UNIQUE KEY `ak_bill_closing` (`meter_id`,`closing_month`),
+  CONSTRAINT `fk_bill_closing` FOREIGN KEY (`meter_id`, `closing_month`) REFERENCES `meter_reading` (`meter_id`, `reading_month`),
+  CONSTRAINT `fk_bill_meter` FOREIGN KEY (`meter_id`) REFERENCES `meter` (`meter_id`),
+  CONSTRAINT `fk_bill_opening` FOREIGN KEY (`meter_id`, `opening_month`) REFERENCES `meter_reading` (`meter_id`, `reading_month`),
+  CONSTRAINT `ck_bill_amount` CHECK ((`posted_amount_inr` >= 0)),
+  CONSTRAINT `ck_bill_due` CHECK ((`due_on` > `issued_on`))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+
+complaint	CREATE TABLE `complaint` (
+  `complaint_id` int unsigned NOT NULL AUTO_INCREMENT,
+  `general_consumer_id` int unsigned DEFAULT NULL,
+  `bill_id` int unsigned DEFAULT NULL,
+  `subject` varchar(120) NOT NULL,
+  `description` varchar(1000) NOT NULL,
+  `opened_at` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+  `status` varchar(11) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin NOT NULL DEFAULT 'OPEN',
+  `resolved_at` datetime(6) DEFAULT NULL,
+  `resolution_note` varchar(500) DEFAULT NULL,
+  PRIMARY KEY (`complaint_id`),
+  KEY `ix_complaint_consumer` (`general_consumer_id`),
+  KEY `ix_complaint_bill` (`bill_id`),
+  CONSTRAINT `fk_complaint_bill` FOREIGN KEY (`bill_id`) REFERENCES `bill` (`bill_id`),
+  CONSTRAINT `fk_complaint_consumer` FOREIGN KEY (`general_consumer_id`) REFERENCES `consumer` (`consumer_id`),
+  CONSTRAINT `ck_complaint_context` CHECK (((`general_consumer_id` is not null) <> (`bill_id` is not null))),
+  CONSTRAINT `ck_complaint_description` CHECK ((char_length(trim(`description`)) > 0)),
+  CONSTRAINT `ck_complaint_resolution` CHECK ((((`status` in (_utf8mb4'OPEN',_utf8mb4'IN_PROGRESS')) and (`resolved_at` is null) and (`resolution_note` is null)) or ((`status` = _utf8mb4'RESOLVED') and (`resolved_at` is not null) and (`resolved_at` >= `opened_at`) and (`resolution_note` is not null) and (char_length(trim(`resolution_note`)) > 0)))),
+  CONSTRAINT `ck_complaint_status` CHECK ((`status` in (_utf8mb4'OPEN',_utf8mb4'IN_PROGRESS',_utf8mb4'RESOLVED'))),
+  CONSTRAINT `ck_complaint_subject` CHECK ((char_length(trim(`subject`)) > 0))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+
+consumer	CREATE TABLE `consumer` (
+  `consumer_id` int unsigned NOT NULL AUTO_INCREMENT,
+  `consumer_ref` varchar(24) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin NOT NULL,
+  `full_name` varchar(120) NOT NULL,
+  `contact_phone` varchar(24) NOT NULL,
+  `contact_email` varchar(254) DEFAULT NULL,
+  `postal_address` varchar(255) NOT NULL,
+  `status` varchar(8) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin NOT NULL DEFAULT 'ACTIVE',
+  PRIMARY KEY (`consumer_id`),
+  UNIQUE KEY `ak_consumer_ref` (`consumer_ref`),
+  CONSTRAINT `ck_consumer_address` CHECK ((char_length(trim(`postal_address`)) > 0)),
+  CONSTRAINT `ck_consumer_email` CHECK (((`contact_email` is null) or (char_length(trim(`contact_email`)) > 0))),
+  CONSTRAINT `ck_consumer_name` CHECK ((char_length(trim(`full_name`)) > 0)),
+  CONSTRAINT `ck_consumer_phone` CHECK ((char_length(trim(`contact_phone`)) > 0)),
+  CONSTRAINT `ck_consumer_ref` CHECK ((char_length(trim(`consumer_ref`)) > 0)),
+  CONSTRAINT `ck_consumer_status` CHECK ((`status` in (_utf8mb4'ACTIVE',_utf8mb4'INACTIVE')))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+
+meter	CREATE TABLE `meter` (
+  `meter_id` int unsigned NOT NULL AUTO_INCREMENT,
+  `consumer_id` int unsigned NOT NULL,
+  `meter_number` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin NOT NULL,
+  `installed_on` date NOT NULL,
+  `status` varchar(7) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin NOT NULL DEFAULT 'ACTIVE',
+  PRIMARY KEY (`meter_id`),
+  UNIQUE KEY `ak_meter_number` (`meter_number`),
+  KEY `ix_meter_consumer` (`consumer_id`),
+  CONSTRAINT `fk_meter_consumer` FOREIGN KEY (`consumer_id`) REFERENCES `consumer` (`consumer_id`),
+  CONSTRAINT `ck_meter_number` CHECK ((char_length(trim(`meter_number`)) > 0)),
+  CONSTRAINT `ck_meter_status` CHECK ((`status` in (_utf8mb4'ACTIVE',_utf8mb4'RETIRED')))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+
+meter_reading	CREATE TABLE `meter_reading` (
+  `meter_id` int unsigned NOT NULL,
+  `reading_month` date NOT NULL,
+  `cumulative_kwh` decimal(12,3) NOT NULL,
+  `recorded_at` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+  PRIMARY KEY (`meter_id`,`reading_month`),
+  CONSTRAINT `fk_reading_meter` FOREIGN KEY (`meter_id`) REFERENCES `meter` (`meter_id`),
+  CONSTRAINT `ck_reading_kwh` CHECK ((`cumulative_kwh` >= 0)),
+  CONSTRAINT `ck_reading_month` CHECK ((dayofmonth(`reading_month`) = 1))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+
+payment	CREATE TABLE `payment` (
+  `payment_id` int unsigned NOT NULL AUTO_INCREMENT,
+  `bill_id` int unsigned NOT NULL,
+  `receipt_ref` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin NOT NULL,
+  `amount_inr` decimal(16,2) NOT NULL,
+  `posted_at` datetime(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+  `method` varchar(13) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin NOT NULL,
+  PRIMARY KEY (`payment_id`),
+  UNIQUE KEY `ak_payment_receipt` (`receipt_ref`),
+  KEY `ix_payment_bill` (`bill_id`),
+  CONSTRAINT `fk_payment_bill` FOREIGN KEY (`bill_id`) REFERENCES `bill` (`bill_id`),
+  CONSTRAINT `ck_payment_amount` CHECK ((`amount_inr` > 0)),
+  CONSTRAINT `ck_payment_method` CHECK ((`method` in (_utf8mb4'CASH',_utf8mb4'UPI',_utf8mb4'BANK_TRANSFER'))),
+  CONSTRAINT `ck_payment_receipt` CHECK ((char_length(trim(`receipt_ref`)) > 0))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+
+tariff	CREATE TABLE `tariff` (
+  `tariff_id` int unsigned NOT NULL AUTO_INCREMENT,
+  `effective_month` date NOT NULL,
+  `lower_kwh` decimal(12,3) NOT NULL,
+  `rate_inr_per_kwh` decimal(8,4) NOT NULL,
+  PRIMARY KEY (`tariff_id`),
+  UNIQUE KEY `ak_tariff_breakpoint` (`effective_month`,`lower_kwh`),
+  CONSTRAINT `ck_tariff_lower` CHECK ((`lower_kwh` >= 0)),
+  CONSTRAINT `ck_tariff_month` CHECK ((dayofmonth(`effective_month`) = 1)),
+  CONSTRAINT `ck_tariff_rate` CHECK ((`rate_inr_per_kwh` > 0))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci
+

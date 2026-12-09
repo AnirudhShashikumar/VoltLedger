@@ -1,0 +1,5 @@
+environment	target	tier	schema	account	version	fk_checks	unique_checks	partial_revokes	role	grant_pattern	privileges	protected_targets_and_errors
+persistent local Homebrew server	test	owner	voltledger_v2_test	voltledger_v2_test@localhost	8.4.13	1	1	0	NONE	voltledger\_v2\_test	CREATE,CREATE ROUTINE,DELETE,EXECUTE,INSERT,REFERENCES,SELECT,UPDATE	voltledger:1044,voltledger_test:1044,voltledger_replay:1044,voltledger_v2:1044
+persistent local Homebrew server	test	runtime	voltledger_v2_test	voltledger_v2_test_run@localhost	8.4.13	1	1	0	NONE	voltledger\_v2\_test	EXECUTE,SELECT	voltledger:1044,voltledger_test:1044,voltledger_replay:1044,voltledger_v2:1044
+persistent local Homebrew server	dev	owner	voltledger_v2	voltledger_v2@localhost	8.4.13	1	1	0	NONE	voltledger\_v2	CREATE,CREATE ROUTINE,DELETE,EXECUTE,INSERT,REFERENCES,SELECT,UPDATE	voltledger:1044,voltledger_test:1044,voltledger_replay:1044,voltledger_v2_test:1044
+persistent local Homebrew server	dev	runtime	voltledger_v2	voltledger_v2_run@localhost	8.4.13	1	1	0	NONE	voltledger\_v2	EXECUTE,SELECT	voltledger:1044,voltledger_test:1044,voltledger_replay:1044,voltledger_v2_test:1044

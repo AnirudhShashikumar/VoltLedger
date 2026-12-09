@@ -1,5 +1,7 @@
 # VoltLedger master plan
 
+The faculty's seven-entity revision follows the separate [V2 R0–R9 master plan](../../v2/docs/MASTER_PLAN.md). The milestones below preserve the original planning baseline.
+
 Work proceeds from approved domain rules through conceptual and logical design, database implementation, application integration, and academic submission. The critical path is M1–M7, then the smallest end-to-end role workflows in M8–M10, followed by verification and evidence. Faculty scope and safety-sensitive billing and payment invariants take priority when effort needs to be reduced.
 
 Each checkpoint below is a proposed Git message. Commit and push require permission. Verification commands for future milestones describe the scripts or paths to deliver in those milestones. Run all database commands with the dedicated authorized identity and an appropriate target. Keep evidence under `docs/evidence/` with fixture and command context. Verify [project status](PROJECT_STATUS.md) before starting any milestone.

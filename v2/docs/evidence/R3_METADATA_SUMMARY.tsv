@@ -1,0 +1,15 @@
+base_tables	7
+columns	42
+primary_keys	7
+alternate_keys	6
+candidate_keys	13
+foreign_keys	8
+checks	23
+unique_indexes	13
+all_indexes	17
+routines	7
+triggers	0
+metadata_sha256	00487ff4c5c6f73579c697269077c9daf48e660833e24e9f731a3cc3191adf22
+schema_metadata_parity	PASS
+empty_test_and_dev	PASS
+environment	persistent local Homebrew server

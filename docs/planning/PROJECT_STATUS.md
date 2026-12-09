@@ -1,5 +1,18 @@
 # Project status
 
+## V2 faculty revision
+
+- **9 December 2026** — Faculty's seven-entity maximum recorded. The project owner authorized R0 and R1 with approval required at the end of R1.
+- **R0** — Approved. The 16 V1 deliverables again matched HEAD, the T05 folder, its ZIP and the recorded D9 hashes. [Preservation review](../../v2/docs/R0_REQUIREMENTS_AND_PRESERVATION.md)
+- **R1/R1.1** — Conditional approval checks closed. A disposable MySQL 8.4.13 instance verified the generated closing date, both same-meter composite FK roles and selected tariff, payment and complaint facts. The finalized design has seven entities, seven tables, 42 columns and eight FKs. [R1 architecture](../../v2/docs/R1_SEVEN_ENTITY_ARCHITECTURE.md) · [R1.1 verification](../../v2/docs/evidence/R1_1_TECHNICAL_VERIFICATION.md)
+- **R2** — Complete. Both single-page A3 vector PDFs passed visual and structural review and are in V2 T05 staging. Native sources are separate. R3 was approved for implementation. [R2 verification](../../v2/docs/evidence/R2_DIAGRAM_VERIFICATION.md) · [V2 milestones](../../v2/docs/MASTER_PLAN.md)
+- **R3** — Complete. Apply order was V2 test, 138 passing checks and fixture cleanup, then V2 development. Both persistent MySQL 8.4.13 schemas have byte-matching metadata, seven tables, 42 columns and eight FKs. [R3 verification](../../v2/docs/evidence/R3_IMPLEMENTATION_VERIFICATION.md)
+- **R4** — Complete. The same deterministic 300-row fixture occupies both V2 schemas. All 72 bills and 126 assertions per snapshot passed, historic selection stayed unchanged and repeat loads were refused. The 16 V1 submission files, original ZIP and three V1 databases were preserved. [R4 verification](../../v2/docs/evidence/R4_SEED_VERIFICATION.md)
+- **R5** — Complete. All 32 executions passed in two test runs followed by two development runs. The independent comparison found zero differences. CRUD rolled back, R3 metadata and canonical fingerprints matched, and V1 preservation passed. The query guide and R7 capture manifest are ready. [R5 verification](../../v2/docs/evidence/R5_QUERY_EXECUTION_RESULTS.md)
+- **R6** — Authorized. Read-only baseline checks passed. The test migration owner lacks `INDEX`, so the experiment is paused at provisioning. [R6 provisioning checkpoint](../../v2/docs/evidence/R6_PROVISIONING_CHECKPOINT.md)
+
+## V1 status at the D9 checkpoint
+
 - **Date** — 6 December 2026
 - **M0** — Documentation and context initialization complete and approved.
 - **M1** — Requirements and business rule documentation complete and approved.

@@ -1,0 +1,379 @@
+snapshot	source	rule	violations	detail
+test_rehearsal	MySQL	pk_consumer	0	
+test_rehearsal	MySQL	pk_meter	0	
+test_rehearsal	MySQL	pk_meter_reading	0	
+test_rehearsal	MySQL	pk_tariff	0	
+test_rehearsal	MySQL	pk_bill	0	
+test_rehearsal	MySQL	pk_payment	0	
+test_rehearsal	MySQL	pk_complaint	0	
+test_rehearsal	MySQL	ak_consumer_ref	0	
+test_rehearsal	MySQL	ak_meter_number	0	
+test_rehearsal	MySQL	ak_tariff_breakpoint	0	
+test_rehearsal	MySQL	ak_bill_opening	0	
+test_rehearsal	MySQL	ak_bill_closing	0	
+test_rehearsal	MySQL	ak_payment_receipt	0	
+test_rehearsal	MySQL	fk_meter_consumer	0	
+test_rehearsal	MySQL	fk_reading_meter	0	
+test_rehearsal	MySQL	fk_bill_meter	0	
+test_rehearsal	MySQL	fk_bill_opening	0	
+test_rehearsal	MySQL	fk_bill_closing	0	
+test_rehearsal	MySQL	fk_payment_bill	0	
+test_rehearsal	MySQL	fk_complaint_consumer	0	
+test_rehearsal	MySQL	fk_complaint_bill	0	
+test_rehearsal	MySQL	reading_chronology	0	
+test_rehearsal	MySQL	reading_month_and_cutoff	0	
+test_rehearsal	MySQL	reading_installation	0	
+test_rehearsal	MySQL	reading_coverage	0	
+test_rehearsal	MySQL	complete_progressive_schedules	0	
+test_rehearsal	MySQL	billing_period_coverage	0	
+test_rehearsal	MySQL	generated_closing_and_issue_dates	0	
+test_rehearsal	MySQL	historical_tariff_month	0	
+test_rehearsal	MySQL	payment_eligibility	0	
+test_rehearsal	MySQL	complaint_ownership	0	
+test_rehearsal	MySQL	complaint_resolution_and_dates	0	
+test_rehearsal	MySQL	reserved_or_nonfixture_consumers	0	
+test_rehearsal	MySQL	retired_meter_data_coverage	0	
+test_rehearsal	MySQL	no_overpayment_or_zero_bill_receipts	0	
+test_rehearsal	MySQL	sql_ledger_reconciles	0	
+test_rehearsal	MySQL + Python	count_consumer	0	expected=18; queried=18; exported=18
+test_rehearsal	MySQL + Python	count_meter	0	expected=24; queried=24; exported=24
+test_rehearsal	MySQL + Python	count_meter_reading	0	expected=96; queried=96; exported=96
+test_rehearsal	MySQL + Python	count_tariff	0	expected=16; queried=16; exported=16
+test_rehearsal	MySQL + Python	count_bill	0	expected=72; queried=72; exported=72
+test_rehearsal	MySQL + Python	count_payment	0	expected=54; queried=54; exported=54
+test_rehearsal	MySQL + Python	count_complaint	0	expected=20; queried=20; exported=20
+test_rehearsal	Python	expected_tariff_months_and_baseline_rates	0	
+test_rehearsal	Python Decimal vs MySQL	bill_1_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_2_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_3_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_4_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_5_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_6_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_7_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_8_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_9_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_10_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_11_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_12_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_13_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_14_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_15_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_16_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_17_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_18_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_19_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_20_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_21_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_22_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_23_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_24_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_25_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_26_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_27_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_28_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_29_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_30_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_31_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_32_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_33_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_34_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_35_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_36_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_37_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_38_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_39_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_40_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_41_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_42_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_43_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_44_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_45_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_46_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_47_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_48_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_49_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_50_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_51_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_52_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_53_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_54_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_55_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_56_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_57_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_58_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_59_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_60_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_61_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_62_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_63_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_64_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_65_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_66_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_67_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_68_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_69_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_70_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_71_inputs_bands_and_posted_total	0	
+test_rehearsal	Python Decimal vs MySQL	bill_72_inputs_bands_and_posted_total	0	
+test_rehearsal	Python	academic_examples_and_half_paise	0	11 pinned academic examples
+test_rehearsal	Python	all_slab_rows_are_accounted_for	0	
+test_rehearsal	Python	disjoint_bill_categories_and_full_collection_reconciliation	0	
+test_rehearsal	Python	meaningful_payment_cases	0	
+test_rehearsal	Python vs MySQL	financial_rollup_all_metrics	0	
+test_rehearsal	Python	meter_ownership_scenarios	0	
+test_rehearsal	Python	no_leftover_test_identifiers	0	
+test_rehearsal	Python	complaint_ownership_and_status_coverage	0	
+test_rehearsal	Python	nonempty_r5_query_scenarios	0	
+test_rehearsal	Python	selective_r6_day_supported	0	
+test	MySQL	pk_consumer	0	
+test	MySQL	pk_meter	0	
+test	MySQL	pk_meter_reading	0	
+test	MySQL	pk_tariff	0	
+test	MySQL	pk_bill	0	
+test	MySQL	pk_payment	0	
+test	MySQL	pk_complaint	0	
+test	MySQL	ak_consumer_ref	0	
+test	MySQL	ak_meter_number	0	
+test	MySQL	ak_tariff_breakpoint	0	
+test	MySQL	ak_bill_opening	0	
+test	MySQL	ak_bill_closing	0	
+test	MySQL	ak_payment_receipt	0	
+test	MySQL	fk_meter_consumer	0	
+test	MySQL	fk_reading_meter	0	
+test	MySQL	fk_bill_meter	0	
+test	MySQL	fk_bill_opening	0	
+test	MySQL	fk_bill_closing	0	
+test	MySQL	fk_payment_bill	0	
+test	MySQL	fk_complaint_consumer	0	
+test	MySQL	fk_complaint_bill	0	
+test	MySQL	reading_chronology	0	
+test	MySQL	reading_month_and_cutoff	0	
+test	MySQL	reading_installation	0	
+test	MySQL	reading_coverage	0	
+test	MySQL	complete_progressive_schedules	0	
+test	MySQL	billing_period_coverage	0	
+test	MySQL	generated_closing_and_issue_dates	0	
+test	MySQL	historical_tariff_month	0	
+test	MySQL	payment_eligibility	0	
+test	MySQL	complaint_ownership	0	
+test	MySQL	complaint_resolution_and_dates	0	
+test	MySQL	reserved_or_nonfixture_consumers	0	
+test	MySQL	retired_meter_data_coverage	0	
+test	MySQL	no_overpayment_or_zero_bill_receipts	0	
+test	MySQL	sql_ledger_reconciles	0	
+test	MySQL + Python	count_consumer	0	expected=18; queried=18; exported=18
+test	MySQL + Python	count_meter	0	expected=24; queried=24; exported=24
+test	MySQL + Python	count_meter_reading	0	expected=96; queried=96; exported=96
+test	MySQL + Python	count_tariff	0	expected=16; queried=16; exported=16
+test	MySQL + Python	count_bill	0	expected=72; queried=72; exported=72
+test	MySQL + Python	count_payment	0	expected=54; queried=54; exported=54
+test	MySQL + Python	count_complaint	0	expected=20; queried=20; exported=20
+test	Python	expected_tariff_months_and_baseline_rates	0	
+test	Python Decimal vs MySQL	bill_1_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_2_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_3_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_4_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_5_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_6_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_7_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_8_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_9_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_10_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_11_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_12_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_13_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_14_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_15_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_16_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_17_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_18_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_19_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_20_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_21_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_22_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_23_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_24_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_25_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_26_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_27_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_28_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_29_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_30_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_31_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_32_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_33_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_34_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_35_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_36_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_37_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_38_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_39_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_40_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_41_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_42_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_43_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_44_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_45_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_46_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_47_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_48_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_49_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_50_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_51_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_52_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_53_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_54_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_55_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_56_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_57_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_58_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_59_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_60_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_61_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_62_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_63_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_64_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_65_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_66_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_67_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_68_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_69_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_70_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_71_inputs_bands_and_posted_total	0	
+test	Python Decimal vs MySQL	bill_72_inputs_bands_and_posted_total	0	
+test	Python	academic_examples_and_half_paise	0	11 pinned academic examples
+test	Python	all_slab_rows_are_accounted_for	0	
+test	Python	disjoint_bill_categories_and_full_collection_reconciliation	0	
+test	Python	meaningful_payment_cases	0	
+test	Python vs MySQL	financial_rollup_all_metrics	0	
+test	Python	meter_ownership_scenarios	0	
+test	Python	no_leftover_test_identifiers	0	
+test	Python	complaint_ownership_and_status_coverage	0	
+test	Python	nonempty_r5_query_scenarios	0	
+test	Python	selective_r6_day_supported	0	
+dev	MySQL	pk_consumer	0	
+dev	MySQL	pk_meter	0	
+dev	MySQL	pk_meter_reading	0	
+dev	MySQL	pk_tariff	0	
+dev	MySQL	pk_bill	0	
+dev	MySQL	pk_payment	0	
+dev	MySQL	pk_complaint	0	
+dev	MySQL	ak_consumer_ref	0	
+dev	MySQL	ak_meter_number	0	
+dev	MySQL	ak_tariff_breakpoint	0	
+dev	MySQL	ak_bill_opening	0	
+dev	MySQL	ak_bill_closing	0	
+dev	MySQL	ak_payment_receipt	0	
+dev	MySQL	fk_meter_consumer	0	
+dev	MySQL	fk_reading_meter	0	
+dev	MySQL	fk_bill_meter	0	
+dev	MySQL	fk_bill_opening	0	
+dev	MySQL	fk_bill_closing	0	
+dev	MySQL	fk_payment_bill	0	
+dev	MySQL	fk_complaint_consumer	0	
+dev	MySQL	fk_complaint_bill	0	
+dev	MySQL	reading_chronology	0	
+dev	MySQL	reading_month_and_cutoff	0	
+dev	MySQL	reading_installation	0	
+dev	MySQL	reading_coverage	0	
+dev	MySQL	complete_progressive_schedules	0	
+dev	MySQL	billing_period_coverage	0	
+dev	MySQL	generated_closing_and_issue_dates	0	
+dev	MySQL	historical_tariff_month	0	
+dev	MySQL	payment_eligibility	0	
+dev	MySQL	complaint_ownership	0	
+dev	MySQL	complaint_resolution_and_dates	0	
+dev	MySQL	reserved_or_nonfixture_consumers	0	
+dev	MySQL	retired_meter_data_coverage	0	
+dev	MySQL	no_overpayment_or_zero_bill_receipts	0	
+dev	MySQL	sql_ledger_reconciles	0	
+dev	MySQL + Python	count_consumer	0	expected=18; queried=18; exported=18
+dev	MySQL + Python	count_meter	0	expected=24; queried=24; exported=24
+dev	MySQL + Python	count_meter_reading	0	expected=96; queried=96; exported=96
+dev	MySQL + Python	count_tariff	0	expected=16; queried=16; exported=16
+dev	MySQL + Python	count_bill	0	expected=72; queried=72; exported=72
+dev	MySQL + Python	count_payment	0	expected=54; queried=54; exported=54
+dev	MySQL + Python	count_complaint	0	expected=20; queried=20; exported=20
+dev	Python	expected_tariff_months_and_baseline_rates	0	
+dev	Python Decimal vs MySQL	bill_1_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_2_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_3_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_4_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_5_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_6_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_7_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_8_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_9_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_10_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_11_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_12_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_13_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_14_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_15_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_16_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_17_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_18_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_19_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_20_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_21_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_22_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_23_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_24_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_25_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_26_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_27_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_28_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_29_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_30_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_31_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_32_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_33_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_34_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_35_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_36_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_37_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_38_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_39_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_40_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_41_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_42_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_43_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_44_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_45_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_46_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_47_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_48_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_49_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_50_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_51_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_52_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_53_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_54_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_55_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_56_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_57_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_58_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_59_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_60_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_61_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_62_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_63_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_64_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_65_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_66_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_67_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_68_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_69_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_70_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_71_inputs_bands_and_posted_total	0	
+dev	Python Decimal vs MySQL	bill_72_inputs_bands_and_posted_total	0	
+dev	Python	academic_examples_and_half_paise	0	11 pinned academic examples
+dev	Python	all_slab_rows_are_accounted_for	0	
+dev	Python	disjoint_bill_categories_and_full_collection_reconciliation	0	
+dev	Python	meaningful_payment_cases	0	
+dev	Python vs MySQL	financial_rollup_all_metrics	0	
+dev	Python	meter_ownership_scenarios	0	
+dev	Python	no_leftover_test_identifiers	0	
+dev	Python	complaint_ownership_and_status_coverage	0	
+dev	Python	nonempty_r5_query_scenarios	0	
+dev	Python	selective_r6_day_supported	0	
