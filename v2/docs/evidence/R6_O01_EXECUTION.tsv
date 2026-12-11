@@ -1,0 +1,19 @@
+check	detail
+test_owner_preflight	voltledger_v2_test | voltledger_v2_test@localhost | 8.4.13 | 1 | 1 | 0 | NONE | voltledger\_v2\_test | CREATE,CREATE ROUTINE,DELETE,EXECUTE,INDEX,INSERT,REFERENCES,SELECT,UPDATE | voltledger:1044,voltledger_test:1044,voltledger_replay:1044,voltledger_v2:1044
+test_runtime_preflight	voltledger_v2_test | voltledger_v2_test_run@localhost | 8.4.13 | 1 | 1 | 0 | NONE | voltledger\_v2\_test | EXECUTE,SELECT | voltledger:1044,voltledger_test:1044,voltledger_replay:1044,voltledger_v2:1044
+dev_owner_preflight	voltledger_v2 | voltledger_v2@localhost | 8.4.13 | 1 | 1 | 0 | NONE | voltledger\_v2 | CREATE,CREATE ROUTINE,DELETE,EXECUTE,INSERT,REFERENCES,SELECT,UPDATE | voltledger:1044,voltledger_test:1044,voltledger_replay:1044,voltledger_v2_test:1044
+dev_runtime_preflight	voltledger_v2 | voltledger_v2_run@localhost | 8.4.13 | 1 | 1 | 0 | NONE | voltledger\_v2 | EXECUTE,SELECT | voltledger:1044,voltledger_test:1044,voltledger_replay:1044,voltledger_v2_test:1044
+test_before_metadata	00487ff4c5c6f73579c697269077c9daf48e660833e24e9f731a3cc3191adf22
+test_before_auto_increment	bill=73, complaint=21, consumer=910006, meter=910136, meter_reading=NULL, payment=55, tariff=38
+dev_before_metadata	00487ff4c5c6f73579c697269077c9daf48e660833e24e9f731a3cc3191adf22
+dev_before_auto_increment	bill=73, complaint=21, consumer=21, meter=25, meter_reading=NULL, payment=55, tariff=17
+test_after_metadata	00487ff4c5c6f73579c697269077c9daf48e660833e24e9f731a3cc3191adf22
+test_after_auto_increment	bill=73, complaint=21, consumer=910006, meter=910136, meter_reading=NULL, payment=55, tariff=38
+dev_after_metadata	00487ff4c5c6f73579c697269077c9daf48e660833e24e9f731a3cc3191adf22
+dev_after_auto_increment	bill=73, complaint=21, consumer=21, meter=25, meter_reading=NULL, payment=55, tariff=17
+query_sha256	a2bb3043d72e441ea54f50989f71289698a1e4bc63e9040accfbe512f26ed6d9
+r5_bundle_sha256	089603e218e3440cf2e75f9ce9a8a7f76734d2d0e438b1df5b970145e1daaf68
+result_parity	MATCH
+candidate	1 receipt, VL-R4-R021, INR 3024.83
+ledger_inr	billed 71812.43 / paid 44104.63 / outstanding 27707.80
+cleanup	17 original indexes, 13 unique; metadata, 300 rows and sequences unchanged

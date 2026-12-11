@@ -1,0 +1,72 @@
+O01 before | voltledger_v2_test
+
+Session and optimizer settings
+active_schema	effective_account	mysql_version	connection_id	session_zone	sql_mode
+voltledger_v2_test	voltledger_v2_test@localhost	8.4.13	830	+00:00	ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION
+Variable_name	Value
+eq_range_index_dive_limit	200
+innodb_stats_persistent	ON
+innodb_stats_persistent_sample_pages	20
+optimizer_switch	index_merge=on,index_merge_union=on,index_merge_sort_union=on,index_merge_intersection=on,engine_condition_pushdown=on,index_condition_pushdown=on,mrr=on,mrr_cost_based=on,block_nested_loop=on,batched_key_access=off,materialization=on,semijoin=on,loosescan=on,firstmatch=on,duplicateweedout=on,subquery_materialization_cost_based=on,use_index_extensions=on,condition_fanout_filter=on,derived_merge=on,use_invisible_indexes=off,skip_scan=on,hash_join=on,subquery_to_derived=off,prefer_ordering_index=on,hypergraph_optimizer=off,derived_condition_pushdown=on,hash_set_operations=on
+
+Exact measured SQL
+SELECT COUNT(*) AS payment_count,
+       SUM(amount_inr) AS total_collected_inr
+FROM payment
+WHERE posted_at >= TIMESTAMP '2026-11-18 18:30:00'
+  AND posted_at <  TIMESTAMP '2026-11-19 18:30:00';
+
+Statistics refresh and SHOW INDEX
+Table	Op	Msg_type	Msg_text
+voltledger_v2_test.payment	analyze	status	OK
+Table	Non_unique	Key_name	Seq_in_index	Column_name	Collation	Cardinality	Sub_part	Packed	Null	Index_type	Comment	Index_comment	Visible	Expression
+payment	0	PRIMARY	1	payment_id	A	54	NULL	NULL		BTREE			YES	NULL
+payment	0	ak_payment_receipt	1	receipt_ref	A	54	NULL	NULL		BTREE			YES	NULL
+payment	1	ix_payment_bill	1	bill_id	A	48	NULL	NULL		BTREE			YES	NULL
+
+Traditional EXPLAIN
+id	select_type	table	partitions	type	possible_keys	key	key_len	ref	rows	filtered	Extra
+1	SIMPLE	payment	NULL	ALL	NULL	NULL	NULL	NULL	54	11.11	Using where
+
+JSON EXPLAIN
+EXPLAIN
+{
+  "query_block": {
+    "select_id": 1,
+    "cost_info": {
+      "query_cost": "5.65"
+    },
+    "table": {
+      "table_name": "payment",
+      "access_type": "ALL",
+      "rows_examined_per_scan": 54,
+      "rows_produced_per_join": 5,
+      "filtered": "11.11",
+      "cost_info": {
+        "read_cost": "5.05",
+        "eval_cost": "0.60",
+        "prefix_cost": "5.65",
+        "data_read_per_join": "1K"
+      },
+      "used_columns": [
+        "amount_inr",
+        "posted_at"
+      ],
+      "attached_condition": "((`voltledger_v2_test`.`payment`.`posted_at` >= TIMESTAMP'2026-11-18 18:30:00') and (`voltledger_v2_test`.`payment`.`posted_at` < TIMESTAMP'2026-11-19 18:30:00'))"
+    }
+  }
+}
+
+EXPLAIN ANALYZE
+EXPLAIN
+-> Aggregate: count(0), sum(payment.amount_inr)  (cost=6.25 rows=1) (actual time=0.0288..0.0288 rows=1 loops=1)
+    -> Filter: ((payment.posted_at >= TIMESTAMP'2026-11-18 18:30:00') and (payment.posted_at < TIMESTAMP'2026-11-19 18:30:00'))  (cost=5.65 rows=6) (actual time=0.0153..0.0264 rows=1 loops=1)
+        -> Table scan on payment  (cost=5.65 rows=54) (actual time=0.0109..0.0218 rows=54 loops=1)
+
+Query result
+payment_count	total_collected_inr
+1	3024.83
+
+Matching receipt
+receipt_ref	posted_at	amount_inr
+VL-R4-R021	2026-11-19 06:43:00.000000	3024.83

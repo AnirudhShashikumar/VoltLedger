@@ -264,7 +264,7 @@ def run(output):
         owned = Client([*base, f"--login-path=voltledger-v2-{mode}", "--socket=/tmp/mysql.sock"], schema, owner)
         readonly = Client([*base, f"--login-path=voltledger-v2-{mode}-run", "--socket=/tmp/mysql.sock"], schema, runtime)
         for role, client in (("owner", owned), ("runtime", readonly)):
-            detail = preflight(client, role == "runtime")
+            detail = preflight(client, role == "runtime", allow_test_index=mode == "test" and role == "owner")
             checks.append((mode, "preflight", role, "PASS", " | ".join(detail)))
         reference = current_schema(owned, mode)
         for attempt in (1, 2):

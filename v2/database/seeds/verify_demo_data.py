@@ -327,7 +327,7 @@ def load_and_verify_evidence(output, load):
         for suffix, account, is_runtime in (("", owner, False), ("-run", runtime, True)):
             client = Client([mysql, "--no-defaults", f"--login-path=voltledger-v2-{mode}{suffix}",
                              "--socket=/tmp/mysql.sock"], schema, account)
-            session = preflight(client, is_runtime)
+            session = preflight(client, is_runtime, allow_test_index=mode == "test" and not is_runtime and not load)
             if not is_runtime:
                 clients[mode] = client
                 schemas[mode] = current_schema(client, mode)

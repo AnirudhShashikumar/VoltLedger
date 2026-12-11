@@ -1,0 +1,127 @@
+snapshot	source	rule	violations	detail	result
+R9_REPLAY	MySQL	pk_consumer	0		PASS
+R9_REPLAY	MySQL	pk_meter	0		PASS
+R9_REPLAY	MySQL	pk_meter_reading	0		PASS
+R9_REPLAY	MySQL	pk_tariff	0		PASS
+R9_REPLAY	MySQL	pk_bill	0		PASS
+R9_REPLAY	MySQL	pk_payment	0		PASS
+R9_REPLAY	MySQL	pk_complaint	0		PASS
+R9_REPLAY	MySQL	ak_consumer_ref	0		PASS
+R9_REPLAY	MySQL	ak_meter_number	0		PASS
+R9_REPLAY	MySQL	ak_tariff_breakpoint	0		PASS
+R9_REPLAY	MySQL	ak_bill_opening	0		PASS
+R9_REPLAY	MySQL	ak_bill_closing	0		PASS
+R9_REPLAY	MySQL	ak_payment_receipt	0		PASS
+R9_REPLAY	MySQL	fk_meter_consumer	0		PASS
+R9_REPLAY	MySQL	fk_reading_meter	0		PASS
+R9_REPLAY	MySQL	fk_bill_meter	0		PASS
+R9_REPLAY	MySQL	fk_bill_opening	0		PASS
+R9_REPLAY	MySQL	fk_bill_closing	0		PASS
+R9_REPLAY	MySQL	fk_payment_bill	0		PASS
+R9_REPLAY	MySQL	fk_complaint_consumer	0		PASS
+R9_REPLAY	MySQL	fk_complaint_bill	0		PASS
+R9_REPLAY	MySQL	reading_chronology	0		PASS
+R9_REPLAY	MySQL	reading_month_and_cutoff	0		PASS
+R9_REPLAY	MySQL	reading_installation	0		PASS
+R9_REPLAY	MySQL	reading_coverage	0		PASS
+R9_REPLAY	MySQL	complete_progressive_schedules	0		PASS
+R9_REPLAY	MySQL	billing_period_coverage	0		PASS
+R9_REPLAY	MySQL	generated_closing_and_issue_dates	0		PASS
+R9_REPLAY	MySQL	historical_tariff_month	0		PASS
+R9_REPLAY	MySQL	payment_eligibility	0		PASS
+R9_REPLAY	MySQL	complaint_ownership	0		PASS
+R9_REPLAY	MySQL	complaint_resolution_and_dates	0		PASS
+R9_REPLAY	MySQL	reserved_or_nonfixture_consumers	0		PASS
+R9_REPLAY	MySQL	retired_meter_data_coverage	0		PASS
+R9_REPLAY	MySQL	no_overpayment_or_zero_bill_receipts	0		PASS
+R9_REPLAY	MySQL	sql_ledger_reconciles	0		PASS
+R9_REPLAY	MySQL + Python	count_consumer	0	expected=18; queried=18; exported=18	PASS
+R9_REPLAY	MySQL + Python	count_meter	0	expected=24; queried=24; exported=24	PASS
+R9_REPLAY	MySQL + Python	count_meter_reading	0	expected=96; queried=96; exported=96	PASS
+R9_REPLAY	MySQL + Python	count_tariff	0	expected=16; queried=16; exported=16	PASS
+R9_REPLAY	MySQL + Python	count_bill	0	expected=72; queried=72; exported=72	PASS
+R9_REPLAY	MySQL + Python	count_payment	0	expected=54; queried=54; exported=54	PASS
+R9_REPLAY	MySQL + Python	count_complaint	0	expected=20; queried=20; exported=20	PASS
+R9_REPLAY	Python	expected_tariff_months_and_baseline_rates	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_1_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_2_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_3_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_4_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_5_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_6_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_7_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_8_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_9_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_10_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_11_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_12_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_13_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_14_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_15_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_16_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_17_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_18_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_19_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_20_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_21_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_22_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_23_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_24_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_25_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_26_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_27_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_28_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_29_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_30_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_31_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_32_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_33_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_34_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_35_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_36_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_37_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_38_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_39_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_40_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_41_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_42_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_43_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_44_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_45_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_46_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_47_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_48_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_49_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_50_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_51_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_52_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_53_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_54_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_55_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_56_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_57_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_58_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_59_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_60_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_61_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_62_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_63_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_64_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_65_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_66_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_67_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_68_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_69_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_70_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_71_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python Decimal vs MySQL	bill_72_inputs_bands_and_posted_total	0		PASS
+R9_REPLAY	Python	academic_examples_and_half_paise	0	11 pinned academic examples	PASS
+R9_REPLAY	Python	all_slab_rows_are_accounted_for	0		PASS
+R9_REPLAY	Python	disjoint_bill_categories_and_full_collection_reconciliation	0		PASS
+R9_REPLAY	Python	meaningful_payment_cases	0		PASS
+R9_REPLAY	Python vs MySQL	financial_rollup_all_metrics	0		PASS
+R9_REPLAY	Python	meter_ownership_scenarios	0		PASS
+R9_REPLAY	Python	no_leftover_test_identifiers	0		PASS
+R9_REPLAY	Python	complaint_ownership_and_status_coverage	0		PASS
+R9_REPLAY	Python	nonempty_r5_query_scenarios	0		PASS
+R9_REPLAY	Python	selective_r6_day_supported	0		PASS

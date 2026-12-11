@@ -1,0 +1,8 @@
+Executed on the test owner connection
+DROP INDEX ix_payment_posted_at ON payment;
+
+SHOW INDEX FROM payment after cleanup
+Table	Non_unique	Key_name	Seq_in_index	Column_name	Collation	Cardinality	Sub_part	Packed	Null	Index_type	Comment	Index_comment	Visible	Expression
+payment	0	PRIMARY	1	payment_id	A	54	NULL	NULL		BTREE			YES	NULL
+payment	0	ak_payment_receipt	1	receipt_ref	A	54	NULL	NULL		BTREE			YES	NULL
+payment	1	ix_payment_bill	1	bill_id	A	48	NULL	NULL		BTREE			YES	NULL

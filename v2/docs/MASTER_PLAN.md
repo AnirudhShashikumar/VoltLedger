@@ -1,8 +1,8 @@
 # V2 master plan and R0–R9 status
 
-**10 December 2026** · **Electricity Bill Management System** · **VoltLedger**.
+**11 December 2026** · **Electricity Bill Management System** · **VoltLedger**.
 
-R0 is approved, R1 finalized, and R2–R5 are complete. Both persistent V2 schemas retain the identical R4 canonical fixture and verified R3 physical metadata. R6 is authorized and awaits the V2 test owner’s `INDEX` grant. Keep work in `v2/` and select only dedicated V2 databases for writes. [Provisioning checkpoint](evidence/R6_PROVISIONING_CHECKPOINT.md)
+R0 is approved, R1 finalized, and R2–R9 are complete. Both persistent V2 schemas and the isolated replay retain the identical R4 canonical fixture and verified R3 physical metadata. The local intermediate package is verified. The revised cutoff and official Drive destination remain handoff items. [Final certification](evidence/V2_FINAL_SUBMISSION_REPORT.md)
 
 ## Milestones and exit checks
 
@@ -15,10 +15,10 @@ R0 is approved, R1 finalized, and R2–R5 are complete. Both persistent V2 schem
 | R3 MySQL migration and guarded writes | Complete | Applied test before development. Both catalogs match the seven-table model. Scoped grants, actual metadata, 138 checks and fixture cleanup passed. [R3 verification](evidence/R3_IMPLEMENTATION_VERIFICATION.md) | Complete |
 | R4 Fixture and reconciliation | Complete | Loaded 300 canonical rows in each V2 schema, including 72 bills across three months. Independent repricing, repeating the load guard, historical append, exact snapshots and V1 preservation passed. [R4 verification](evidence/R4_SEED_VERIFICATION.md) | Complete |
 | R5 Assessed SQL | Complete | All eight queries passed twice on test and twice on development. Independent full-grid comparison, CRUD rollback, fixture and V1 preservation passed. The screenshot manifest is ready for R7. [R5 verification](evidence/R5_QUERY_EXECUTION_RESULTS.md) | Complete |
-| R6 Optimization | Provisioning pending | Read-only baseline passed. The isolated test owner needs `INDEX`. After provisioning, capture before and after payment-date plans, estimated and actual access rows, parity and cleanup. [Provisioning checkpoint](evidence/R6_PROVISIONING_CHECKPOINT.md) | 0.75–1.25 h |
-| R7 Workbench evidence | Pending | Capture and inspect 12 authentic Workbench screenshots on V2. Hash each and verify experiment cleanup. | 1–1.5 h |
-| R8 Academic document | Pending | Reuse the prior document workflow for the editable DOCX and 15–22-page target PDF. Include the final model, verified metadata, proofs, SQL and optimization results. Inspect every exported page. | 2.5–3.5 h |
-| R9 Clean replay and handoff staging | Pending | R2–R8. Build and hash the exact staged SQL; replay it on the fresh V2 replay schema. Verify metadata, seven table fingerprints, financial and query parity, natural index selection, cleanup, current V1 preservation and exactly 16 files. Review for private paths, credentials, stale model details and whitespace. | 1–1.5 h |
+| R6 Optimization | Complete | MySQL selected the visible trial date index on the original 54-payment test fixture. Actual access rows fell from 54 to 1, results matched, and cleanup restored the R3 catalog. [R6 verification](evidence/R6_OPTIMIZATION_RESULTS.md) | Complete |
+| R7 Workbench evidence | Complete | Captured, reviewed and hashed all 12 live Workbench PNGs. The R7 checkpoint staged 14 artifacts. CRUD rollback, trial-index removal, exact fingerprints and V1 preservation passed. [R7 verification](evidence/R7_SCREENSHOT_VERIFICATION.md) | Complete |
+| R8 Academic document | Complete | Staged the reviewed 24-page PDF and retained the editable DOCX internally. Verified seven 3NF proofs, 42 columns, 13 candidate keys, eight FKs, 23 CHECKs, execution figures and all 24 pages. V2 staging now has 15 artifacts. [R8 verification](evidence/R8_DOCUMENT_VERIFICATION.md) | Complete |
+| R9 Clean replay and handoff staging | Complete | Exact staged SQL exited 0. All 126 assertions passed, all candidate keys and data fingerprints matched, and the repeat stopped before writes. All 16 artifacts and the independently extracted ZIP passed certification. [R9 verification](evidence/R9_CONSOLIDATED_SQL_VERIFICATION.md) | Complete |
 
 **Estimated R3–R9 effort is 10–15 hours.** It reflects the completed diagrams, resolved compatibility question and reuse of proven V1 workflows. The estimate excludes waits for account setup or faculty turnaround. Full application development and production-level engineering are deferred.
 
@@ -31,7 +31,7 @@ R0 is approved, R1 finalized, and R2–R5 are complete. Both persistent V2 schem
 | Reviewed internal SQL and verification evidence | `v2/docs/evidence/` |
 | Faculty-facing package | `v2/submission-staging/T05_Electricity Bill Management System/` |
 
-The faculty-facing directory contains `01_ER_Diagram.pdf`, `02_Relational_Schema_Diagram.pdf`, `03_Normalisation_and_Table_Descriptions.pdf`, `04_VoltLedger_Complete_SQL.sql`, and `05_Query_Output_Screenshots/` with exactly these 12 PNGs.
+The faculty-facing directory contains `01_ER_Diagram.pdf`, `02_Relational_Schema_Diagram.pdf`, `03_Normalisation_and_Table_Descriptions.pdf`, `04_Complete_SQL_Script.sql` and `05_Query_Output_Screenshots/` with exactly these 12 PNGs.
 
 | Assessed query files | Optimization files |
 | --- | --- |
@@ -43,12 +43,13 @@ The replay script assumes a connected, fresh isolated V2 schema and fails before
 
 | ID | Risk or open decision | Closure required |
 | --- | --- | --- |
-| V2-RK01 | Direct tariff edits or an insertion race could invalidate historical selection. | R3 verified guarded writes and the publisher/issuer race. R4 verified unchanged historic tariff applicability and repriced all 72 bills. Repeat reconciliation in R9. |
+| V2-RK01 | Direct tariff edits or an insertion race could invalidate historical selection. | R3 verified guarded writes and the publisher/issuer race. R9 repeated the historical append and independently repriced all 72 bills. |
 | V2-RK02 | Full migration could differ from the compatible R1.1 test projections. | Closed in R3. Both physical catalogs matched the R2 diagram and executed CHECK set. |
 | V2-RK03 | A missing boundary, first partial month or requested meter transfer falls outside the billing convention. | R1 approve the boundary and ownership policies. R3 show clear missing-reading errors and in-scope retirement behavior. |
 | V2-RK04 | An incomplete payment or complaint write could overpay or misassociate a complaint. | R3 verified competing posting, state transitions, wrong-owner rejection and rollback. Application actor authentication stays deferred. |
-| V2-RK05 | A 54-payment fixture may pick a table scan even after adding the index. | R5 reconfirmed one receipt on 19 November 2026 local time and the original 17 indexes. R6 measures the real plan. If scaling is needed, use deterministic measurement rows in the isolated V2 run. R9 verifies cleanup against canonical fingerprints. |
-| V2-RK06 | A wrong schema, grant wildcard or Workbench connection could touch V1. | R3 verified exact escaped grants, protected schema denials and before/after V1 parity. Repeat target checks in R7/R9. |
-| V2-RK07 | Full course CO5 and report requirements could be mistaken for part of the intermediate release. | R8–R9 word the packet scope precisely. Arrange a separately authorized post-R9 gate for live DB-backed CRUD/error evidence and the complete faculty-format report. |
-| V2-RK08 | Revised cutoff, official delivery folder and administrative details are unconfirmed. | Faculty or project owner confirms delivery details before a handoff. Use the confirmed T05 name. R9 completes the local package and verifies file hygiene. |
-| V2-RK09 | Later report figures or screenshot SQL could be too small. | R2 verified both A3 pages. R7 inspects all Workbench captures and R8 checks report figure placement and pagination. |
+| V2-RK05 | A 54-payment fixture may pick a table scan even after adding the index. | R9 matched the R6 natural range plan and verified cleanup against the original catalog and canonical fingerprints. |
+| V2-RK06 | A wrong schema, grant wildcard or Workbench connection could touch V1. | R9 verified the replay identity, exact grants and all five protected-schema access denials. The populated replay rejected a repeat before writes, and the original V1 and V2 environments passed preservation. |
+| V2-RK07 | Full course CO5 and report requirements could be mistaken for part of the intermediate release. | The final certification covers the database-only intermediate notice. Live DB-backed application evidence and the complete faculty-format course report have separate gates. |
+| V2-RK08 | Revised cutoff and official delivery folder are unconfirmed. | The T05 local folder and ZIP passed certification. Faculty or project owner confirms the revised cutoff and official Drive link before authorized delivery. |
+| V2-RK09 | Later report figures or screenshot SQL could be too small. | R2 verified both A3 pages, R7 inspected all 12 full-resolution Workbench captures and R8 inspected the 24 A4 document pages. The R8 report references both full-resolution diagrams. |
+| V2-RK10 | A student roster, USNs and a guide name are missing from the authoritative project records. | The R8 cover uses the verified team and course details. Confirm individual details with faculty or the project owner before they are needed for the full course report or official submission forms. |

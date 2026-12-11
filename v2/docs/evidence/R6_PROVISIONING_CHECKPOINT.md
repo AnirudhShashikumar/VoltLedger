@@ -1,5 +1,7 @@
 # R6 index privilege checkpoint
 
+This entry records the state before provisioning. The project owner subsequently confirmed the grant and the experiment completed. [Final R6 results](R6_OPTIMIZATION_RESULTS.md)
+
 **10 December 2026, Asia/Kolkata.** R6 is authorized and awaits the test owner’s `INDEX` grant. The existing `voltledger-v2-test` login authenticated as `voltledger_v2_test@localhost` on MySQL 8.4.13 with no active role. `SHOW GRANTS` showed the original schema privileges and routine-specific grants. It reported neither `INDEX` nor table `ALTER`. `@@GLOBAL.partial_revokes` was `0`. No DDL was attempted.
 
 Run this statement in an already authenticated local MySQL administrator session. `INDEX` permits the planned `CREATE INDEX` and `DROP INDEX` on the isolated test schema. The schema-level grant uses escaped underscores on this server. [MySQL INDEX privilege](https://dev.mysql.com/doc/refman/8.4/en/privileges-provided.html) · [MySQL GRANT syntax](https://dev.mysql.com/doc/refman/8.4/en/grant.html)

@@ -1,0 +1,30 @@
+requirement	requirement_summary	submission_reference	verification	status
+FD-00	Record the faculty deadline	Original intermediate notice	The notice specifies Monday 7 December 2026. The revised V2 cutoff remains unconfirmed.	HANDOFF_PENDING
+FD-01	Deliver the team folder to the official Google Drive	Team folder inside V2 ZIP	The local package is verified. The official Drive destination and delivery remain administrative steps.	HANDOFF_PENDING
+FD-A01	Identify at least six entities, their attributes and keys	01, 03 sections 2–3	Seven entities and primary identifiers. Six are strong and METER_READING is a weak entity with a partial key and identifying relationship.	PASS
+FD-A02	Identify relationships, cardinality and participation	01, 03 section 2	Nine relationships and 18 endpoint bounds agree. Two bill reading roles, complaint XOR and derived tariff applicability are explicit.	PASS
+FD-A03	Draw the ER diagram using an approved editor	01	Approved draw.io vector export, one searchable A3 page and unchanged R2 hash.	PASS
+FD-A04	Map the ER diagram to at least six relational tables	02, 03 section 3, 04 sections 4–6	Seven mapped relations, all 42 columns and the same key ordering in the diagram, document and replay catalog.	PASS
+FD-A05	Normalize every table to 3NF and include a worked example	03 sections 4–6	Seven formal 3NF proofs, all 13 candidate keys and an illustrative worked decomposition. Both BILL month attributes are prime and their mutual dependency violates BCNF while satisfying 3NF.	PASS
+FD-A06	Draw the relational schema with FK-to-PK arrows	02, 03 section 8	All eight FKs match the replay catalog, including both composite reading roles and the two complaint references. Tariff selection is derived.	PASS
+FD-A07	Define PK, FK and delete rules, NOT NULL, UNIQUE, CHECK and DEFAULT	03 sections 7–10, 04 sections 4–6	Seven PKs, six AKs, eight restrictive FKs and 23 enforced CHECKs. Exact types, defaults, nullability, UNIQUE constraints and the generated month matched R3.	PASS
+FD-A08	Describe the major tables and their columns, types, constraints and purpose	03 section 7	All seven tables and 42 columns are documented in the approved 24-page PDF.	PASS
+FD-B01	Create the database and constrained tables in MySQL	04 sections 2–6 and 12	Exact staged bytes replayed on MySQL 8.4.13, exit 0. Full physical catalog and seven routine bodies matched R3.	PASS
+FD-B02	Insert meaningful sample records, at least 10–15 in main tables	04 sections 7–8	300 canonical rows with at least 16 in every relation. Seven fingerprints matched and all 72 bills repriced.	PASS
+FD-B03	Provide six to eight assessed queries and a screenshot of each output	04 sections 9–10, 05 Q01–Q08	All eight executed. All five analytical grids matched R5 independently and all eight corresponding R7 image hashes matched.	PASS
+FD-B04	Demonstrate INSERT, UPDATE and DELETE	04 section 9, 05 Q01–Q03	One row affected by each mutation. Eligibility checks passed and rollback left zero demonstration rows.	PASS
+FD-B05	Demonstrate at least two JOIN queries	04 Q04–Q05, 05 Q04–Q05	72 INNER JOIN bill rows and 39 LEFT JOIN outstanding bills. Complete grids matched.	PASS
+FD-B06	Demonstrate at least two subqueries	04 Q06–Q07, 05 Q06–Q07	11 above-average bills from the scalar AVG subquery and nine distinct consumers from correlated EXISTS.	PASS
+FD-B07	Use aggregate functions with GROUP BY and HAVING	04 Q08, 05 Q08	Four November consumers exceed the threshold, with two qualifying only through combined meter usage.	PASS
+FD-B08	Optimize with indexes and show the index in use with EXPLAIN	04 sections 11–12, 05 O01_01–O01_04	MySQL selected range access on the temporary index. Actual access rows fell from 54 to one. Receipt and INR 3,024.83 total matched and the index was removed.	PASS
+FD-B09	Optional trigger, stored procedure and transaction techniques	04 sections 6–10	Seven procedures, seed COMMIT and assessed CRUD ROLLBACK are present. The approved design uses zero triggers.	OPTIONAL_COVERED
+FD-U00	One correctly named folder per team	ZIP root folder	T05_Electricity Bill Management System is the sole folder root for the 16 files.	PASS
+FD-U01	ER diagram in PNG or PDF	01	Approved searchable A3 PDF opens and matches R2.	PASS
+FD-U02	Relational schema in PNG or PDF	02	Approved searchable A3 PDF opens and matches R2.	PASS
+FD-U03	Normalization and table descriptions in Word or PDF	03	Approved 24-page searchable PDF opens and matches R8. Editable Word source remains outside the package.	PASS
+FD-U04	Complete SQL with CREATE TABLE, INSERT data and all queries	04	UTF-8 standalone script passed the exact-file replay and correctly rejected the occupied target on repeat.	PASS
+FD-U05	Screenshots numbered in query order	05 Q01–Q08 and O01_01–O01_04	All 12 valid PNGs match the approved R7 hashes. Q and O prefixes preserve query and experiment order.	PASS
+FD-T01	Split work and have every member understand the design	Intermediate notice faculty tips	Team task allocation and viva readiness are team practices outside the local artifact verification.	GUIDANCE
+FD-T02	Finish the ER diagram before implementation	R2 before R3	R2 diagram completion precedes the applied R3 migrations.	PASS
+FD-T03	Use meaningful sample data	04 section 7	Deterministic fictional records include multi-meter consumers, historical tariff bands, varied bills, receipts and both case contexts.	PASS
+R9-IDENTITY	Verify the cover and team identity	03 cover, package root	Team T05 and institutional identity are verified. The intermediate notice does not require student names, USNs or guide identity in this packet. Those fields appear in the separate full-report template.	PASS

@@ -1,0 +1,94 @@
+area	verification	observed	result	basis
+FK	fk_meter_consumer	meter(consumer_id) → consumer(consumer_id); NO ACTION / NO ACTION	PASS	R3_METADATA_TEST.tsv
+FK	fk_reading_meter	meter_reading(meter_id) → meter(meter_id); NO ACTION / NO ACTION	PASS	R3_METADATA_TEST.tsv
+FK	fk_bill_meter	bill(meter_id) → meter(meter_id); NO ACTION / NO ACTION	PASS	R3_METADATA_TEST.tsv
+FK	fk_bill_opening	bill(meter_id, opening_month) → meter_reading(meter_id, reading_month); NO ACTION / NO ACTION	PASS	R3_METADATA_TEST.tsv
+FK	fk_bill_closing	bill(meter_id, closing_month) → meter_reading(meter_id, reading_month); NO ACTION / NO ACTION	PASS	R3_METADATA_TEST.tsv
+FK	fk_payment_bill	payment(bill_id) → bill(bill_id); NO ACTION / NO ACTION	PASS	R3_METADATA_TEST.tsv
+FK	fk_complaint_consumer	complaint(general_consumer_id) → consumer(consumer_id); NO ACTION / NO ACTION	PASS	R3_METADATA_TEST.tsv
+FK	fk_complaint_bill	complaint(bill_id) → bill(bill_id); NO ACTION / NO ACTION	PASS	R3_METADATA_TEST.tsv
+COLUMN	consumer.consumer_id	INT UNSIGNED; nullable=NO; default=omitted; auto_increment	PASS	R3_METADATA_TEST.tsv
+COLUMN	consumer.consumer_ref	VARCHAR(24); nullable=NO; default=omitted; ordinary	PASS	R3_METADATA_TEST.tsv
+COLUMN	consumer.full_name	VARCHAR(120); nullable=NO; default=omitted; ordinary	PASS	R3_METADATA_TEST.tsv
+COLUMN	consumer.contact_phone	VARCHAR(24); nullable=NO; default=omitted; ordinary	PASS	R3_METADATA_TEST.tsv
+COLUMN	consumer.contact_email	VARCHAR(254); nullable=YES; default=NULL; ordinary	PASS	R3_METADATA_TEST.tsv
+COLUMN	consumer.postal_address	VARCHAR(255); nullable=NO; default=omitted; ordinary	PASS	R3_METADATA_TEST.tsv
+COLUMN	consumer.status	VARCHAR(8); nullable=NO; default='ACTIVE'; ordinary	PASS	R3_METADATA_TEST.tsv
+COLUMN	meter.meter_id	INT UNSIGNED; nullable=NO; default=omitted; auto_increment	PASS	R3_METADATA_TEST.tsv
+COLUMN	meter.consumer_id	INT UNSIGNED; nullable=NO; default=omitted; ordinary	PASS	R3_METADATA_TEST.tsv
+COLUMN	meter.meter_number	VARCHAR(32); nullable=NO; default=omitted; ordinary	PASS	R3_METADATA_TEST.tsv
+COLUMN	meter.installed_on	DATE; nullable=NO; default=omitted; ordinary	PASS	R3_METADATA_TEST.tsv
+COLUMN	meter.status	VARCHAR(7); nullable=NO; default='ACTIVE'; ordinary	PASS	R3_METADATA_TEST.tsv
+COLUMN	meter_reading.meter_id	INT UNSIGNED; nullable=NO; default=omitted; ordinary	PASS	R3_METADATA_TEST.tsv
+COLUMN	meter_reading.reading_month	DATE; nullable=NO; default=omitted; ordinary	PASS	R3_METADATA_TEST.tsv
+COLUMN	meter_reading.cumulative_kwh	DECIMAL(12,3); nullable=NO; default=omitted; ordinary	PASS	R3_METADATA_TEST.tsv
+COLUMN	meter_reading.recorded_at	DATETIME(6); nullable=NO; default=CURRENT_TIMESTAMP(6); DEFAULT_GENERATED	PASS	R3_METADATA_TEST.tsv
+COLUMN	tariff.tariff_id	INT UNSIGNED; nullable=NO; default=omitted; auto_increment	PASS	R3_METADATA_TEST.tsv
+COLUMN	tariff.effective_month	DATE; nullable=NO; default=omitted; ordinary	PASS	R3_METADATA_TEST.tsv
+COLUMN	tariff.lower_kwh	DECIMAL(12,3); nullable=NO; default=omitted; ordinary	PASS	R3_METADATA_TEST.tsv
+COLUMN	tariff.rate_inr_per_kwh	DECIMAL(8,4); nullable=NO; default=omitted; ordinary	PASS	R3_METADATA_TEST.tsv
+COLUMN	bill.bill_id	INT UNSIGNED; nullable=NO; default=omitted; auto_increment	PASS	R3_METADATA_TEST.tsv
+COLUMN	bill.meter_id	INT UNSIGNED; nullable=NO; default=omitted; ordinary	PASS	R3_METADATA_TEST.tsv
+COLUMN	bill.opening_month	DATE; nullable=NO; default=omitted; ordinary	PASS	R3_METADATA_TEST.tsv
+COLUMN	bill.closing_month	DATE; nullable=NO; default=omitted; STORED GENERATED	PASS	R3_METADATA_TEST.tsv
+COLUMN	bill.issued_on	DATE; nullable=NO; default=omitted; ordinary	PASS	R3_METADATA_TEST.tsv
+COLUMN	bill.due_on	DATE; nullable=NO; default=omitted; ordinary	PASS	R3_METADATA_TEST.tsv
+COLUMN	bill.posted_amount_inr	DECIMAL(16,2); nullable=NO; default=omitted; ordinary	PASS	R3_METADATA_TEST.tsv
+COLUMN	payment.payment_id	INT UNSIGNED; nullable=NO; default=omitted; auto_increment	PASS	R3_METADATA_TEST.tsv
+COLUMN	payment.bill_id	INT UNSIGNED; nullable=NO; default=omitted; ordinary	PASS	R3_METADATA_TEST.tsv
+COLUMN	payment.receipt_ref	VARCHAR(32); nullable=NO; default=omitted; ordinary	PASS	R3_METADATA_TEST.tsv
+COLUMN	payment.amount_inr	DECIMAL(16,2); nullable=NO; default=omitted; ordinary	PASS	R3_METADATA_TEST.tsv
+COLUMN	payment.posted_at	DATETIME(6); nullable=NO; default=CURRENT_TIMESTAMP(6); DEFAULT_GENERATED	PASS	R3_METADATA_TEST.tsv
+COLUMN	payment.method	VARCHAR(13); nullable=NO; default=omitted; ordinary	PASS	R3_METADATA_TEST.tsv
+COLUMN	complaint.complaint_id	INT UNSIGNED; nullable=NO; default=omitted; auto_increment	PASS	R3_METADATA_TEST.tsv
+COLUMN	complaint.general_consumer_id	INT UNSIGNED; nullable=YES; default=NULL; ordinary	PASS	R3_METADATA_TEST.tsv
+COLUMN	complaint.bill_id	INT UNSIGNED; nullable=YES; default=NULL; ordinary	PASS	R3_METADATA_TEST.tsv
+COLUMN	complaint.subject	VARCHAR(120); nullable=NO; default=omitted; ordinary	PASS	R3_METADATA_TEST.tsv
+COLUMN	complaint.description	VARCHAR(1000); nullable=NO; default=omitted; ordinary	PASS	R3_METADATA_TEST.tsv
+COLUMN	complaint.opened_at	DATETIME(6); nullable=NO; default=CURRENT_TIMESTAMP(6); DEFAULT_GENERATED	PASS	R3_METADATA_TEST.tsv
+COLUMN	complaint.status	VARCHAR(11); nullable=NO; default='OPEN'; ordinary	PASS	R3_METADATA_TEST.tsv
+COLUMN	complaint.resolved_at	DATETIME(6); nullable=YES; default=NULL; ordinary	PASS	R3_METADATA_TEST.tsv
+COLUMN	complaint.resolution_note	VARCHAR(500); nullable=YES; default=NULL; ordinary	PASS	R3_METADATA_TEST.tsv
+CHECK	ck_consumer_ref	consumer: (char_length(trim(consumer_ref)) > 0)	PASS	R3_METADATA_TEST.tsv / R3_CONSTRAINT_TEST_RESULTS.tsv
+CHECK	ck_consumer_name	consumer: (char_length(trim(full_name)) > 0)	PASS	R3_METADATA_TEST.tsv / R3_CONSTRAINT_TEST_RESULTS.tsv
+CHECK	ck_consumer_phone	consumer: (char_length(trim(contact_phone)) > 0)	PASS	R3_METADATA_TEST.tsv / R3_CONSTRAINT_TEST_RESULTS.tsv
+CHECK	ck_consumer_email	consumer: ((contact_email is null) or (char_length(trim(contact_email)) > 0))	PASS	R3_METADATA_TEST.tsv / R3_CONSTRAINT_TEST_RESULTS.tsv
+CHECK	ck_consumer_address	consumer: (char_length(trim(postal_address)) > 0)	PASS	R3_METADATA_TEST.tsv / R3_CONSTRAINT_TEST_RESULTS.tsv
+CHECK	ck_consumer_status	consumer: (status in ('ACTIVE', 'INACTIVE'))	PASS	R3_METADATA_TEST.tsv / R3_CONSTRAINT_TEST_RESULTS.tsv
+CHECK	ck_meter_number	meter: (char_length(trim(meter_number)) > 0)	PASS	R3_METADATA_TEST.tsv / R3_CONSTRAINT_TEST_RESULTS.tsv
+CHECK	ck_meter_status	meter: (status in ('ACTIVE', 'RETIRED'))	PASS	R3_METADATA_TEST.tsv / R3_CONSTRAINT_TEST_RESULTS.tsv
+CHECK	ck_reading_month	meter_reading: (dayofmonth(reading_month) = 1)	PASS	R3_METADATA_TEST.tsv / R3_CONSTRAINT_TEST_RESULTS.tsv
+CHECK	ck_reading_kwh	meter_reading: (cumulative_kwh >= 0)	PASS	R3_METADATA_TEST.tsv / R3_CONSTRAINT_TEST_RESULTS.tsv
+CHECK	ck_tariff_month	tariff: (dayofmonth(effective_month) = 1)	PASS	R3_METADATA_TEST.tsv / R3_CONSTRAINT_TEST_RESULTS.tsv
+CHECK	ck_tariff_lower	tariff: (lower_kwh >= 0)	PASS	R3_METADATA_TEST.tsv / R3_CONSTRAINT_TEST_RESULTS.tsv
+CHECK	ck_tariff_rate	tariff: (rate_inr_per_kwh > 0)	PASS	R3_METADATA_TEST.tsv / R3_CONSTRAINT_TEST_RESULTS.tsv
+CHECK	ck_bill_due	bill: (due_on > issued_on)	PASS	R3_METADATA_TEST.tsv / R3_CONSTRAINT_TEST_RESULTS.tsv
+CHECK	ck_bill_amount	bill: (posted_amount_inr >= 0)	PASS	R3_METADATA_TEST.tsv / R3_CONSTRAINT_TEST_RESULTS.tsv
+CHECK	ck_payment_receipt	payment: (char_length(trim(receipt_ref)) > 0)	PASS	R3_METADATA_TEST.tsv / R3_CONSTRAINT_TEST_RESULTS.tsv
+CHECK	ck_payment_amount	payment: (amount_inr > 0)	PASS	R3_METADATA_TEST.tsv / R3_CONSTRAINT_TEST_RESULTS.tsv
+CHECK	ck_payment_method	payment: (method in ('CASH', 'UPI', 'BANK_TRANSFER'))	PASS	R3_METADATA_TEST.tsv / R3_CONSTRAINT_TEST_RESULTS.tsv
+CHECK	ck_complaint_context	complaint: ((general_consumer_id is not null) <> (bill_id is not null))	PASS	R3_METADATA_TEST.tsv / R3_CONSTRAINT_TEST_RESULTS.tsv
+CHECK	ck_complaint_subject	complaint: (char_length(trim(subject)) > 0)	PASS	R3_METADATA_TEST.tsv / R3_CONSTRAINT_TEST_RESULTS.tsv
+CHECK	ck_complaint_description	complaint: (char_length(trim(description)) > 0)	PASS	R3_METADATA_TEST.tsv / R3_CONSTRAINT_TEST_RESULTS.tsv
+CHECK	ck_complaint_status	complaint: (status in ('OPEN', 'IN_PROGRESS', 'RESOLVED'))	PASS	R3_METADATA_TEST.tsv / R3_CONSTRAINT_TEST_RESULTS.tsv
+CHECK	ck_complaint_resolution	complaint: (((status in ('OPEN', 'IN_PROGRESS')) and (resolved_at is null) and (resolution_note is null)) or ((status = 'RESOLVED') and (resolved_at is not null) and (resolved_at >= opened_at) and (resolution_note is not null) and (char_length(trim(resolution_note)) > 0)))	PASS	R3_METADATA_TEST.tsv / R3_CONSTRAINT_TEST_RESULTS.tsv
+3NF	consumer	2 minimal keys; no partial non-prime FDs; formal 3NF verified	PASS	R1_SEVEN_ENTITY_ARCHITECTURE.md / R3_METADATA_TEST.tsv
+3NF	meter	2 minimal keys; no partial non-prime FDs; formal 3NF verified	PASS	R1_SEVEN_ENTITY_ARCHITECTURE.md / R3_METADATA_TEST.tsv
+3NF	meter_reading	1 minimal keys; no partial non-prime FDs; formal 3NF verified	PASS	R1_SEVEN_ENTITY_ARCHITECTURE.md / R3_METADATA_TEST.tsv
+3NF	tariff	2 minimal keys; no partial non-prime FDs; formal 3NF verified	PASS	R1_SEVEN_ENTITY_ARCHITECTURE.md / R3_METADATA_TEST.tsv
+3NF	bill	3 minimal keys; no partial non-prime FDs; formal 3NF verified; calendar FDs violate BCNF	PASS	R1_SEVEN_ENTITY_ARCHITECTURE.md / R3_METADATA_TEST.tsv
+3NF	payment	2 minimal keys; no partial non-prime FDs; formal 3NF verified	PASS	R1_SEVEN_ENTITY_ARCHITECTURE.md / R3_METADATA_TEST.tsv
+3NF	complaint	1 minimal keys; no partial non-prime FDs; formal 3NF verified	PASS	R1_SEVEN_ENTITY_ARCHITECTURE.md / R3_METADATA_TEST.tsv
+Lossless worked split	bill_id	Shared determinant functionally determines one projected side	PASS	R1_SEVEN_ENTITY_ARCHITECTURE.md
+Lossless worked split	meter	Shared determinant functionally determines one projected side	PASS	R1_SEVEN_ENTITY_ARCHITECTURE.md
+Lossless worked split	owner	Shared determinant functionally determines one projected side	PASS	R1_SEVEN_ENTITY_ARCHITECTURE.md
+Execution	R3 checks	138 passed in persistent test	PASS	R3_CONSTRAINT_TEST_RESULTS.tsv
+Execution	R4 audits	378 zero-violation assertions; 72 bill and 288 slab comparisons per snapshot	PASS	R4_DATASET_ASSERTIONS.tsv
+Execution	R4 ledger	14,990.128 kWh; INR 71,812.43 billed, 44,104.63 paid, 27,707.80 outstanding; 61.4164%	PASS	R4_FINANCIAL_RECONCILIATION.tsv
+Execution	R5 assessments	32 assessed runs; zero independent grid differences	PASS	R5_EXECUTION_CHECKS.tsv / R5_INDEPENDENT_QUERY_COMPARISON.tsv
+Execution	R6 range	54 → 1 actual access rows; 98.15%; exact INR 3,024.83 parity	PASS	R6_O01_METRICS.tsv
+Execution	R7 screenshots	12 authentic Workbench screenshots	PASS	R7_SCREENSHOT_MANIFEST.tsv
+PDF	A4 pagination and searchable text	24 A4 pages; unnumbered cover, i and 1–22; selectable text on every page	PASS	Final PDF
+PDF	Contents links and numbers	13 TOC entries, with both title and page-number links checked	PASS	Final PDF
+PDF	Embedded typography	/BAAAAA+TimesNewRomanPS-BoldMT, /CAAAAA+TimesNewRomanPSMT, /DAAAAA+TimesNewRomanPS-BoldMT, /EAAAAA+TimesNewRomanPS-BoldMT, /FAAAAA+TimesNewRomanPSMT, /GAAAAA+TimesNewRomanPSMT, /HAAAAA+TimesNewRomanPS-BoldMT, /IAAAAA+TimesNewRomanPSMT, /JAAAAA+TimesNewRomanPS-BoldMT, /KAAAAA+TimesNewRomanPS-BoldMT, /LAAAAA+TimesNewRomanPSMT, /MAAAAA+TimesNewRomanPS-BoldMT, /NAAAAA+TimesNewRomanPS-BoldMT, /OAAAAA+TimesNewRomanPSMT	PASS	Final PDF
+PDF	Delivery size and hash	849993 bytes; e973f80ea811bdb5623d31f833846d57d22166df3ed78b2f4d0381180098d882	PASS	Final PDF

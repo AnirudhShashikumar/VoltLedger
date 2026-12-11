@@ -66,7 +66,7 @@ class Client:
         return result.stdout.strip()
 
 
-def preflight(client, runtime):
+def preflight(client, runtime, *, allow_test_index=False):
     identity = client.query(
         "SELECT DATABASE(), CURRENT_USER(), VERSION(), @@foreign_key_checks, @@unique_checks, "
         "@@GLOBAL.partial_revokes, CURRENT_ROLE();"
@@ -80,9 +80,12 @@ def preflight(client, runtime):
     expected = {"SELECT", "EXECUTE"} if runtime else {
         "SELECT", "INSERT", "UPDATE", "DELETE", "CREATE", "REFERENCES", "CREATE ROUTINE", "EXECUTE",
     }
+    require(not allow_test_index or (not runtime and (client.schema, client.account) == TARGETS["test"][:2]),
+            "Only the isolated test owner may use the experimental INDEX grant")
+    allowed = (expected, expected | {"INDEX"}) if allow_test_index else (expected,)
     pattern = client.schema.replace("_", "\\_") if identity[5] == "0" else client.schema
     grants = client.query("SHOW GRANTS;").splitlines()
-    schema_found = False
+    granted = None
     identity_suffix = f" TO `{client.account}`@`localhost`"
     for line in grants:
         require(line.endswith(identity_suffix), f"Unexpected grant recipient or grant option for {client.account}")
@@ -90,16 +93,16 @@ def preflight(client, runtime):
         if statement == "GRANT USAGE ON *.*":
             continue
         if statement.endswith(f" ON `{pattern}`.*"):
-            permissions = statement.removeprefix("GRANT ").split(" ON ", 1)[0].split(", ")
-            require(set(permissions) == expected and not schema_found, f"Unexpected privileges for {client.account}")
-            schema_found = True
+            permissions = set(statement.removeprefix("GRANT ").split(" ON ", 1)[0].split(", "))
+            require(permissions in allowed and granted is None, f"Unexpected privileges for {client.account}")
+            granted = permissions
             continue
         # MySQL may grant the definer routine-level ALTER/EXECUTE automatically.
         match = re.fullmatch(r"GRANT (.+) ON PROCEDURE `(\w+)`\.`(\w+)`", statement)
         require(not runtime and match and match[2] == client.schema and match[3] in ROUTINES
                 and set(match[1].split(", ")) <= {"ALTER ROUTINE", "EXECUTE"},
                 f"Out-of-scope privileges for {client.account}: {statement!r}")
-    require(schema_found, f"Required exact grants are missing for {client.account}")
+    require(granted is not None, f"Required exact grants are missing for {client.account}")
 
     other = "voltledger_v2" if client.schema == "voltledger_v2_test" else "voltledger_v2_test"
     denials = []
@@ -109,7 +112,7 @@ def preflight(client, runtime):
         require(result.returncode != 0 and match and match[1] in {"1044", "1049"},
                 f"Expected isolation from {protected} for {client.account}")
         denials.append(f"{protected}:{match[1]}")
-    return [*identity, pattern, ",".join(sorted(expected)), ",".join(denials)]
+    return [*identity, pattern, ",".join(sorted(granted)), ",".join(denials)]
 
 
 def inventory(owner):

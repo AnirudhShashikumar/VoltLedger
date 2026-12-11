@@ -1,0 +1,25 @@
+pdf_page	printed_page	content_reviewed	review_basis	render_sha256	result
+1	cover	Cover and verified institutional information	Previously inspected individually and pixel-identical to final raster	8e765bcaada42a0bc128c1e7a0d461d1548399e023def4ca354ac1c33903cc8b	PASS
+2	i	Contents and page references	Previously inspected individually and pixel-identical to final raster	9e96ec7ef3add6b134a9837f8749a5bef0f1e5b5cd5f07173f028ade589bd67b	PASS
+3	1	Project introduction and database objectives	Previously inspected individually and pixel-identical to final raster	d1e675439c913819d5a85c94f361e21dbf2ba710830445a526dd73bec13aaa9c	PASS
+4	2	Conceptual entities and identifiers	Final raster inspected individually	f11208a2fe5962d21933c33fae492da6564034b7f8943b486e26160c856bd55c	PASS
+5	3	Relationships, cardinality and participation	Final raster inspected individually	22504e165cbed3b9a902d41687bbcaad3a64222ed46b9a2f2f230b1a50da1e61	PASS
+6	4	Relational notation and key summary	Previously inspected individually and pixel-identical to final raster	7bb4b1148dcc8e6412f1904747c87525c13a4d42c841a2274e22a842fa3aa373	PASS
+7	5	Functional-dependency basis and business semantics	Previously inspected individually and pixel-identical to final raster	a926fb8bc4a78832dde846a8f25f6c67e5c8a95d3cd811da76b3bec18d1551f5	PASS
+8	6	Illustrative UNF and anomalies	Previously inspected individually and pixel-identical to final raster	821d875565f63adf89c4653e809ad2a6d0ea6c3f555f592c7fcc4972fd0d62a7	PASS
+9	7	Atomic 1NF and partial dependencies	Previously inspected individually and pixel-identical to final raster	ac2558053e9997b3f1e38772253f7f18e6810c2f0875e4a08c1001e3c951c76b	PASS
+10	8	2NF and 3NF, losslessness and preserved dependencies	Previously inspected individually and pixel-identical to final raster	8eedf745bfca2310bcf30b1f2ee14e5bb6ad3b992acb8d82994b913b63a8bbb1	PASS
+11	9	3NF of consumer, meter and meter_reading	Final raster inspected individually	8b577fd6b6bae8a60ea9b19d6158187fbe777af2e2675fc761f3d3b9acd7c69b	PASS
+12	10	3NF of tariff and bill	Final raster inspected individually	7d2b8567dc880fb6ca436760df8b216ea9a5de552f78835e73cff9145fea8492	PASS
+13	11	3NF of payment and complaint, derived logic	Final raster inspected individually	f14f804a6a0071f162722e33f67340c5a1d33b64af3fe7643a2008119575df98	PASS
+14	12	Physical dictionary, consumer and meter	Previously inspected individually and pixel-identical to final raster	63586a34a5c90a4c74c99b97bea0dc13d3af5b9762160cedee3c5b29d2a2777a	PASS
+15	13	Physical dictionary, meter_reading and tariff	Previously inspected individually and pixel-identical to final raster	2816d842aa1f990bfbfa958ba03af42df3bdc4aeaaa023e9207fb03ce8954923	PASS
+16	14	Physical dictionary, bill and payment	Previously inspected individually and pixel-identical to final raster	b1c6d6f8f8f7c5f4fd7d9760173495e5e2933e66311d3b50925f3d9b5fd6cf3b	PASS
+17	15	Physical dictionary, complaint	Final raster inspected individually	e9efc806351698ce5d548caaac37538f6ec316ec7bacfb2babab4a6d627ff20b	PASS
+18	16	All eight referential constraints	Final raster inspected individually	52dacb2a25c6303f74f7dfb1713df3366230b1a514762890de6bacb27706885f	PASS
+19	17	Named CHECK constraints, first group	Previously inspected individually and pixel-identical to final raster	baa2947df5930583b75a558cfb50ec27aee0ee1e1705e04da380135914be5bd5	PASS
+20	18	Remaining CHECK constraints and enforcement boundaries	Previously inspected individually and pixel-identical to final raster	a18caad79f69eca257fe3b5f6760eb31d74bc6af6ffa5bbadd319a77801b6540	PASS
+21	19	Guarded operations, transactions and worked tariff	Previously inspected individually and pixel-identical to final raster	a5e9fe71a3dfe2ac9c9f312dc2851d5217963db44c5267afe82bcf6ae8f7432f	PASS
+22	20	R3–R7 implementation, ledger and performance	Previously inspected individually and pixel-identical to final raster	bc459ba58b9639f436cafe6ff05bee44bde7ce298ed0e97dbde1580c7f8e704d	PASS
+23	21	Faculty and course outcomes coverage	Previously inspected individually and pixel-identical to final raster	379d37fe611f6ffcaeec9e976a6956a8bf807e398a75f50bcff49d50cf2fd0c7	PASS
+24	22	Conclusion and references	Previously inspected individually and pixel-identical to final raster	82efbae49958825c09341abad320030d9e06e947f4891ecf3d28a4a85180749a	PASS

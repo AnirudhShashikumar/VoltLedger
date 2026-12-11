@@ -12,6 +12,7 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[3]
 EVIDENCE = ROOT / "docs/evidence/database"
 MYSQL = "/opt/homebrew/opt/mysql@8.4/bin/mysql"
+ZIP_SHA256 = "267aa4763f8937bda5c520d4dc93fdbf9af63c8d1b814e1ca6b10d91f7b94bc0"
 TARGETS = (
     ("voltledger-d2-dev", "voltledger", "anirudh@localhost"),
     ("voltledger-d2-test", "voltledger_test", "voltledger_test@localhost"),
@@ -25,13 +26,19 @@ def verify_files():
     inventory = EVIDENCE / "D9_FINAL_ARTIFACT_INVENTORY.tsv"
     preserved_paths = ("database", "docs/database", "docs/evidence", "docs/academic", "docs/references")
     subprocess.run(["git", "diff", "--exit-code", "HEAD", "--", *preserved_paths], cwd=ROOT, check=True)
-    with inventory.open() as source, ZipFile(staging / (team + ".zip")) as archive:
+    committed = subprocess.check_output(["git", "ls-tree", "--name-only", "HEAD:submission-staging"],
+                                        cwd=ROOT, text=True).splitlines()
+    committed_team = team if team in committed else "TXX_Electricity Bill Management System"
+    archive_path = staging / (team + ".zip")
+    if sha256(archive_path.read_bytes()).hexdigest() != ZIP_SHA256:
+        raise ValueError("Original ZIP differs from the R0 fingerprint")
+    with inventory.open() as source, ZipFile(archive_path) as archive:
         rows = list(csv.DictReader(source, delimiter="\t"))
         if len(rows) != 16 or archive.testzip() is not None:
             raise ValueError("Original package inventory or ZIP does not reconcile")
         for row in rows:
             name = row["relative_filename"]
-            git_path = f"submission-staging/TXX_Electricity Bill Management System/{name}"
+            git_path = f"submission-staging/{committed_team}/{name}"
             original = subprocess.check_output(["git", "show", f"HEAD:{git_path}"], cwd=ROOT)
             current = (staging / team / name).read_bytes()
             archived = archive.read(f"{team}/{name}")
