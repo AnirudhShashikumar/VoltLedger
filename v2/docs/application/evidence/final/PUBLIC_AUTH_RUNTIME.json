@@ -1,0 +1,11 @@
+{
+  "mode": "Production build, isolated temporary administrator, database intentionally disabled",
+  "checks": [
+    "Unauthorized browser access redirects",
+    "Generic login failure for rejected password",
+    "Real scrypt login produces HttpOnly Strict cookie",
+    "Signed-in admin enters protected enrollment route",
+    "Logout revokes authentication and API denies access",
+    "Disabled database produces a minimal 503 health response"
+  ]
+}

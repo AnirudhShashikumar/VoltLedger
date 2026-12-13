@@ -1,0 +1,247 @@
+{
+  "milestone": "M7.1",
+  "date": "2026-12-13",
+  "timezone": "Asia/Kolkata",
+  "workspace": "v2/app",
+  "git_baseline": "451d4d898e047bcc9c561236bc73429660b216e8",
+  "host": {
+    "os": "macOS 27.2.1",
+    "build": "26B131",
+    "architecture": "arm64",
+    "available_space_at_entry": "218 GiB",
+    "node": "24.14.1",
+    "npm": "11.11.0",
+    "git": "2.54.0",
+    "mysql_client": "8.4.13",
+    "chrome": "158.0.8127.109",
+    "safari": "27.2",
+    "mysql_workbench_available": true
+  },
+  "verification_toolchain": {
+    "node": "24.24.0",
+    "npm": "11.21.3",
+    "os_arch": "darwin-arm64",
+    "archive_sha256": "a729e07b7a04780eaf657544ab0a6d6c25a64a06f835cbc4caf50d9fe4126e14",
+    "playwright": "1.65.2",
+    "chromium_headless_shell": "159.0.8154.6",
+    "playwright_browser_revision": "1255"
+  },
+  "dependencies": {
+    "direct": {
+      "clsx": "2.1.1",
+      "lucide-react": "1.89.0",
+      "mysql2": "3.26.6",
+      "next": "16.5.1",
+      "react": "19.3.1",
+      "react-dom": "19.3.1",
+      "react-is": "19.3.1",
+      "recharts": "3.11.3",
+      "server-only": "0.0.1",
+      "tailwind-merge": "3.7.3",
+      "zod": "4.6.7"
+    },
+    "dev": {
+      "@playwright/test": "1.65.2",
+      "@tailwindcss/postcss": "4.3.5",
+      "@types/node": "24.19.5",
+      "@types/react": "19.3.3",
+      "@types/react-dom": "19.3.0",
+      "eslint": "9.39.5",
+      "eslint-config-next": "16.5.1",
+      "postcss": "8.5.23",
+      "prettier": "3.10.2",
+      "tailwindcss": "4.3.5",
+      "typescript": "6.0.3",
+      "vite": "8.4.2",
+      "vitest": "5.1.2"
+    },
+    "lockfile_sha256": "db75539231d2be0521caa8ccae0b79d243c32d16535f2a3e8c5b281439a3a4d3",
+    "lock_records": 546,
+    "packages_installed_arm64": 441,
+    "strict_engine_and_peer_resolution": true,
+    "tree_problems": 0,
+    "npm_advisories": {
+      "all": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "production": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      }
+    }
+  },
+  "commands": [
+    {
+      "command": "npm install --package-lock-only --ignore-scripts --no-audit --no-fund",
+      "exit": 0
+    },
+    {
+      "command": "npm ci --no-audit --no-fund",
+      "exit": 0
+    },
+    {
+      "command": "npm ci --offline --no-audit --no-fund in a fresh temporary copy",
+      "exit": 0
+    },
+    {
+      "command": "compare the clean copy lockfile with the workspace lockfile",
+      "exit": 0
+    },
+    {
+      "command": "npm ls --all --json",
+      "exit": 0
+    },
+    {
+      "command": "npm audit --json",
+      "exit": 0
+    },
+    {
+      "command": "npm audit --omit=dev --json",
+      "exit": 0
+    },
+    {
+      "command": "npm run browser:install",
+      "exit": 0
+    },
+    {
+      "command": "npm run verify",
+      "exit": 0
+    },
+    {
+      "command": "standalone dev/start HTTP, sandboxed outbound socket observer, protected startup and server cleanup",
+      "exit": 0
+    },
+    {
+      "command": "npm run lint",
+      "exit": 0
+    },
+    {
+      "command": "npm run format:check",
+      "exit": 0
+    },
+    {
+      "command": "npm run typecheck",
+      "exit": 0
+    },
+    {
+      "command": "npm run test:unit",
+      "exit": 0,
+      "passed": 40,
+      "failed": 0,
+      "files": 2
+    },
+    {
+      "command": "npm run build with Webpack",
+      "exit": 0,
+      "static_routes": [
+        "/",
+        "/_not-found"
+      ]
+    },
+    {
+      "command": "npm run test:e2e",
+      "exit": 0,
+      "passed": 3,
+      "failed": 0,
+      "browser_scenarios": 2,
+      "negative_startup_scenarios": 1,
+      "unexpected_console_errors": 0
+    },
+    {
+      "command": "npm run build in clean copy with intentional client import",
+      "exit": 1,
+      "expected_exit": 1,
+      "result": "Next.js rejected the server-only import"
+    },
+    {
+      "command": "git diff --check",
+      "exit": 0
+    }
+  ],
+  "runtime": {
+    "production": {
+      "command": "npm run start -- --port 4318",
+      "status": 200,
+      "shutdown_exit": 143
+    },
+    "development": {
+      "command": "npm run dev -- --port 4319",
+      "status": 200,
+      "shutdown_exit": 0
+    },
+    "invalid_protected_startup_exit": 1,
+    "outbound_connections_attempted": 0,
+    "observer_loads": 4,
+    "client_assets_scanned": 19,
+    "private_config_markers_found": 0,
+    "mysql_driver_imports_in_app_source": 0,
+    "temporary_listeners_after_cleanup": 0,
+    "mysql_connections_opened": 0,
+    "live_mysql_reverification": false
+  },
+  "observed_issues": [
+    "Webpack passed after Turbopack failed to bind its internal PostCSS worker socket.",
+    "The initial style check used an inline display value that Chromium blockified as a flex item. The final assertion checks the computed color.",
+    "An instrumentation throw initially left HTTP 500 responses. The final startup guard exits 1.",
+    "ESLint 9 is deprecated. The selected Next.js preset transitive peer ranges exclude ESLint 10.",
+    "npm noted the optional fsevents package has an install script outside its allowlist."
+  ],
+  "preservation": {
+    "initial_files": 327,
+    "byte_identical": 325,
+    "approved_updates": [
+      "v2/docs/application/APPLICATION_DECISION_LOG.md",
+      "v2/docs/application/APPLICATION_MASTER_PLAN.md"
+    ],
+    "archive_sha256": {
+      "submission-staging/T05_Electricity Bill Management System.zip": "267aa4763f8937bda5c520d4dc93fdbf9af63c8d1b814e1ca6b10d91f7b94bc0",
+      "v2/submission-staging/T05_Electricity_Bill_Management_System_V2.zip": "6e1214ea2c26b83c193a0fe40324dd1dda55ba4d636dcdbe110ae20c8b9051d9"
+    },
+    "both_zip_crc_checks_passed": true,
+    "git_index_clean": true
+  },
+  "created_files": [
+    "v2/app/.env.example",
+    "v2/app/.gitignore",
+    "v2/app/.node-version",
+    "v2/app/.npmrc",
+    "v2/app/.prettierignore",
+    "v2/app/.prettierrc.json",
+    "v2/app/README.md",
+    "v2/app/components.json",
+    "v2/app/eslint.config.mjs",
+    "v2/app/next.config.ts",
+    "v2/app/package-lock.json",
+    "v2/app/package.json",
+    "v2/app/playwright.config.ts",
+    "v2/app/postcss.config.mjs",
+    "v2/app/public/voltledger.svg",
+    "v2/app/src/app/globals.css",
+    "v2/app/src/app/layout.tsx",
+    "v2/app/src/app/page.tsx",
+    "v2/app/src/components/ui/badge.tsx",
+    "v2/app/src/instrumentation.ts",
+    "v2/app/src/lib/utils.ts",
+    "v2/app/src/server/config/database-target.ts",
+    "v2/app/src/server/config/environment.ts",
+    "v2/app/tests/e2e/smoke.spec.ts",
+    "v2/app/tests/fixtures/server-only.ts",
+    "v2/app/tests/unit/database-target.test.ts",
+    "v2/app/tests/unit/environment.test.ts",
+    "v2/app/tsconfig.json",
+    "v2/app/vitest.config.mts",
+    "v2/docs/application/M7_1_COMPLETION_REPORT.md",
+    "v2/docs/application/M7_2_DATABASE_PROVISIONING_PLAN.md",
+    "v2/docs/application/evidence/M7_1_PROTECTED_FILES.tsv",
+    "v2/docs/application/evidence/M7_1_VERIFICATION.json"
+  ]
+}

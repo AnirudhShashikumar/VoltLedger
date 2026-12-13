@@ -1,0 +1,18 @@
+{
+  "profile_checks": {
+    "development": 3,
+    "test": 3
+  },
+  "development_server_modes": {
+    "dev": {
+      "result": "PASS",
+      "health": 200,
+      "database": "Both scoped development pools"
+    },
+    "start": {
+      "result": "PASS",
+      "health": 200,
+      "database": "Both scoped development pools"
+    }
+  }
+}

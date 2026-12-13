@@ -1,0 +1,222 @@
+[
+  {
+    "filename": "01-home.png",
+    "title": "VoltLedger public entry",
+    "route": "/",
+    "operation": "J01 administrator authentication, dashboard and logout",
+    "database": "Public entry contains no database records.",
+    "test": "J01 administrator authentication, dashboard and logout",
+    "timestamp": "2026-12-13T15:52:08.994000+05:30",
+    "caption": "VoltLedger public entry",
+    "sha256": "b2db3b2fe5cd0b0ad014b0be9a8b323dcb73ebd300114745e18fe7e93f185865"
+  },
+  {
+    "filename": "02-activation.png",
+    "title": "Invited consumer activation",
+    "route": "/activate",
+    "operation": "J06 activates two genuine consumers and shows their own records",
+    "database": "Administrator selected an existing active consumer, and activation verified its identity against MySQL.",
+    "test": "J06 activates two genuine consumers and shows their own records",
+    "timestamp": "2026-12-13T15:52:15.120000+05:30",
+    "caption": "Invited consumer activation",
+    "sha256": "d6680adb960f94b72c4cecf6490daa857e9db29775cf950009706d395de30c0b"
+  },
+  {
+    "filename": "03-login.png",
+    "title": "Secure sign-in",
+    "route": "/login",
+    "operation": "J01 administrator authentication, dashboard and logout",
+    "database": "Credentials are verified against the local scrypt identity registry.",
+    "test": "J01 administrator authentication, dashboard and logout",
+    "timestamp": "2026-12-13T15:52:09.039000+05:30",
+    "caption": "Secure sign-in",
+    "sha256": "6aa9217ec7b5c3347fa66096a0c340b9425b1d8a613d572a40d966f6047bb3c5"
+  },
+  {
+    "filename": "04-admin-dashboard.png",
+    "title": "Administrator overview",
+    "route": "/workspace",
+    "operation": "J01 administrator authentication, dashboard and logout",
+    "database": "Dashboard totals are aggregated from the isolated MySQL database.",
+    "test": "J01 administrator authentication, dashboard and logout",
+    "timestamp": "2026-12-13T15:52:09.508000+05:30",
+    "caption": "Administrator overview",
+    "sha256": "00dce0cf58dea937f6d8b09e597db3fd3cad35b539402f92cce1e226f0ed8b42"
+  },
+  {
+    "filename": "05-consumer-dashboard.png",
+    "title": "Consumer overview",
+    "route": "/workspace",
+    "operation": "J06 activates two genuine consumers and shows their own records",
+    "database": "All displayed ledger records are scoped to consumer VL-R4-C001.",
+    "test": "J06 activates two genuine consumers and shows their own records",
+    "timestamp": "2026-12-13T15:52:16.829000+05:30",
+    "caption": "Consumer overview",
+    "sha256": "8bf1fd90d7e1227b68d280c748790add977c5dddd0e140ea0a6617940ab7cb05"
+  },
+  {
+    "filename": "06-consumer-create.png",
+    "title": "Consumer creation confirmed",
+    "route": "/workspace/consumers",
+    "operation": "J02 frontend CRUD with independent MySQL persistence",
+    "database": "Independent MySQL SELECT found the newly committed consumer.",
+    "test": "J02 frontend CRUD with independent MySQL persistence",
+    "timestamp": "2026-12-13T15:52:10.175000+05:30",
+    "caption": "Consumer creation confirmed",
+    "sha256": "a3072c6ff3d55b5aad55d91980129891f4b09284a8b399241e8e17e16c0914da"
+  },
+  {
+    "filename": "07-consumer-read.png",
+    "title": "Consumer detail",
+    "route": "/workspace/consumers",
+    "operation": "J02 frontend CRUD with independent MySQL persistence",
+    "database": "The stored reference, contact information and status were read by ID.",
+    "test": "J02 frontend CRUD with independent MySQL persistence",
+    "timestamp": "2026-12-13T15:52:10.359000+05:30",
+    "caption": "Consumer detail",
+    "sha256": "62e7be15063d28c324f1022bfca37a22baba43cd45c602c6a573e90bc1fd76dc"
+  },
+  {
+    "filename": "08-consumer-update.png",
+    "title": "Consumer update confirmed",
+    "route": "/workspace/consumers",
+    "operation": "J02 frontend CRUD with independent MySQL persistence",
+    "database": "Independent MySQL SELECT confirmed the revision-checked update.",
+    "test": "J02 frontend CRUD with independent MySQL persistence",
+    "timestamp": "2026-12-13T15:52:10.478000+05:30",
+    "caption": "Consumer update confirmed",
+    "sha256": "6dc28f55f034e75a1d889e4d611a547d4aa1443972f5240333dda4bcfde05bc3"
+  },
+  {
+    "filename": "09-consumer-delete.png",
+    "title": "Eligible consumer deleted",
+    "route": "/workspace/consumers",
+    "operation": "J02 frontend CRUD with independent MySQL persistence",
+    "database": "Independent MySQL SELECT confirmed zero rows for the deleted ID.",
+    "test": "J02 frontend CRUD with independent MySQL persistence",
+    "timestamp": "2026-12-13T15:52:10.607000+05:30",
+    "caption": "Eligible consumer deleted",
+    "sha256": "eef2405a2b6e9af7503018017443503424403565c2b1b93c3c217e2beb5e6914"
+  },
+  {
+    "filename": "10-duplicate-error.png",
+    "title": "Duplicate reference rejected",
+    "route": "/workspace/consumers",
+    "operation": "J05 reports invalid and dependency-protected operations",
+    "database": "MySQL enforced the alternate key; the browser received the safe conflict message.",
+    "test": "J05 reports invalid and dependency-protected operations",
+    "timestamp": "2026-12-13T15:52:11.210000+05:30",
+    "caption": "Duplicate reference rejected",
+    "sha256": "8b032538187c8cd4c32ac056ae0f021ca2498c9bbf36a59da4596847aaa4ae73"
+  },
+  {
+    "filename": "11-search.png",
+    "title": "Find a consumer by reference",
+    "route": "/workspace/consumers",
+    "operation": "J02 frontend CRUD with independent MySQL persistence",
+    "database": "The MySQL repository applies a parameterized search.",
+    "test": "J02 frontend CRUD with independent MySQL persistence",
+    "timestamp": "2026-12-13T15:52:10.259000+05:30",
+    "caption": "Find a consumer by reference",
+    "sha256": "1a12bccd255c8233544382f745e5a8227803f249c214cf249b4d59f4040b40e9"
+  },
+  {
+    "filename": "12-meter.png",
+    "title": "Meter registration confirmed",
+    "route": "/workspace/meters",
+    "operation": "J03 prepares readings, issues a bill and reconciles exact slabs",
+    "database": "MySQL stored the meter against the verified active consumer.",
+    "test": "J03 prepares readings, issues a bill and reconciles exact slabs",
+    "timestamp": "2026-12-13T15:52:11.928000+05:30",
+    "caption": "Meter registration confirmed",
+    "sha256": "867a247d4a2875d073dd15e29009f041657c3e5e816e02364937ea7b9198ef04"
+  },
+  {
+    "filename": "13-readings.png",
+    "title": "Monthly boundary observations saved",
+    "route": "/workspace/readings",
+    "operation": "J03 prepares readings, issues a bill and reconciles exact slabs",
+    "database": "Independent MySQL SELECT confirmed the two cumulative meter readings.",
+    "test": "J03 prepares readings, issues a bill and reconciles exact slabs",
+    "timestamp": "2026-12-13T15:52:12.151000+05:30",
+    "caption": "Monthly boundary observations saved",
+    "sha256": "a3f2610687c0c0ff5cebd42f377639f4a397668e120f719866c758a51cb19074"
+  },
+  {
+    "filename": "14-tariff.png",
+    "title": "October tariff breakpoints",
+    "route": "/workspace/tariffs",
+    "operation": "J03 prepares readings, issues a bill and reconciles exact slabs",
+    "database": "Tariff rows come from the canonical October 2026 schedule.",
+    "test": "J03 prepares readings, issues a bill and reconciles exact slabs",
+    "timestamp": "2026-12-13T15:52:12.267000+05:30",
+    "caption": "October tariff breakpoints",
+    "sha256": "432046bd911b01ec301e6db16b952cf55827dbedd4fc387a18c995e26f6fa41f"
+  },
+  {
+    "filename": "15-bill-generated.png",
+    "title": "Bill generation confirmed",
+    "route": "/workspace/bills",
+    "operation": "J03 prepares readings, issues a bill and reconciles exact slabs",
+    "database": "The guarded routine issued a \u20b9426.83 bill using the two same-meter boundaries.",
+    "test": "J03 prepares readings, issues a bill and reconciles exact slabs",
+    "timestamp": "2026-12-13T15:52:12.801000+05:30",
+    "caption": "Bill generation confirmed",
+    "sha256": "ee0637b836628b7fe2c31d523e4afdfb38527fd0eee7c62308506cd9061f39e1"
+  },
+  {
+    "filename": "16-slab-breakdown.png",
+    "title": "Progressive slab calculation",
+    "route": "/workspace/bills",
+    "operation": "J03 prepares readings, issues a bill and reconciles exact slabs",
+    "database": "MySQL DECIMAL allocations and per-slab rounding reconcile with the stored bill total.",
+    "test": "J03 prepares readings, issues a bill and reconciles exact slabs",
+    "timestamp": "2026-12-13T15:52:12.862000+05:30",
+    "caption": "Progressive slab calculation",
+    "sha256": "cb8295f5470d0e0fb882e5681a3096887b74b83ecce67a4f634f4d3c2db0dc26"
+  },
+  {
+    "filename": "17-payment.png",
+    "title": "Partial payment recorded",
+    "route": "/workspace/payments",
+    "operation": "J04 records partial and full payment and rejects overpayment",
+    "database": "MySQL recorded a \u20b9100.00 installment against the new bill.",
+    "test": "J04 records partial and full payment and rejects overpayment",
+    "timestamp": "2026-12-13T15:52:13.508000+05:30",
+    "caption": "Partial payment recorded",
+    "sha256": "49d9d50ddc46097ceba3f4fc7f8791196f445c7d099174432628c1969f39efaa"
+  },
+  {
+    "filename": "18-complaint-filed.png",
+    "title": "Bill-linked complaint filed",
+    "route": "/workspace/complaints",
+    "operation": "J07 files a complaint, resolves it, and shows the consumer the outcome",
+    "database": "MySQL found the new case linked to the authenticated consumer\u2019s bill.",
+    "test": "J07 files a complaint, resolves it, and shows the consumer the outcome",
+    "timestamp": "2026-12-13T15:52:17.470000+05:30",
+    "caption": "Bill-linked complaint filed",
+    "sha256": "9453faf49fedba40c19a98a313de81c3e5903f121e18594cb5a18efe2ef4ba6b"
+  },
+  {
+    "filename": "19-complaint-resolution.png",
+    "title": "Consumer sees the resolved complaint",
+    "route": "/workspace/complaints",
+    "operation": "J07 files a complaint, resolves it, and shows the consumer the outcome",
+    "database": "Independent MySQL SELECT confirmed the terminal RESOLVED state.",
+    "test": "J07 files a complaint, resolves it, and shows the consumer the outcome",
+    "timestamp": "2026-12-13T15:52:19.799000+05:30",
+    "caption": "Consumer sees the resolved complaint",
+    "sha256": "6f0666cf9fa48232bc68b52f0a29c462ba7d707cac657afc2e2fdbce4f0a07a3"
+  },
+  {
+    "filename": "20-reports.png",
+    "title": "Operations report for October 2026",
+    "route": "/workspace/reports",
+    "operation": "J09 renders and exports genuine monthly reports",
+    "database": "An independent SQL SUM matched the October billed amount on the report and in the CSV.",
+    "test": "J09 renders and exports genuine monthly reports",
+    "timestamp": "2026-12-13T15:52:20.629000+05:30",
+    "caption": "Operations report for October 2026",
+    "sha256": "0fa8fa44d92736852702d21b387bb394d72410ffa5fbfc02d62a7f7e876642b6"
+  }
+]

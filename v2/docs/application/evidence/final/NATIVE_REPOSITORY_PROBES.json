@@ -1,0 +1,13 @@
+{
+  "mode": "Source SQL prepared and executed read-only on application development using the existing native login",
+  "checks": [
+    "Canonical dashboard six financial aggregates",
+    "Owned bill pagination with unsigned integer offset",
+    "Monthly operations aggregation",
+    "Scoped historical slab projection reconciles"
+  ],
+  "canonical_bills": 72,
+  "owner_rows": 6,
+  "reported_months": 4,
+  "bill_slabs": 4
+}

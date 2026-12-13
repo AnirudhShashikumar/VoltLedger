@@ -1,0 +1,16 @@
+# VoltLedger V2 application evidence handoff
+
+**13 December 2026, Asia/Kolkata.** Both isolated application targets have been bootstrapped. The release verification remains in progress. See the [mission status](../../ACCELERATED_STATUS.md).
+
+| Chapter | Implementation and evidence |
+| --- | --- |
+| 2 · Requirements | Administration for consumers, meters, readings, tariffs, bills, payments and complaints. Consumer self-service is scoped to the authenticated account. [Requirements](../../APPLICATION_REQUIREMENTS.md) |
+| 3 · Architecture | Browser → Next.js App Router → server-side session and authorization → parameterized mysql2 repositories → MySQL 8.4.13 with InnoDB. The private local scrypt identity registry is outside MySQL. [Source](../../../../app/src/server) |
+| 5 · Frontend | Consumer CRUD uses `app_create_consumer`, the SELECT repository, revision-checked `app_update_consumer` and dependency-checked `app_delete_consumer`. Bills and payments use the certified guarded routines. [Application migration](../../../../app/database/001_app_operations.sql) |
+| 6 · Testing | Independent MySQL bootstrap matched the seven-table, 42-column catalog, original constraints and routines, 300 canonical rows on both app targets, and the R4 Decimal reconciliation. The isolated SQL suite passed 58 checks, including CRUD, duplicate issuance, simultaneous settlement, rollback, complaint transitions and scope. The Webpack production build, 51 unit tests, three Chromium smoke checks and six production authentication probes passed. Another 40 checks confirmed direct-write, cross-schema and unauthorized-call denials across all four runtime accounts. [Runtime privilege audit](RUNTIME_PRIVILEGES.json) · [Production authentication probes](PUBLIC_AUTH_RUNTIME.json) DB-backed browser journeys are pending. [SQL execution](MYSQL_INTEGRATION.json) · [Preservation](PRESERVATION.tsv) |
+| 7 · Snapshots | Public home, sign-in and consumer activation screens captured from production Chromium and visually reviewed. Authenticated workflows await the private runtime profile check. [Screenshot manifest](screens/manifest.json) · [PDF-rendering verification from canonical MySQL records](pdf-review/README.md) |
+| 8 · Conclusion | The certified seven-entity model remains the product database. Historic tariff projection and per-slab rounding remain in MySQL DECIMAL. Release readiness depends on end-to-end verification. |
+
+Public pages are `/`, `/login` and `/activate`. The protected pages are `/workspace` and its consumers, meters, readings, tariffs, bills, payments, complaints, profile, enrollment and reports views. Detail and search use typed parameters. HTTP routes are `GET /api/health`, `GET /api/ledger/{area}`, `POST /api/ledger/{command}`, `GET /api/reports`, and `GET /api/download/{bills|payments}/{id}`. Stateful browser forms call the shared validated server operations. Status and ownership are rechecked at the server.
+
+[Application inventory](../../ACCELERATED_INVENTORY.md) · [Demo](../../ACCELERATED_DEMO.md) · [Authentication and security](../../ACCELERATED_SECURITY.md) · [Exact application package versions](../../../../app/package.json) · [Verified isolated baseline](../../ACCELERATED_STATUS.md)

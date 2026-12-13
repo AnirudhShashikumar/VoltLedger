@@ -1,0 +1,12 @@
+{
+  "mode": "Read-only probes on exact localhost runtime paths",
+  "denials_checked": 40,
+  "mysql_errors": [
+    "1044",
+    "1142",
+    "1370"
+  ],
+  "owner_scoped_plan": "-> Limit: 25 row(s)  (actual time=0.142..0.144 rows=6 loops=1)\n    -> Sort: b.bill_id DESC, limit input to 25 row(s) per chunk  (actual time=0.142..0.143 rows=6 loops=1)\n        -> Stream results  (cost=2.55 rows=6) (actual time=0.106..0.126 rows=6 loops=1)\n            -> Nested loop inner join  (cost=2.55 rows=6) (actual time=0.0938..0.11 rows=6 loops=1)\n                -> Covering index lookup on m using ix_meter_consumer (consumer_id=1)  (cost=0.45 rows=2) (actual time=0.0468..0.0484 rows=2 loops=1)\n                -> Index lookup on b using ak_bill_opening (meter_id=m.meter_id)  (cost=0.9 rows=3) (actual time=0.0271..0.0294 rows=3 loops=2)",
+  "owner_rows": 6,
+  "elapsed_ms_including_native_process": 10.737
+}

@@ -1,0 +1,476 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="Electron" version="32.8.0">
+  <diagram id="voltledger-v2" name="Chen ER model">
+    <mxGraphModel dx="1200" dy="800" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="header-rule" style="edgeStyle=none;rounded=0;html=0;strokeColor=#181818;strokeWidth=1.4;startArrow=none;endArrow=none;endFill=1;endSize=7;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="87.5" y="124.5" as="sourcePoint" />
+            <mxPoint x="1566.5" y="124.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="link-attr-CONSUMER-1-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#7a7a7a;strokeWidth=1.1;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=0.3641;exitY=0;exitPerimeter=0;entryX=0.6189;entryY=0.9857;entryPerimeter=0;" edge="1" parent="1" source="ent-CONSUMER" target="attr-CONSUMER-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-attr-CONSUMER-2-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#7a7a7a;strokeWidth=1.1;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=0.5092;exitY=0;exitPerimeter=0;entryX=0.4945;entryY=1;entryPerimeter=0;" edge="1" parent="1" source="ent-CONSUMER" target="attr-CONSUMER-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-attr-CONSUMER-3-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#7a7a7a;strokeWidth=1.1;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=0.6289;exitY=0;exitPerimeter=0;entryX=0.369;entryY=0.9825;entryPerimeter=0;" edge="1" parent="1" source="ent-CONSUMER" target="attr-CONSUMER-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-attr-CONSUMER-4-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#7a7a7a;strokeWidth=1.1;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=0.2672;exitY=0;exitPerimeter=0;entryX=0.749;entryY=0.9336;entryPerimeter=0;" edge="1" parent="1" source="ent-CONSUMER" target="attr-CONSUMER-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-attr-CONSUMER-5-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#7a7a7a;strokeWidth=1.1;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=0;exitY=0.0556;exitPerimeter=0;entryX=0.9057;entryY=0.7923;entryPerimeter=0;" edge="1" parent="1" source="ent-CONSUMER" target="attr-CONSUMER-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-attr-CONSUMER-6-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#7a7a7a;strokeWidth=1.1;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=0;exitY=0.8708;exitPerimeter=0;entryX=0.8533;entryY=0.1462;entryPerimeter=0;" edge="1" parent="1" source="ent-CONSUMER" target="attr-CONSUMER-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-attr-CONSUMER-7-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#7a7a7a;strokeWidth=1.1;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=0.3332;exitY=1;exitPerimeter=0;entryX=0.6902;entryY=0.0376;entryPerimeter=0;" edge="1" parent="1" source="ent-CONSUMER" target="attr-CONSUMER-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-attr-METER-1-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#7a7a7a;strokeWidth=1.1;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=0.3045;exitY=0;exitPerimeter=0;entryX=0.705;entryY=0.956;entryPerimeter=0;" edge="1" parent="1" source="ent-METER" target="attr-METER-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-attr-METER-2-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#7a7a7a;strokeWidth=1.1;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=0;exitY=0.0292;exitPerimeter=0;entryX=0.8328;entryY=0.8731;entryPerimeter=0;" edge="1" parent="1" source="ent-METER" target="attr-METER-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-attr-METER-3-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#7a7a7a;strokeWidth=1.1;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=0;exitY=0.8693;exitPerimeter=0;entryX=0.824;entryY=0.1192;entryPerimeter=0;" edge="1" parent="1" source="ent-METER" target="attr-METER-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-attr-METER-4-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#7a7a7a;strokeWidth=1.1;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=0.3088;exitY=1;exitPerimeter=0;entryX=0.7133;entryY=0.0478;entryPerimeter=0;" edge="1" parent="1" source="ent-METER" target="attr-METER-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-attr-METER_READING-1-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#7a7a7a;strokeWidth=1.1;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=0.2757;exitY=1;exitPerimeter=0;entryX=0.701;entryY=0.0422;entryPerimeter=0;" edge="1" parent="1" source="ent-METER_READING" target="attr-METER_READING-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-attr-METER_READING-2-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#7a7a7a;strokeWidth=1.1;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=0.5032;exitY=1;exitPerimeter=0;entryX=0.4971;entryY=0;entryPerimeter=0;" edge="1" parent="1" source="ent-METER_READING" target="attr-METER_READING-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-attr-METER_READING-3-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#7a7a7a;strokeWidth=1.1;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=0.7459;exitY=1;exitPerimeter=0;entryX=0.2588;entryY=0.062;entryPerimeter=0;" edge="1" parent="1" source="ent-METER_READING" target="attr-METER_READING-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-attr-TARIFF-1-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#7a7a7a;strokeWidth=1.1;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=0.433;exitY=0;exitPerimeter=0;entryX=0.5698;entryY=0.9951;entryPerimeter=0;" edge="1" parent="1" source="ent-TARIFF" target="attr-TARIFF-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-attr-TARIFF-2-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#7a7a7a;strokeWidth=1.1;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=0.5553;exitY=0;exitPerimeter=0;entryX=0.4614;entryY=0.9985;entryPerimeter=0;" edge="1" parent="1" source="ent-TARIFF" target="attr-TARIFF-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-attr-TARIFF-3-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#7a7a7a;strokeWidth=1.1;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=0.6979;exitY=0;exitPerimeter=0;entryX=0.3077;entryY=0.9615;entryPerimeter=0;" edge="1" parent="1" source="ent-TARIFF" target="attr-TARIFF-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-attr-TARIFF-4-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#7a7a7a;strokeWidth=1.1;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=1;exitY=0.0262;exitPerimeter=0;entryX=0.1922;entryY=0.894;entryPerimeter=0;" edge="1" parent="1" source="ent-TARIFF" target="attr-TARIFF-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-attr-TARIFF-5-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#7a7a7a;strokeWidth=1.1;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=1;exitY=0.6236;exitPerimeter=0;entryX=0.0132;entryY=0.3857;entryPerimeter=0;" edge="1" parent="1" source="ent-TARIFF" target="attr-TARIFF-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-attr-TARIFF-6-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#7a7a7a;strokeWidth=1.1;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=0.7883;exitY=1;exitPerimeter=0;entryX=0.2821;entryY=0.05;entryPerimeter=0;" edge="1" parent="1" source="ent-TARIFF" target="attr-TARIFF-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-attr-BILL-1-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#7a7a7a;strokeWidth=1.1;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=0.5378;exitY=0;exitPerimeter=0;entryX=0.4536;entryY=0.9978;entryPerimeter=0;" edge="1" parent="1" source="ent-BILL" target="attr-BILL-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-attr-BILL-2-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#7a7a7a;strokeWidth=1.1;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=0.6131;exitY=0;exitPerimeter=0;entryX=0.3927;entryY=0.9884;entryPerimeter=0;" edge="1" parent="1" source="ent-BILL" target="attr-BILL-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-attr-BILL-3-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#7a7a7a;strokeWidth=1.1;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=0.6796;exitY=0;exitPerimeter=0;entryX=0.3091;entryY=0.9621;entryPerimeter=0;" edge="1" parent="1" source="ent-BILL" target="attr-BILL-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-attr-BILL-4-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#7a7a7a;strokeWidth=1.1;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=1;exitY=0.2829;exitPerimeter=0;entryX=0.0622;entryY=0.7415;entryPerimeter=0;" edge="1" parent="1" source="ent-BILL" target="attr-BILL-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-attr-BILL-5-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#7a7a7a;strokeWidth=1.1;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=1;exitY=0.1023;exitPerimeter=0;entryX=0.1252;entryY=0.831;entryPerimeter=0;" edge="1" parent="1" source="ent-BILL" target="attr-BILL-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-attr-BILL-6-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#7a7a7a;strokeWidth=1.1;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=1;exitY=0.5891;exitPerimeter=0;entryX=0.0095;entryY=0.4029;entryPerimeter=0;" edge="1" parent="1" source="ent-BILL" target="attr-BILL-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-attr-BILL-7-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#7a7a7a;strokeWidth=1.1;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=1;exitY=0.8909;exitPerimeter=0;entryX=0.1224;entryY=0.1722;entryPerimeter=0;" edge="1" parent="1" source="ent-BILL" target="attr-BILL-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-attr-BILL-8-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#7a7a7a;strokeWidth=1.1;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=0;exitY=0.0251;exitPerimeter=0;entryX=0.8074;entryY=0.8943;entryPerimeter=0;" edge="1" parent="1" source="ent-BILL" target="attr-BILL-8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-attr-BILL-9-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#7a7a7a;strokeWidth=1.1;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=0;exitY=0.3962;exitPerimeter=0;entryX=0.9931;entryY=0.583;entryPerimeter=0;" edge="1" parent="1" source="ent-BILL" target="attr-BILL-9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-attr-PAYMENT-1-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#7a7a7a;strokeWidth=1.1;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=0.5299;exitY=0;exitPerimeter=0;entryX=0.4711;entryY=0.9992;entryPerimeter=0;" edge="1" parent="1" source="ent-PAYMENT" target="attr-PAYMENT-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-attr-PAYMENT-2-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#7a7a7a;strokeWidth=1.1;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=0.6921;exitY=0;exitPerimeter=0;entryX=0.3827;entryY=0.986;entryPerimeter=0;" edge="1" parent="1" source="ent-PAYMENT" target="attr-PAYMENT-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-attr-PAYMENT-3-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#7a7a7a;strokeWidth=1.1;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=1;exitY=0.068;exitPerimeter=0;entryX=0.1746;entryY=0.8797;entryPerimeter=0;" edge="1" parent="1" source="ent-PAYMENT" target="attr-PAYMENT-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-attr-PAYMENT-4-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#7a7a7a;strokeWidth=1.1;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=1;exitY=0.8378;exitPerimeter=0;entryX=0.0792;entryY=0.2299;entryPerimeter=0;" edge="1" parent="1" source="ent-PAYMENT" target="attr-PAYMENT-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-attr-PAYMENT-5-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#7a7a7a;strokeWidth=1.1;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=0.5929;exitY=1;exitPerimeter=0;entryX=0.3884;entryY=0.0126;entryPerimeter=0;" edge="1" parent="1" source="ent-PAYMENT" target="attr-PAYMENT-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-attr-COMPLAINT-1-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#7a7a7a;strokeWidth=1.1;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=0.3703;exitY=0;exitPerimeter=0;entryX=0.6065;entryY=0.9885;entryPerimeter=0;" edge="1" parent="1" source="ent-COMPLAINT" target="attr-COMPLAINT-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-attr-COMPLAINT-2-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#7a7a7a;strokeWidth=1.1;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=0.5575;exitY=0;exitPerimeter=0;entryX=0.4298;entryY=0.995;entryPerimeter=0;" edge="1" parent="1" source="ent-COMPLAINT" target="attr-COMPLAINT-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-attr-COMPLAINT-3-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#7a7a7a;strokeWidth=1.1;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=0.757;exitY=0;exitPerimeter=0;entryX=0.2899;entryY=0.9537;entryPerimeter=0;" edge="1" parent="1" source="ent-COMPLAINT" target="attr-COMPLAINT-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-attr-COMPLAINT-4-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#7a7a7a;strokeWidth=1.1;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=1;exitY=0.1269;exitPerimeter=0;entryX=0.0921;entryY=0.7892;entryPerimeter=0;" edge="1" parent="1" source="ent-COMPLAINT" target="attr-COMPLAINT-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-attr-COMPLAINT-5-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#7a7a7a;strokeWidth=1.1;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=1;exitY=0.4432;exitPerimeter=0;entryX=0.0021;entryY=0.5459;entryPerimeter=0;" edge="1" parent="1" source="ent-COMPLAINT" target="attr-COMPLAINT-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-attr-COMPLAINT-6-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#7a7a7a;strokeWidth=1.1;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=1;exitY=0.7803;exitPerimeter=0;entryX=0.0755;entryY=0.2358;entryPerimeter=0;" edge="1" parent="1" source="ent-COMPLAINT" target="attr-COMPLAINT-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link-attr-COMPLAINT-7-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#7a7a7a;strokeWidth=1.1;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=0.384;exitY=1;exitPerimeter=0;entryX=0.5801;entryY=0.0065;entryPerimeter=0;" edge="1" parent="1" source="ent-COMPLAINT" target="attr-COMPLAINT-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="participation-owns-a-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#181818;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=0.5021;exitY=1;exitPerimeter=0;entryX=0.4963;entryY=0.0037;entryPerimeter=0;" edge="1" parent="1" source="ent-CONSUMER" target="rel-owns">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="participation-owns-b-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#181818;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=0.476;exitY=0;exitPerimeter=0;entryX=0.4714;entryY=0.9714;entryPerimeter=0;" edge="1" parent="1" source="ent-METER" target="rel-owns">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="participation-owns-b-1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#181818;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=0.5219;exitY=0;exitPerimeter=0;entryX=0.5321;entryY=0.9679;entryPerimeter=0;" edge="1" parent="1" source="ent-METER" target="rel-owns">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="participation-records-a-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#181818;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=0.8038;exitY=1;exitPerimeter=0;entryX=0.2601;entryY=0.2399;entryPerimeter=0;" edge="1" parent="1" source="ent-METER" target="rel-records">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="participation-records-b-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#181818;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=0.1274;exitY=0;exitPerimeter=0;entryX=0.7428;entryY=0.7572;entryPerimeter=0;" edge="1" parent="1" source="ent-METER_READING" target="rel-records">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="participation-records-b-1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#181818;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=0.2261;exitY=0;exitPerimeter=0;entryX=0.8067;entryY=0.6933;entryPerimeter=0;" edge="1" parent="1" source="ent-METER_READING" target="rel-records">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="participation-billed-a-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#181818;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=1;exitY=0.0655;exitPerimeter=0;entryX=0.1967;entryY=0.6967;entryPerimeter=0;" edge="1" parent="1" source="ent-METER" target="rel-billed">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="participation-billed-b-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#181818;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=0.0522;exitY=1;exitPerimeter=0;entryX=0.8254;entryY=0.3254;entryPerimeter=0;" edge="1" parent="1" source="ent-BILL" target="rel-billed">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="participation-billed-b-1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#181818;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=0;exitY=0.9014;exitPerimeter=0;entryX=0.7594;entryY=0.2594;entryPerimeter=0;" edge="1" parent="1" source="ent-BILL" target="rel-billed">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="participation-opens-a-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#181818;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=0.5254;exitY=0;exitPerimeter=0;entryX=0.449;entryY=0.949;entryPerimeter=0;" edge="1" parent="1" source="ent-METER_READING" target="rel-opens">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="participation-opens-b-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#181818;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=0.3741;exitY=1;exitPerimeter=0;entryX=0.7092;entryY=0.2092;entryPerimeter=0;" edge="1" parent="1" source="ent-BILL" target="rel-opens">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="participation-opens-b-1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#181818;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=0.31;exitY=1;exitPerimeter=0;entryX=0.6532;entryY=0.1532;entryPerimeter=0;" edge="1" parent="1" source="ent-BILL" target="rel-opens">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="participation-closes-a-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#181818;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=0.6914;exitY=0;exitPerimeter=0;entryX=0.2717;entryY=0.7717;entryPerimeter=0;" edge="1" parent="1" source="ent-METER_READING" target="rel-closes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="participation-closes-b-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#181818;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=0.542;exitY=1;exitPerimeter=0;entryX=0.498;entryY=0.002;entryPerimeter=0;" edge="1" parent="1" source="ent-BILL" target="rel-closes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="participation-closes-b-1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#181818;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=0.4957;exitY=1;exitPerimeter=0;entryX=0.4396;entryY=0.0604;entryPerimeter=0;" edge="1" parent="1" source="ent-BILL" target="rel-closes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="participation-schedule-a-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#181818;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=0;exitY=0.5831;exitPerimeter=0;entryX=0.9472;entryY=0.4472;entryPerimeter=0;" edge="1" parent="1" source="ent-TARIFF" target="rel-schedule">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="participation-schedule-b-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#181818;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=0.7684;exitY=0;exitPerimeter=0;entryX=0.2389;entryY=0.7389;entryPerimeter=0;" edge="1" parent="1" source="ent-BILL" target="rel-schedule">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="participation-schedule-b-1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#181818;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=0.8698;exitY=0;exitPerimeter=0;entryX=0.2877;entryY=0.7877;entryPerimeter=0;" edge="1" parent="1" source="ent-BILL" target="rel-schedule">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="participation-receives-a-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#181818;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=0.7065;exitY=1;exitPerimeter=0;entryX=0.311;entryY=0.189;entryPerimeter=0;" edge="1" parent="1" source="ent-BILL" target="rel-receives">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="participation-receives-b-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#181818;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=0;exitY=0.2946;exitPerimeter=0;entryX=0.8233;entryY=0.6767;entryPerimeter=0;" edge="1" parent="1" source="ent-PAYMENT" target="rel-receives">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="participation-receives-b-1" style="edgeStyle=none;rounded=0;html=0;strokeColor=#181818;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=0;exitY=0.1507;exitPerimeter=0;entryX=0.9029;entryY=0.5971;entryPerimeter=0;" edge="1" parent="1" source="ent-PAYMENT" target="rel-receives">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="participation-files-a-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#181818;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=0.937;exitY=0;exitPerimeter=0;entryX=0.241;entryY=0.741;entryPerimeter=0;" edge="1" parent="1" source="ent-CONSUMER" target="rel-files">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="participation-files-b-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#181818;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=0.0045;exitY=1;exitPerimeter=0;entryX=0.7746;entryY=0.2746;entryPerimeter=0;" edge="1" parent="1" source="ent-COMPLAINT" target="rel-files">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="participation-subject-a-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#181818;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=0.4004;exitY=0;exitPerimeter=0;entryX=0.6015;entryY=0.8985;entryPerimeter=0;" edge="1" parent="1" source="ent-BILL" target="rel-subject">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="participation-subject-b-0" style="edgeStyle=none;rounded=0;html=0;strokeColor=#181818;strokeWidth=1.5;startArrow=none;endArrow=none;endFill=1;endSize=7;exitX=0.6363;exitY=1;exitPerimeter=0;entryX=0.3708;entryY=0.1292;entryPerimeter=0;" edge="1" parent="1" source="ent-COMPLAINT" target="rel-subject">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-rule" style="edgeStyle=none;rounded=0;html=0;strokeColor=#181818;strokeWidth=1.2;startArrow=none;endArrow=none;endFill=1;endSize=7;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="88.5" y="1031.5" as="sourcePoint" />
+            <mxPoint x="1565.5" y="1031.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="title" value="VoltLedger | Chen ER diagram" style="shape=label;html=0;whiteSpace=none;fillColor=none;strokeColor=none;strokeWidth=1.5;fontFamily=Arial;fontSize=32;fontColor=#181818;fontStyle=1;align=left;verticalAlign=middle;spacing=0;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="87.5" y="48.5" width="1480" height="39" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Electricity Bill Management System  /  DBMS 1BCS303  /  Team T05" style="shape=label;html=0;whiteSpace=none;fillColor=none;strokeColor=none;strokeWidth=1.5;fontFamily=Arial;fontSize=16;fontColor=#4a4a4a;fontStyle=0;align=left;verticalAlign=middle;spacing=0;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="88.5" y="90.5" width="1475" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="ent-CONSUMER" value="CONSUMER" style="shape=rectangle;rounded=0;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.5;fontFamily=Arial;fontSize=18;fontColor=#181818;fontStyle=1;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="234.5" y="354.5" width="148" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="ent-METER" value="METER" style="shape=rectangle;rounded=0;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.5;fontFamily=Arial;fontSize=18;fontColor=#181818;fontStyle=1;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="237.5" y="659.5" width="148" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="ent-METER_READING" value="" style="shape=rectangle;rounded=0;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.5;fontFamily=Arial;fontSize=18;fontColor=#181818;fontStyle=1;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="553.5" y="815.5" width="184" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="weak-reading-outline" value="METER_READING" style="shape=rectangle;rounded=0;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.1;fontFamily=Arial;fontSize=17;fontColor=#181818;fontStyle=1;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="ent-METER_READING">
+          <mxGeometry x="5" y="5" width="174" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="ent-BILL" value="BILL" style="shape=rectangle;rounded=0;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.5;fontFamily=Arial;fontSize=18;fontColor=#181818;fontStyle=1;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="752.5" y="506.5" width="148" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="ent-TARIFF" value="TARIFF" style="shape=rectangle;rounded=0;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.5;fontFamily=Arial;fontSize=18;fontColor=#181818;fontStyle=1;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1202.5" y="370.5" width="148" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="ent-PAYMENT" value="PAYMENT" style="shape=rectangle;rounded=0;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.5;fontFamily=Arial;fontSize=18;fontColor=#181818;fontStyle=1;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1224.5" y="732.5" width="148" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="ent-COMPLAINT" value="COMPLAINT" style="shape=rectangle;rounded=0;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.5;fontFamily=Arial;fontSize=18;fontColor=#181818;fontStyle=1;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="558.5" y="241.5" width="148" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-CONSUMER-1" value="Consumer ID" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.25;fontFamily=Arial;fontSize=16;fontColor=#181818;fontStyle=4;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="95.3" y="176.5" width="116.4" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-CONSUMER-2" value="Consumer reference" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.25;fontFamily=Arial;fontSize=16;fontColor=#181818;fontStyle=0;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="232.9" y="149.5" width="175.2" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-CONSUMER-3" value="Full name" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.25;fontFamily=Arial;fontSize=16;fontColor=#181818;fontStyle=0;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="386.7" y="200.5" width="99.6" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-CONSUMER-4" value="Phone" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.25;fontFamily=Arial;fontSize=16;fontColor=#181818;fontStyle=0;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="98" y="244.5" width="85" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-CONSUMER-5" value="Email" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.25;fontFamily=Arial;fontSize=16;fontColor=#181818;fontStyle=0;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="96" y="312.5" width="85" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-CONSUMER-6" value="Postal address" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.25;fontFamily=Arial;fontSize=16;fontColor=#181818;fontStyle=0;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="79.7" y="399.5" width="141.6" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-CONSUMER-7" value="Status" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.25;fontFamily=Arial;fontSize=16;fontColor=#181818;fontStyle=0;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="158" y="466.5" width="85" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-METER-1" value="Meter ID" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.25;fontFamily=Arial;fontSize=16;fontColor=#181818;fontStyle=4;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="101.9" y="530.5" width="91.2" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-METER-2" value="Meter number" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.25;fontFamily=Arial;fontSize=16;fontColor=#181818;fontStyle=0;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="82.1" y="615.5" width="124.8" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-METER-3" value="Installation date" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.25;fontFamily=Arial;fontSize=16;fontColor=#181818;fontStyle=0;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="61.1" y="706.5" width="166.8" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-METER-4" value="Status" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.25;fontFamily=Arial;fontSize=16;fontColor=#181818;fontStyle=0;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="144" y="772.5" width="85" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-METER_READING-1" value="Reading month" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.25;fontFamily=Arial;fontSize=16;fontColor=#181818;fontStyle=0;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="406.9" y="922.5" width="133.2" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="partial-key-underline" style="edgeStyle=none;rounded=0;html=0;strokeColor=#181818;strokeWidth=1.2;startArrow=none;endArrow=none;endFill=1;endSize=7;dashed=1;dashPattern=4 3;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="426.5" y="951" as="sourcePoint" />
+            <mxPoint x="520.5" y="951" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="attr-METER_READING-2" value="Cumulative kWh" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.25;fontFamily=Arial;fontSize=16;fontColor=#181818;fontStyle=0;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="577.7" y="945.5" width="141.6" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-METER_READING-3" value="Recorded at" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.25;fontFamily=Arial;fontSize=16;fontColor=#181818;fontStyle=0;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="768.3" y="918.5" width="116.4" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-TARIFF-1" value="Tariff ID" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.25;fontFamily=Arial;fontSize=16;fontColor=#181818;fontStyle=4;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1143.7" y="176.5" width="99.6" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-TARIFF-2" value="Effective month" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.25;fontFamily=Arial;fontSize=16;fontColor=#181818;fontStyle=0;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1273.5" y="166.5" width="150" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-TARIFF-3" value="Lower kWh" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.25;fontFamily=Arial;fontSize=16;fontColor=#181818;fontStyle=0;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1403.7" y="232.5" width="99.6" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-TARIFF-4" value="Rate (INR/kWh)" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.25;fontFamily=Arial;fontSize=16;fontColor=#181818;fontStyle=0;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1423.7" y="310.5" width="141.6" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-TARIFF-5" value="Upper kWh" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.25;fontFamily=Arial;fontSize=16;fontColor=#181818;fontStyle=0;align=center;verticalAlign=middle;spacing=0;dashed=1;dashPattern=5 4;" vertex="1" parent="1">
+          <mxGeometry x="1438.7" y="394.5" width="99.6" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-TARIFF-6" value="Slab ordinal" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.25;fontFamily=Arial;fontSize=16;fontColor=#181818;fontStyle=0;align=center;verticalAlign=middle;spacing=0;dashed=1;dashPattern=5 4;" vertex="1" parent="1">
+          <mxGeometry x="1390.1" y="476.5" width="124.8" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-BILL-1" value="Bill ID" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.25;fontFamily=Arial;fontSize=16;fontColor=#181818;fontStyle=4;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="825" y="337.5" width="85" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-BILL-2" value="Issue date" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.25;fontFamily=Arial;fontSize=16;fontColor=#181818;fontStyle=0;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="922.5" y="298.5" width="108" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-BILL-3" value="Due date" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.25;fontFamily=Arial;fontSize=16;fontColor=#181818;fontStyle=0;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1037.9" y="281.5" width="91.2" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-BILL-4" value="Posted amount" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.25;fontFamily=Arial;fontSize=16;fontColor=#181818;fontStyle=0;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1036.9" y="474.5" width="133.2" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-BILL-5" value="Usage (kWh)" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.25;fontFamily=Arial;fontSize=16;fontColor=#181818;fontStyle=0;align=center;verticalAlign=middle;spacing=0;dashed=1;dashPattern=5 4;" vertex="1" parent="1">
+          <mxGeometry x="1082.3" y="432.5" width="116.4" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-BILL-6" value="Amount paid" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.25;fontFamily=Arial;fontSize=16;fontColor=#181818;fontStyle=0;align=center;verticalAlign=middle;spacing=0;dashed=1;dashPattern=5 4;" vertex="1" parent="1">
+          <mxGeometry x="1062.3" y="530.5" width="116.4" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-BILL-7" value="Outstanding" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.25;fontFamily=Arial;fontSize=16;fontColor=#181818;fontStyle=0;align=center;verticalAlign=middle;spacing=0;dashed=1;dashPattern=5 4;" vertex="1" parent="1">
+          <mxGeometry x="1048.3" y="584.5" width="116.4" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-BILL-8" value="Payment status" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.25;fontFamily=Arial;fontSize=16;fontColor=#181818;fontStyle=0;align=center;verticalAlign=middle;spacing=0;dashed=1;dashPattern=5 4;" vertex="1" parent="1">
+          <mxGeometry x="518.7" y="440.5" width="141.6" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-BILL-9" value="Overdue" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.25;fontFamily=Arial;fontSize=16;fontColor=#181818;fontStyle=0;align=center;verticalAlign=middle;spacing=0;dashed=1;dashPattern=5 4;" vertex="1" parent="1">
+          <mxGeometry x="591" y="500.5" width="85" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-PAYMENT-1" value="Payment ID" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.25;fontFamily=Arial;fontSize=16;fontColor=#181818;fontStyle=4;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1272.5" y="587.5" width="108" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-PAYMENT-2" value="Receipt reference" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.25;fontFamily=Arial;fontSize=16;fontColor=#181818;fontStyle=0;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1382.1" y="598.5" width="166.8" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-PAYMENT-3" value="Payment amount" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.25;fontFamily=Arial;fontSize=16;fontColor=#181818;fontStyle=0;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1434.7" y="681.5" width="141.6" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-PAYMENT-4" value="Posted at" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.25;fontFamily=Arial;fontSize=16;fontColor=#181818;fontStyle=0;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1426.7" y="778.5" width="99.6" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-PAYMENT-5" value="Method" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.25;fontFamily=Arial;fontSize=16;fontColor=#181818;fontStyle=0;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1323" y="856.5" width="85" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-COMPLAINT-1" value="Complaint ID" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.25;fontFamily=Arial;fontSize=16;fontColor=#181818;fontStyle=4;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="498.1" y="158.5" width="124.8" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-COMPLAINT-2" value="Subject" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.25;fontFamily=Arial;fontSize=16;fontColor=#181818;fontStyle=0;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="629" y="138.5" width="85" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-COMPLAINT-3" value="Description" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.25;fontFamily=Arial;fontSize=16;fontColor=#181818;fontStyle=0;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="723.3" y="154.5" width="116.4" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-COMPLAINT-4" value="Opened at" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.25;fontFamily=Arial;fontSize=16;fontColor=#181818;fontStyle=0;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="801.7" y="195.5" width="99.6" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-COMPLAINT-5" value="Status" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.25;fontFamily=Arial;fontSize=16;fontColor=#181818;fontStyle=0;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="780" y="241.5" width="85" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-COMPLAINT-6" value="Resolved at" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.25;fontFamily=Arial;fontSize=16;fontColor=#181818;fontStyle=0;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="783.3" y="286.5" width="116.4" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="attr-COMPLAINT-7" value="Resolution note" style="shape=ellipse;perimeter=ellipsePerimeter;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.25;fontFamily=Arial;fontSize=16;fontColor=#181818;fontStyle=0;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="479.5" y="357.5" width="150" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-owns" value="Owns" style="shape=rhombus;perimeter=rhombusPerimeter;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.5;fontFamily=Arial;fontSize=15;fontColor=#181818;fontStyle=1;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="254.5" y="499" width="112" height="63" as="geometry" />
+        </mxCell>
+        <mxCell id="bounds-owns-a" value="0..N" style="shape=label;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=none;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontColor=#181818;fontStyle=1;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="319" y="437" width="43" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="bounds-owns-b" value="1..1" style="shape=label;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=none;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontColor=#181818;fontStyle=1;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="324" y="618" width="43" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-records" value="" style="shape=rhombus;perimeter=rhombusPerimeter;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.5;fontFamily=Arial;fontSize=15;fontColor=#181818;fontStyle=1;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="410.5" y="739" width="128" height="63" as="geometry" />
+        </mxCell>
+        <mxCell id="identifying-diamond-outline" value="Records" style="shape=rhombus;perimeter=rhombusPerimeter;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.1;fontFamily=Arial;fontSize=15;fontColor=#181818;fontStyle=1;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="rel-records">
+          <mxGeometry x="7" y="4" width="114" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="bounds-records-a" value="0..N" style="shape=label;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=none;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontColor=#181818;fontStyle=1;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="393" y="690" width="43" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="bounds-records-b" value="1..1" style="shape=label;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=none;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontColor=#181818;fontStyle=1;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="497" y="802" width="43" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-billed" value="Is billed by" style="shape=rhombus;perimeter=rhombusPerimeter;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.5;fontFamily=Arial;fontSize=15;fontColor=#181818;fontStyle=1;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="459" y="590" width="145" height="63" as="geometry" />
+        </mxCell>
+        <mxCell id="bounds-billed-a" value="0..N" style="shape=label;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=none;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontColor=#181818;fontStyle=1;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="389" y="620" width="43" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="bounds-billed-b" value="1..1" style="shape=label;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=none;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontColor=#181818;fontStyle=1;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="672" y="579" width="43" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-opens" value="Opens" style="shape=rhombus;perimeter=rhombusPerimeter;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.5;fontFamily=Arial;fontSize=15;fontColor=#181818;fontStyle=1;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="621.5" y="654" width="108" height="63" as="geometry" />
+        </mxCell>
+        <mxCell id="bounds-opens-a" value="0..1" style="shape=label;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=none;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontColor=#181818;fontStyle=1;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="601" y="785" width="43" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="bounds-opens-b" value="1..1" style="shape=label;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=none;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontColor=#181818;fontStyle=1;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="748" y="633" width="43" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-closes" value="Closes" style="shape=rhombus;perimeter=rhombusPerimeter;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.5;fontFamily=Arial;fontSize=15;fontColor=#181818;fontStyle=1;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="791.5" y="671" width="110" height="63" as="geometry" />
+        </mxCell>
+        <mxCell id="bounds-closes-a" value="0..1" style="shape=label;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=none;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontColor=#181818;fontStyle=1;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="743" y="787" width="43" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="bounds-closes-b" value="1..1" style="shape=label;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=none;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontColor=#181818;fontStyle=1;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="840" y="591" width="43" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-schedule" value="Sets schedule&#10;for (derived)" style="shape=rhombus;perimeter=rhombusPerimeter;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.5;fontFamily=Arial;fontSize=15;fontColor=#181818;fontStyle=1;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="991.5" y="368.5" width="162" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="bounds-schedule-a" value="0..N" style="shape=label;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=none;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontColor=#181818;fontStyle=1;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1152" y="361" width="43" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="bounds-schedule-b" value="1..1" style="shape=label;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=none;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontColor=#181818;fontStyle=1;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1006" y="445" width="43" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-receives" value="Receives" style="shape=rhombus;perimeter=rhombusPerimeter;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.5;fontFamily=Arial;fontSize=15;fontColor=#181818;fontStyle=1;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="993.5" y="682" width="132" height="63" as="geometry" />
+        </mxCell>
+        <mxCell id="bounds-receives-a" value="0..N" style="shape=label;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=none;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontColor=#181818;fontStyle=1;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="917" y="646" width="43" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="bounds-receives-b" value="1..1" style="shape=label;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=none;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontColor=#181818;fontStyle=1;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1172" y="755" width="43" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-files" value="Files general" style="shape=rhombus;perimeter=rhombusPerimeter;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.5;fontFamily=Arial;fontSize=15;fontColor=#181818;fontStyle=1;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="388.5" y="288" width="158" height="63" as="geometry" />
+        </mxCell>
+        <mxCell id="bounds-files-a" value="0..N" style="shape=label;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=none;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontColor=#181818;fontStyle=1;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="389" y="361" width="43" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="bounds-files-b" value="0..1" style="shape=label;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=none;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontColor=#181818;fontStyle=1;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="505" y="259" width="43" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-subject" value="Is subject of" style="shape=rhombus;perimeter=rhombusPerimeter;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=#181818;strokeWidth=1.5;fontFamily=Arial;fontSize=15;fontColor=#181818;fontStyle=1;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="672.5" y="372" width="152" height="63" as="geometry" />
+        </mxCell>
+        <mxCell id="bounds-subject-a" value="0..N" style="shape=label;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=none;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontColor=#181818;fontStyle=1;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="788" y="430" width="43" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="bounds-subject-b" value="0..1" style="shape=label;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=none;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontColor=#181818;fontStyle=1;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="690" y="302" width="43" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="complaint-xor" value="XOR" style="shape=label;html=0;whiteSpace=none;fillColor=#ffffff;strokeColor=none;strokeWidth=1.5;fontFamily=Arial;fontSize=14;fontColor=#181818;fontStyle=1;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="618.5" y="300.5" width="40" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-1" value="Notation  |  Rectangle = entity   /   double rectangle = weak entity   /   diamond = relationship   /   double diamond = identifying relationship" style="shape=label;html=0;whiteSpace=none;fillColor=none;strokeColor=none;strokeWidth=1.5;fontFamily=Arial;fontSize=15;fontColor=#181818;fontStyle=0;align=left;verticalAlign=middle;spacing=0;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="89.5" y="1042.5" width="1474" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-2" value="Oval = attribute   /   dashed oval = derived   /   solid key underline = identifier   /   dashed key underline = partial key   /   double line = total participation" style="shape=label;html=0;whiteSpace=none;fillColor=none;strokeColor=none;strokeWidth=1.5;fontFamily=Arial;fontSize=15;fontColor=#181818;fontStyle=0;align=left;verticalAlign=middle;spacing=0;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="89.5" y="1068.5" width="1474" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-3" value="Single line = partial participation.   XOR = one complaint context.   Billing month = opening reading month.&#10;Tariff: choose the latest effective month on or before the billing month, then use every slab in that schedule." style="shape=label;html=0;whiteSpace=none;fillColor=none;strokeColor=none;strokeWidth=1.5;fontFamily=Arial;fontSize=15;fontColor=#181818;fontStyle=0;align=left;verticalAlign=middle;spacing=0;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="89.5" y="1090.5" width="1474" height="44" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
