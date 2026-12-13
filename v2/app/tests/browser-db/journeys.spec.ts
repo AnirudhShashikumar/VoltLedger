@@ -18,6 +18,7 @@ let bill: string;
 let receipt: string;
 let complaint: string;
 let ownerActivated = false;
+const browserErrors = new WeakMap<Page, string[]>();
 
 function sql(statement: string) {
   return execFileSync(
@@ -88,7 +89,19 @@ async function enroll(
 ) {
   await page.goto('/workspace/enrollment');
   await page.getByLabel('Consumer reference').fill(consumer);
-  await page.getByLabel('Username').fill(username);
+  const usernameInput = page.getByLabel('Username');
+  await usernameInput.fill('invalid name');
+  expect(
+    await usernameInput.evaluate((input: HTMLInputElement) =>
+      input.checkValidity(),
+    ),
+  ).toBe(false);
+  await usernameInput.fill(username);
+  expect(
+    await usernameInput.evaluate((input: HTMLInputElement) =>
+      input.checkValidity(),
+    ),
+  ).toBe(true);
   await page.getByRole('button', { name: 'Create invitation' }).click();
   const token = page.getByLabel('One-time activation code');
   await expect(token).toBeVisible();
@@ -111,6 +124,14 @@ async function enroll(
 }
 
 test.describe.configure({ mode: 'serial' });
+test.beforeEach(({ page }) => {
+  const errors: string[] = [];
+  browserErrors.set(page, errors);
+  page.on('pageerror', (error) => errors.push(error.message));
+});
+test.afterEach(({ page }) => {
+  expect(browserErrors.get(page)).toEqual([]);
+});
 test.beforeAll(() => {
   execFileSync(
     process.execPath,
@@ -131,8 +152,6 @@ test.beforeAll(() => {
 test('J01 administrator authentication, dashboard and logout', async ({
   page,
 }) => {
-  const browserErrors: string[] = [];
-  page.on('pageerror', (error) => browserErrors.push(error.message));
   await page.goto('/');
   await shot(
     page,
@@ -173,7 +192,6 @@ test('J01 administrator authentication, dashboard and logout', async ({
   await page.getByRole('button', { name: 'Sign out' }).click();
   await expect(page).toHaveURL('/login');
   expect((await page.request.get('/api/ledger/bills')).status()).toBe(401);
-  expect(browserErrors).toEqual([]);
 });
 
 test('J02 frontend CRUD with independent MySQL persistence', async ({
@@ -272,6 +290,12 @@ test('J05 reports invalid and dependency-protected operations', async ({
     page.getByRole('alert').getByText('Consumer has dependent records'),
   ).toBeVisible();
   expect(sql('SELECT COUNT(*) FROM consumer WHERE consumer_id=1;')).toBe('1');
+  await shot(
+    page,
+    '24-dependent-delete',
+    'Dependent consumer deletion blocked',
+    'The guard reported existing dependencies and an independent MySQL SELECT confirmed the canonical consumer still existed.',
+  );
 });
 
 test('J03 prepares readings, issues a bill and reconciles exact slabs', async ({
@@ -570,6 +594,49 @@ test('J09 renders and exports genuine monthly reports', async ({ page }) => {
     '20-reports',
     'Operations report for October 2026',
     'An independent SQL SUM matched the October billed amount on the report and in the CSV.',
+  );
+  const timings = [];
+  for (const [label, route, heading] of [
+    ['Consumer search', '/workspace/consumers?q=VL-R4-C001', 'Consumers'],
+    ['Bill detail', '/workspace/bills?id=' + bill, 'Bills / #' + bill],
+    ['Admin dashboard', '/workspace', 'Operations overview'],
+  ] as const) {
+    const durations = [];
+    for (let index = 0; index <= 20; index++) {
+      const started = performance.now();
+      const response = await page.goto(route, {
+        waitUntil: 'domcontentloaded',
+      });
+      expect(response?.status()).toBe(200);
+      await expect(
+        page.getByRole('heading', { name: heading, exact: true }),
+      ).toBeVisible();
+      if (index > 0) durations.push(Math.round(performance.now() - started));
+    }
+    durations.sort((left, right) => left - right);
+    const p95Ms = durations[Math.ceil(durations.length * 0.95) - 1];
+    expect(p95Ms).toBeLessThan(3000);
+    timings.push({
+      label,
+      route,
+      samples: durations.length,
+      p95Ms,
+      minimumMs: durations[0],
+      maximumMs: durations.at(-1),
+    });
+  }
+  await writeFile(
+    path.join(evidence, 'performance.json'),
+    JSON.stringify(
+      {
+        thresholdMs: 3000,
+        method:
+          'Loopback production Next.js and local MySQL; navigation through visible heading, one warm-up per route',
+        timings,
+      },
+      null,
+      2,
+    ),
   );
 });
 

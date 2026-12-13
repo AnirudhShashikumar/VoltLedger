@@ -1,0 +1,25 @@
+{
+  "testRun": "da2db807174e",
+  "scope": "voltledger_v2_app_test",
+  "runStartedAt": "2026-12-14T00:15:18.913000+05:30",
+  "artifacts": [
+    {
+      "file": "downloaded-bill.pdf",
+      "preview": "21-downloaded-bill.png",
+      "title": "bill",
+      "recordId": 80,
+      "test": "J10",
+      "pdfSha256": "76ea922c3d0e9adb6a3356938d94adf7856c56757209427633cf53b512d64d91",
+      "previewSha256": "d12b7b81cf01e5d033d2c7f39418602dbc4168a3ff767728df441cda9163cbed"
+    },
+    {
+      "file": "downloaded-receipt.pdf",
+      "preview": "21-downloaded-receipt.png",
+      "title": "payment receipt",
+      "recordId": 69,
+      "test": "J10",
+      "pdfSha256": "6bfd3dae9740fc66a6c5eb1f907a471d42b862e7568d907c67e883820e090e38",
+      "previewSha256": "4df4f29b1e0954814024060bd559ea8451f23695ce84262c56549f07f9130b23"
+    }
+  ]
+}

@@ -23,9 +23,9 @@ results = json.loads((reports / "db-browser.json").read_text())
 if results.get("stats", {}).get("expected") != 10 or results["stats"].get("unexpected") != 0:
     raise SystemExit("Stage only after all ten browser journeys pass.")
 manifest = []
-files = sorted(source.glob("*.json"))
-if len(files) != 21:
-    raise SystemExit(f"Expected the 21 scripted screenshots. Found {len(files)}.")
+files = sorted(source.glob("[0-9][0-9]-*.json"))
+if len(files) != 22:
+    raise SystemExit(f"Expected the 22 scripted screenshots. Found {len(files)}.")
 for note in files:
     record = json.loads(note.read_text())
     filename = record["filename"]

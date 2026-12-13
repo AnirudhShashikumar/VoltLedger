@@ -1,0 +1,31 @@
+{
+  "run": "da2db807174e",
+  "thresholdMs": 3000,
+  "method": "Loopback production Next.js and local MySQL; navigation through visible heading, one warm-up per route",
+  "timings": [
+    {
+      "label": "Consumer search",
+      "route": "/workspace/consumers?q=VL-R4-C001",
+      "samples": 20,
+      "p95Ms": 40,
+      "minimumMs": 16,
+      "maximumMs": 815
+    },
+    {
+      "label": "Bill detail",
+      "route": "/workspace/bills?id=80",
+      "samples": 20,
+      "p95Ms": 825,
+      "minimumMs": 29,
+      "maximumMs": 826
+    },
+    {
+      "label": "Admin dashboard",
+      "route": "/workspace",
+      "samples": 20,
+      "p95Ms": 822,
+      "minimumMs": 44,
+      "maximumMs": 861
+    }
+  ]
+}
