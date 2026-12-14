@@ -1,0 +1,245 @@
+{
+  "denials": 40,
+  "checks": [
+    {
+      "mode": "dev",
+      "role": "admin",
+      "check": "cross-schema",
+      "mysql_error": "1044"
+    },
+    {
+      "mode": "dev",
+      "role": "admin",
+      "check": "cross-schema",
+      "mysql_error": "1044"
+    },
+    {
+      "mode": "dev",
+      "role": "admin",
+      "check": "cross-schema",
+      "mysql_error": "1044"
+    },
+    {
+      "mode": "dev",
+      "role": "admin",
+      "check": "cross-schema",
+      "mysql_error": "1044"
+    },
+    {
+      "mode": "dev",
+      "role": "admin",
+      "check": "cross-schema",
+      "mysql_error": "1044"
+    },
+    {
+      "mode": "dev",
+      "role": "admin",
+      "check": "cross-schema",
+      "mysql_error": "1044"
+    },
+    {
+      "mode": "dev",
+      "role": "admin",
+      "check": "cross-schema",
+      "mysql_error": "1044"
+    },
+    {
+      "mode": "dev",
+      "role": "admin",
+      "check": "direct update",
+      "mysql_error": "1142"
+    },
+    {
+      "mode": "dev",
+      "role": "admin",
+      "check": "direct delete",
+      "mysql_error": "1142"
+    },
+    {
+      "mode": "dev",
+      "role": "admin",
+      "check": "role call",
+      "mysql_error": "1370"
+    },
+    {
+      "mode": "dev",
+      "role": "consumer",
+      "check": "cross-schema",
+      "mysql_error": "1044"
+    },
+    {
+      "mode": "dev",
+      "role": "consumer",
+      "check": "cross-schema",
+      "mysql_error": "1044"
+    },
+    {
+      "mode": "dev",
+      "role": "consumer",
+      "check": "cross-schema",
+      "mysql_error": "1044"
+    },
+    {
+      "mode": "dev",
+      "role": "consumer",
+      "check": "cross-schema",
+      "mysql_error": "1044"
+    },
+    {
+      "mode": "dev",
+      "role": "consumer",
+      "check": "cross-schema",
+      "mysql_error": "1044"
+    },
+    {
+      "mode": "dev",
+      "role": "consumer",
+      "check": "cross-schema",
+      "mysql_error": "1044"
+    },
+    {
+      "mode": "dev",
+      "role": "consumer",
+      "check": "cross-schema",
+      "mysql_error": "1044"
+    },
+    {
+      "mode": "dev",
+      "role": "consumer",
+      "check": "direct update",
+      "mysql_error": "1142"
+    },
+    {
+      "mode": "dev",
+      "role": "consumer",
+      "check": "direct delete",
+      "mysql_error": "1142"
+    },
+    {
+      "mode": "dev",
+      "role": "consumer",
+      "check": "role call",
+      "mysql_error": "1370"
+    },
+    {
+      "mode": "test",
+      "role": "admin",
+      "check": "cross-schema",
+      "mysql_error": "1044"
+    },
+    {
+      "mode": "test",
+      "role": "admin",
+      "check": "cross-schema",
+      "mysql_error": "1044"
+    },
+    {
+      "mode": "test",
+      "role": "admin",
+      "check": "cross-schema",
+      "mysql_error": "1044"
+    },
+    {
+      "mode": "test",
+      "role": "admin",
+      "check": "cross-schema",
+      "mysql_error": "1044"
+    },
+    {
+      "mode": "test",
+      "role": "admin",
+      "check": "cross-schema",
+      "mysql_error": "1044"
+    },
+    {
+      "mode": "test",
+      "role": "admin",
+      "check": "cross-schema",
+      "mysql_error": "1044"
+    },
+    {
+      "mode": "test",
+      "role": "admin",
+      "check": "cross-schema",
+      "mysql_error": "1044"
+    },
+    {
+      "mode": "test",
+      "role": "admin",
+      "check": "direct update",
+      "mysql_error": "1142"
+    },
+    {
+      "mode": "test",
+      "role": "admin",
+      "check": "direct delete",
+      "mysql_error": "1142"
+    },
+    {
+      "mode": "test",
+      "role": "admin",
+      "check": "role call",
+      "mysql_error": "1370"
+    },
+    {
+      "mode": "test",
+      "role": "consumer",
+      "check": "cross-schema",
+      "mysql_error": "1044"
+    },
+    {
+      "mode": "test",
+      "role": "consumer",
+      "check": "cross-schema",
+      "mysql_error": "1044"
+    },
+    {
+      "mode": "test",
+      "role": "consumer",
+      "check": "cross-schema",
+      "mysql_error": "1044"
+    },
+    {
+      "mode": "test",
+      "role": "consumer",
+      "check": "cross-schema",
+      "mysql_error": "1044"
+    },
+    {
+      "mode": "test",
+      "role": "consumer",
+      "check": "cross-schema",
+      "mysql_error": "1044"
+    },
+    {
+      "mode": "test",
+      "role": "consumer",
+      "check": "cross-schema",
+      "mysql_error": "1044"
+    },
+    {
+      "mode": "test",
+      "role": "consumer",
+      "check": "cross-schema",
+      "mysql_error": "1044"
+    },
+    {
+      "mode": "test",
+      "role": "consumer",
+      "check": "direct update",
+      "mysql_error": "1142"
+    },
+    {
+      "mode": "test",
+      "role": "consumer",
+      "check": "direct delete",
+      "mysql_error": "1142"
+    },
+    {
+      "mode": "test",
+      "role": "consumer",
+      "check": "role call",
+      "mysql_error": "1370"
+    }
+  ]
+}

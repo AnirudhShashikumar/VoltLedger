@@ -1,0 +1,18 @@
+{
+  "source": "Actual development profile on production launcher, one isolated Chromium pass per viewport",
+  "developmentHealth": 200,
+  "results": [
+    {
+      "viewport": 390,
+      "lcpMs": 64,
+      "cls": 0,
+      "overflow": false
+    },
+    {
+      "viewport": 1440,
+      "lcpMs": 32,
+      "cls": 0,
+      "overflow": false
+    }
+  ]
+}

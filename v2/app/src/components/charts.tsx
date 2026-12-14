@@ -14,9 +14,11 @@ import {
 export function Trend({
   data,
   usage,
+  collectionLabel = 'Collected against period bills (₹)',
 }: {
   data: { period: string; billed: number; paid: number; kWh: number }[];
   usage?: boolean;
+  collectionLabel?: string;
 }) {
   return (
     <div className="chart" aria-hidden="true">
@@ -27,19 +29,34 @@ export function Trend({
         minHeight={220}
       >
         <BarChart
+          accessibilityLayer={false}
           data={data}
           margin={{ top: 12, right: 12, bottom: 8, left: 0 }}
         >
-          <CartesianGrid stroke="#dae3ec" vertical={false} />
-          <XAxis dataKey="period" fontSize={12} tickLine={false} />
-          <YAxis fontSize={12} tickLine={false} width={53} />
-          <Tooltip />
-          <Legend />
+          <CartesianGrid stroke="var(--chart-grid)" vertical={false} />
+          <XAxis
+            dataKey="period"
+            fontSize={12}
+            tick={{ fill: 'var(--muted-foreground)' }}
+            tickLine={false}
+          />
+          <YAxis
+            fontSize={12}
+            tick={{ fill: 'var(--muted-foreground)' }}
+            tickLine={false}
+            width={53}
+          />
+          <Tooltip itemStyle={{ color: 'var(--foreground)' }} />
+          <Legend
+            formatter={(label) => (
+              <span style={{ color: 'var(--muted-foreground)' }}>{label}</span>
+            )}
+          />
           {usage ? (
             <Bar
               name="Consumption (kWh)"
               dataKey="kWh"
-              fill="#244ab5"
+              fill="var(--chart-a)"
               radius={[4, 4, 0, 0]}
               isAnimationActive={false}
             />
@@ -48,14 +65,14 @@ export function Trend({
               <Bar
                 name="Billed (₹)"
                 dataKey="billed"
-                fill="#244ab5"
+                fill="var(--chart-a)"
                 radius={[4, 4, 0, 0]}
                 isAnimationActive={false}
               />
               <Bar
-                name="Collected against period bills (₹)"
+                name={collectionLabel}
                 dataKey="paid"
-                fill="#018378"
+                fill="var(--chart-b)"
                 radius={[4, 4, 0, 0]}
                 isAnimationActive={false}
               />

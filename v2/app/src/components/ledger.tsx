@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 
 export type Values = Record<string, unknown>;
-export const rupees = (value: unknown) => '₹' + String(value ?? '0.00');
+export { rupees } from '@/lib/money';
 export const val = (row: Values, key: string) => String(row[key] ?? '');
 export const idLink = (area: string, id: unknown) =>
   '/workspace/' + area + '?id=' + encodeURIComponent(String(id));
@@ -48,6 +48,11 @@ export function Table({
   empty?: string;
 }) {
   if (!rows.length) return <p className="empty">{empty}</p>;
+  const numeric = columns.map((column) =>
+    /kWh|INR|Billed|Outstanding|Collected|Amount|Count|^Paid$|^Cases$|^Age \(days\)$/.test(
+      column,
+    ),
+  );
   return (
     <div
       className="table-scroll"
@@ -58,8 +63,12 @@ export function Table({
       <table>
         <thead>
           <tr>
-            {columns.map((column) => (
-              <th scope="col" key={column}>
+            {columns.map((column, index) => (
+              <th
+                scope="col"
+                key={column}
+                className={numeric[index] ? 'number-cell' : undefined}
+              >
                 {column}
               </th>
             ))}
@@ -69,7 +78,12 @@ export function Table({
           {rows.map((row) => (
             <tr key={row.key}>
               {row.cells.map((cell, index) => (
-                <td key={index}>{cell}</td>
+                <td
+                  key={index}
+                  className={numeric[index] ? 'number-cell' : undefined}
+                >
+                  {cell}
+                </td>
               ))}
             </tr>
           ))}

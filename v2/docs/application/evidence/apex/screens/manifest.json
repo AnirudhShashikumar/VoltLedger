@@ -1,0 +1,524 @@
+[
+  {
+    "filename": "01-home.png",
+    "title": "VoltLedger public entry",
+    "route": "/",
+    "viewport": {
+      "width": 1360,
+      "height": 960
+    },
+    "theme": "system",
+    "operation": "J01 administrator authentication, dashboard and logout",
+    "database": "Public entry contains no database records.",
+    "test": "J01 administrator authentication, dashboard and logout",
+    "timestamp": "2026-12-14T01:03:31.296000+05:30",
+    "caption": "VoltLedger public entry",
+    "sha256": "ae5eb5c84aa736570ae8f338a03f23923657b7ee4c8bb4922201217ebe013c08",
+    "chapter": "7 \u00b7 Application results and snapshots",
+    "source": "Production Next.js and Chromium against the isolated application test target"
+  },
+  {
+    "filename": "02-activation.png",
+    "title": "Invited consumer activation",
+    "route": "/activate",
+    "viewport": {
+      "width": 1360,
+      "height": 960
+    },
+    "theme": "system",
+    "operation": "J06 activates two genuine consumers and shows their own records",
+    "database": "Administrator selected an existing active consumer, and activation verified its identity against MySQL.",
+    "test": "J06 activates two genuine consumers and shows their own records",
+    "timestamp": "2026-12-14T01:03:37.355000+05:30",
+    "caption": "Invited consumer activation",
+    "sha256": "b08b6115449689601311ef8fbfd0df081475da0790a52a6833d3c12b2cc26d8b",
+    "chapter": "7 \u00b7 Application results and snapshots",
+    "source": "Production Next.js and Chromium against the isolated application test target"
+  },
+  {
+    "filename": "03-login.png",
+    "title": "Secure sign-in",
+    "route": "/login",
+    "viewport": {
+      "width": 1360,
+      "height": 960
+    },
+    "theme": "system",
+    "operation": "J01 administrator authentication, dashboard and logout",
+    "database": "Credentials are verified against the local scrypt identity registry.",
+    "test": "J01 administrator authentication, dashboard and logout",
+    "timestamp": "2026-12-14T01:03:31.344000+05:30",
+    "caption": "Secure sign-in",
+    "sha256": "f4698bf8d3b40710d500245bb0a56611dc0a86605d0955cfa10ada3514add59a",
+    "chapter": "7 \u00b7 Application results and snapshots",
+    "source": "Production Next.js and Chromium against the isolated application test target"
+  },
+  {
+    "filename": "04-admin-dashboard.png",
+    "title": "Administrator overview",
+    "route": "/workspace",
+    "viewport": {
+      "width": 1360,
+      "height": 960
+    },
+    "theme": "system",
+    "operation": "J01 administrator authentication, dashboard and logout",
+    "database": "Dashboard totals are aggregated from the isolated MySQL database.",
+    "test": "J01 administrator authentication, dashboard and logout",
+    "timestamp": "2026-12-14T01:03:31.815000+05:30",
+    "caption": "Administrator overview",
+    "sha256": "1db233441e9dde5cce9f220d0eac7b4709905c0d8b6a5b310516054b4db85390",
+    "chapter": "7 \u00b7 Application results and snapshots",
+    "source": "Production Next.js and Chromium against the isolated application test target"
+  },
+  {
+    "filename": "05-consumer-dashboard.png",
+    "title": "Consumer overview",
+    "route": "/workspace",
+    "viewport": {
+      "width": 1360,
+      "height": 960
+    },
+    "theme": "system",
+    "operation": "J06 activates two genuine consumers and shows their own records",
+    "database": "All displayed ledger records are scoped to consumer VL-R4-C001.",
+    "test": "J06 activates two genuine consumers and shows their own records",
+    "timestamp": "2026-12-14T01:03:39.165000+05:30",
+    "caption": "Consumer overview",
+    "sha256": "d518841ddbb3cb64b7dcb5ecf71fad4ffbfea30fac7f00fc66649e52f0f1350a",
+    "chapter": "7 \u00b7 Application results and snapshots",
+    "source": "Production Next.js and Chromium against the isolated application test target"
+  },
+  {
+    "filename": "06-consumer-create.png",
+    "title": "Consumer creation confirmed",
+    "route": "/workspace/consumers",
+    "viewport": {
+      "width": 1360,
+      "height": 960
+    },
+    "theme": "system",
+    "operation": "J02 frontend CRUD with independent MySQL persistence",
+    "database": "Independent MySQL SELECT found the newly committed consumer.",
+    "test": "J02 frontend CRUD with independent MySQL persistence",
+    "timestamp": "2026-12-14T01:03:32.637000+05:30",
+    "caption": "Consumer creation confirmed",
+    "sha256": "d8fc1e21056e53fa4cbcac0816261cde4cba50f0c9ed8225ce3a42f48083f2aa",
+    "chapter": "7 \u00b7 Application results and snapshots",
+    "source": "Production Next.js and Chromium against the isolated application test target"
+  },
+  {
+    "filename": "07-consumer-read.png",
+    "title": "Consumer detail",
+    "route": "/workspace/consumers",
+    "viewport": {
+      "width": 1360,
+      "height": 960
+    },
+    "theme": "system",
+    "operation": "J02 frontend CRUD with independent MySQL persistence",
+    "database": "The stored reference, contact information and status were read by ID.",
+    "test": "J02 frontend CRUD with independent MySQL persistence",
+    "timestamp": "2026-12-14T01:03:32.851000+05:30",
+    "caption": "Consumer detail",
+    "sha256": "e389e99412e0c96446afe6f8f95987ae3915e2398c850178968948607dcbd500",
+    "chapter": "7 \u00b7 Application results and snapshots",
+    "source": "Production Next.js and Chromium against the isolated application test target"
+  },
+  {
+    "filename": "08-consumer-update.png",
+    "title": "Consumer update confirmed",
+    "route": "/workspace/consumers",
+    "viewport": {
+      "width": 1360,
+      "height": 960
+    },
+    "theme": "system",
+    "operation": "J02 frontend CRUD with independent MySQL persistence",
+    "database": "Independent MySQL SELECT confirmed the revision-checked update.",
+    "test": "J02 frontend CRUD with independent MySQL persistence",
+    "timestamp": "2026-12-14T01:03:32.969000+05:30",
+    "caption": "Consumer update confirmed",
+    "sha256": "62b962d6015899a0da62230f49b6d9e1eb1e9bc7e854691e8e8a09299d7a012a",
+    "chapter": "7 \u00b7 Application results and snapshots",
+    "source": "Production Next.js and Chromium against the isolated application test target"
+  },
+  {
+    "filename": "09-consumer-delete.png",
+    "title": "Eligible consumer deleted",
+    "route": "/workspace/consumers",
+    "viewport": {
+      "width": 1360,
+      "height": 960
+    },
+    "theme": "system",
+    "operation": "J02 frontend CRUD with independent MySQL persistence",
+    "database": "Independent MySQL SELECT confirmed zero rows for the deleted ID.",
+    "test": "J02 frontend CRUD with independent MySQL persistence",
+    "timestamp": "2026-12-14T01:03:33.093000+05:30",
+    "caption": "Eligible consumer deleted",
+    "sha256": "2d4b356620ed80e4cfd688c0cb07c3ceee5b229d76d4675eeb55d4dd0698421d",
+    "chapter": "7 \u00b7 Application results and snapshots",
+    "source": "Production Next.js and Chromium against the isolated application test target"
+  },
+  {
+    "filename": "10-duplicate-error.png",
+    "title": "Duplicate reference rejected",
+    "route": "/workspace/consumers",
+    "viewport": {
+      "width": 1360,
+      "height": 960
+    },
+    "theme": "system",
+    "operation": "J05 reports invalid and dependency-protected operations",
+    "database": "MySQL enforced the alternate key; the browser received the safe conflict message.",
+    "test": "J05 reports invalid and dependency-protected operations",
+    "timestamp": "2026-12-14T01:03:33.687000+05:30",
+    "caption": "Duplicate reference rejected",
+    "sha256": "e6d531fa01ccce641db8e7a5f0bd3d5c916a568bb049c73c005b57454ed68582",
+    "chapter": "7 \u00b7 Application results and snapshots",
+    "source": "Production Next.js and Chromium against the isolated application test target"
+  },
+  {
+    "filename": "11-search.png",
+    "title": "Find a consumer by reference",
+    "route": "/workspace/consumers",
+    "viewport": {
+      "width": 1360,
+      "height": 960
+    },
+    "theme": "system",
+    "operation": "J02 frontend CRUD with independent MySQL persistence",
+    "database": "The MySQL repository applies a parameterized search.",
+    "test": "J02 frontend CRUD with independent MySQL persistence",
+    "timestamp": "2026-12-14T01:03:32.750000+05:30",
+    "caption": "Find a consumer by reference",
+    "sha256": "aae4e33f1d96c952e3627bf5cb4a072718e245a0b7fd987027560a3df0c7a6d6",
+    "chapter": "7 \u00b7 Application results and snapshots",
+    "source": "Production Next.js and Chromium against the isolated application test target"
+  },
+  {
+    "filename": "12-meter.png",
+    "title": "Meter registration confirmed",
+    "route": "/workspace/meters",
+    "viewport": {
+      "width": 1360,
+      "height": 960
+    },
+    "theme": "system",
+    "operation": "J03 prepares readings, issues a bill and reconciles exact slabs",
+    "database": "MySQL stored the meter against the verified active consumer.",
+    "test": "J03 prepares readings, issues a bill and reconciles exact slabs",
+    "timestamp": "2026-12-14T01:03:34.445000+05:30",
+    "caption": "Meter registration confirmed",
+    "sha256": "b03bd4d5ea57562fc10c84505e31a73c303361a8a5767a52f903290e92c2f3cb",
+    "chapter": "7 \u00b7 Application results and snapshots",
+    "source": "Production Next.js and Chromium against the isolated application test target"
+  },
+  {
+    "filename": "13-readings.png",
+    "title": "Monthly boundary observations saved",
+    "route": "/workspace/readings",
+    "viewport": {
+      "width": 1360,
+      "height": 960
+    },
+    "theme": "system",
+    "operation": "J03 prepares readings, issues a bill and reconciles exact slabs",
+    "database": "Independent MySQL SELECT confirmed the two cumulative meter readings.",
+    "test": "J03 prepares readings, issues a bill and reconciles exact slabs",
+    "timestamp": "2026-12-14T01:03:34.669000+05:30",
+    "caption": "Monthly boundary observations saved",
+    "sha256": "9493fe0e834e2fcc93eb91a3371aefe73c437ac3886940eea60bdeaf8c4f06a1",
+    "chapter": "7 \u00b7 Application results and snapshots",
+    "source": "Production Next.js and Chromium against the isolated application test target"
+  },
+  {
+    "filename": "14-tariff.png",
+    "title": "October tariff breakpoints",
+    "route": "/workspace/tariffs",
+    "viewport": {
+      "width": 1360,
+      "height": 960
+    },
+    "theme": "system",
+    "operation": "J03 prepares readings, issues a bill and reconciles exact slabs",
+    "database": "Tariff rows come from the canonical October 2026 schedule.",
+    "test": "J03 prepares readings, issues a bill and reconciles exact slabs",
+    "timestamp": "2026-12-14T01:03:34.790000+05:30",
+    "caption": "October tariff breakpoints",
+    "sha256": "f1cbf8cf2af6dec99378773263b0c3e9c37e8996d08ff485a9aa7cb73f64bc9a",
+    "chapter": "7 \u00b7 Application results and snapshots",
+    "source": "Production Next.js and Chromium against the isolated application test target"
+  },
+  {
+    "filename": "15-bill-generated.png",
+    "title": "Bill generation confirmed",
+    "route": "/workspace/bills",
+    "viewport": {
+      "width": 1360,
+      "height": 960
+    },
+    "theme": "system",
+    "operation": "J03 prepares readings, issues a bill and reconciles exact slabs",
+    "database": "The guarded routine issued a \u20b9426.83 bill using the two same-meter boundaries.",
+    "test": "J03 prepares readings, issues a bill and reconciles exact slabs",
+    "timestamp": "2026-12-14T01:03:35.489000+05:30",
+    "caption": "Bill generation confirmed",
+    "sha256": "94b848c787b17c8aa05e8d19c9a5a4ceb30d620feebee3f58a84599ddfd533e0",
+    "chapter": "7 \u00b7 Application results and snapshots",
+    "source": "Production Next.js and Chromium against the isolated application test target"
+  },
+  {
+    "filename": "16-slab-breakdown.png",
+    "title": "Progressive slab calculation",
+    "route": "/workspace/bills",
+    "viewport": {
+      "width": 1360,
+      "height": 960
+    },
+    "theme": "system",
+    "operation": "J03 prepares readings, issues a bill and reconciles exact slabs",
+    "database": "MySQL DECIMAL allocations and per-slab rounding reconcile with the stored bill total.",
+    "test": "J03 prepares readings, issues a bill and reconciles exact slabs",
+    "timestamp": "2026-12-14T01:03:35.569000+05:30",
+    "caption": "Progressive slab calculation",
+    "sha256": "a08b406059cc66ba4be5ceaf434cc4d1e9ab7275b6c2d92838f7192dffb42f13",
+    "chapter": "7 \u00b7 Application results and snapshots",
+    "source": "Production Next.js and Chromium against the isolated application test target"
+  },
+  {
+    "filename": "17-payment.png",
+    "title": "Partial payment recorded",
+    "route": "/workspace/payments",
+    "viewport": {
+      "width": 1360,
+      "height": 960
+    },
+    "theme": "system",
+    "operation": "J04 records partial and full payment and rejects overpayment",
+    "database": "MySQL recorded a \u20b9100.00 installment against the new bill.",
+    "test": "J04 records partial and full payment and rejects overpayment",
+    "timestamp": "2026-12-14T01:03:36.214000+05:30",
+    "caption": "Partial payment recorded",
+    "sha256": "249bf9f01ac6fcaaea05224a141beb29156aea9c3948b2579aec2b0eefe46f43",
+    "chapter": "7 \u00b7 Application results and snapshots",
+    "source": "Production Next.js and Chromium against the isolated application test target"
+  },
+  {
+    "filename": "18-complaint-filed.png",
+    "title": "Bill-linked complaint filed",
+    "route": "/workspace/complaints",
+    "viewport": {
+      "width": 1360,
+      "height": 960
+    },
+    "theme": "system",
+    "operation": "J07 files a complaint, resolves it, and shows the consumer the outcome",
+    "database": "MySQL found the new case linked to the authenticated consumer\u2019s bill.",
+    "test": "J07 files a complaint, resolves it, and shows the consumer the outcome",
+    "timestamp": "2026-12-14T01:03:40.582000+05:30",
+    "caption": "Bill-linked complaint filed",
+    "sha256": "291e24c86716df4b432ae982bff1880cd30bfcd83db1e15ef979f0a4c74fe597",
+    "chapter": "7 \u00b7 Application results and snapshots",
+    "source": "Production Next.js and Chromium against the isolated application test target"
+  },
+  {
+    "filename": "19-complaint-resolution.png",
+    "title": "Consumer sees the resolved complaint",
+    "route": "/workspace/complaints",
+    "viewport": {
+      "width": 1360,
+      "height": 960
+    },
+    "theme": "system",
+    "operation": "J07 files a complaint, resolves it, and shows the consumer the outcome",
+    "database": "Independent MySQL SELECT confirmed the terminal RESOLVED state.",
+    "test": "J07 files a complaint, resolves it, and shows the consumer the outcome",
+    "timestamp": "2026-12-14T01:03:42.089000+05:30",
+    "caption": "Consumer sees the resolved complaint",
+    "sha256": "96bd01db387b57405745a24c2ce49e3e3cb5570466c1040dc375b267332409a1",
+    "chapter": "7 \u00b7 Application results and snapshots",
+    "source": "Production Next.js and Chromium against the isolated application test target"
+  },
+  {
+    "filename": "20-reports.png",
+    "title": "Operations report for October 2026",
+    "route": "/workspace/reports",
+    "viewport": {
+      "width": 1360,
+      "height": 960
+    },
+    "theme": "system",
+    "operation": "J09 renders and exports genuine monthly reports",
+    "database": "An independent SQL SUM matched the October billed amount on the report and in the CSV.",
+    "test": "J09 renders and exports genuine monthly reports",
+    "timestamp": "2026-12-14T01:03:43.355000+05:30",
+    "caption": "Operations report for October 2026",
+    "sha256": "3002d2b98ee9db309bf21c2e0f4735bf8e77bd6a11e5d5896bdaadc862b48882",
+    "chapter": "7 \u00b7 Application results and snapshots",
+    "source": "Production Next.js and Chromium against the isolated application test target"
+  },
+  {
+    "filename": "23-tariff-publication.png",
+    "title": "New tariff publication confirmed",
+    "route": "/workspace/tariffs",
+    "viewport": {
+      "width": 1360,
+      "height": 960
+    },
+    "theme": "system",
+    "operation": "J03 prepares readings, issues a bill and reconciles exact slabs",
+    "database": "Independent MySQL SELECT confirmed both stored breakpoints. The later bill still used its original October schedule.",
+    "test": "J03 prepares readings, issues a bill and reconciles exact slabs",
+    "timestamp": "2026-12-14T01:03:34.961000+05:30",
+    "caption": "New tariff publication confirmed",
+    "sha256": "9e837ecc9dab922e85a35aa323145c8b6cf7ae980b2f568a5e863afe7ff47820",
+    "chapter": "7 \u00b7 Application results and snapshots",
+    "source": "Production Next.js and Chromium against the isolated application test target"
+  },
+  {
+    "filename": "24-dependent-delete.png",
+    "title": "Dependent consumer deletion blocked",
+    "route": "/workspace/consumers",
+    "viewport": {
+      "width": 1360,
+      "height": 960
+    },
+    "theme": "system",
+    "operation": "J05 reports invalid and dependency-protected operations",
+    "database": "The guard reported existing dependencies and an independent MySQL SELECT confirmed the canonical consumer still existed.",
+    "test": "J05 reports invalid and dependency-protected operations",
+    "timestamp": "2026-12-14T01:03:33.818000+05:30",
+    "caption": "Dependent consumer deletion blocked",
+    "sha256": "30d5e7f614f5af9dd59d088123942827db3f04e38080b8fe2a5be7e8a74b4cb3",
+    "chapter": "7 \u00b7 Application results and snapshots",
+    "source": "Production Next.js and Chromium against the isolated application test target"
+  },
+  {
+    "filename": "apex-admin-dark.png",
+    "title": "Administrator dark theme",
+    "route": "/workspace",
+    "viewport": {
+      "width": 1360,
+      "height": 960
+    },
+    "theme": "dark",
+    "operation": "APEX03 themes, Chromium accessibility and responsive administrator navigation",
+    "database": "Workspace amounts are drawn from isolated live MySQL.",
+    "test": "APEX03 themes, Chromium accessibility and responsive administrator navigation",
+    "timestamp": "2026-12-14T01:04:13.115000+05:30",
+    "caption": "Administrator dark theme",
+    "sha256": "d35b33dfedf3a4a19a5ac184ea4f9d67e237861bc7e4c90a7fbeb24082573909",
+    "chapter": "7 \u00b7 Application results and snapshots",
+    "source": "Production Next.js and Chromium against the isolated application test target"
+  },
+  {
+    "filename": "apex-admin-mobile.png",
+    "title": "Administrator mobile consumer register",
+    "route": "/workspace/consumers",
+    "viewport": {
+      "width": 360,
+      "height": 900
+    },
+    "theme": "dark",
+    "operation": "APEX03 themes, Chromium accessibility and responsive administrator navigation",
+    "database": "Real consumer search, sorting and create entry at 360 CSS pixels.",
+    "test": "APEX03 themes, Chromium accessibility and responsive administrator navigation",
+    "timestamp": "2026-12-14T01:04:14.154000+05:30",
+    "caption": "Administrator mobile consumer register",
+    "sha256": "81c882649d56501c91e553fe5eaaeb7f609f3d47258e64ec9cd0e011f7c066c1",
+    "chapter": "7 \u00b7 Application results and snapshots",
+    "source": "Production Next.js and Chromium against the isolated application test target"
+  },
+  {
+    "filename": "apex-attention.png",
+    "title": "Operational attention centre",
+    "route": "/workspace/attention",
+    "viewport": {
+      "width": 1360,
+      "height": 960
+    },
+    "theme": "system",
+    "operation": "APEX02 tariff simulation and issuance preview reconcile independently",
+    "database": "Scoped queries identify real outstanding balances, unresolved cases and latest-period exceptions.",
+    "test": "APEX02 tariff simulation and issuance preview reconcile independently",
+    "timestamp": "2026-12-14T01:04:12.093000+05:30",
+    "caption": "Operational attention centre",
+    "sha256": "6d84c8c7734cd3a4fd8aa64626bcda03bc252f0932c6225fc12673ecb7884eb2",
+    "chapter": "7 \u00b7 Application results and snapshots",
+    "source": "Production Next.js and Chromium against the isolated application test target"
+  },
+  {
+    "filename": "apex-consumer-mobile.png",
+    "title": "Mobile electricity account",
+    "route": "/workspace",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "theme": "system",
+    "operation": "APEX04 mobile consumer contextual complaint and theme keyboard access",
+    "database": "The balance and account activity are scoped to the authenticated consumer.",
+    "test": "APEX04 mobile consumer contextual complaint and theme keyboard access",
+    "timestamp": "2026-12-14T01:04:14.672000+05:30",
+    "caption": "Mobile electricity account",
+    "sha256": "569f1ccd44111c7c62e5fdaf18336542b290d3a5250cfefe58d0a4b8ed2e843c",
+    "chapter": "7 \u00b7 Application results and snapshots",
+    "source": "Production Next.js and Chromium against the isolated application test target"
+  },
+  {
+    "filename": "apex-landing.png",
+    "title": "Public product landing",
+    "route": "/",
+    "viewport": {
+      "width": 1360,
+      "height": 960
+    },
+    "theme": "system",
+    "operation": "APEX03 themes, Chromium accessibility and responsive administrator navigation",
+    "database": "The preview is a capture from the actual synthetic-data workspace.",
+    "test": "APEX03 themes, Chromium accessibility and responsive administrator navigation",
+    "timestamp": "2026-12-14T01:04:12.591000+05:30",
+    "caption": "Public product landing",
+    "sha256": "ae5eb5c84aa736570ae8f338a03f23923657b7ee4c8bb4922201217ebe013c08",
+    "chapter": "7 \u00b7 Application results and snapshots",
+    "source": "Production Next.js and Chromium against the isolated application test target"
+  },
+  {
+    "filename": "apex-search.png",
+    "title": "Global search returns the verified meter",
+    "route": "/workspace",
+    "viewport": {
+      "width": 1360,
+      "height": 960
+    },
+    "theme": "system",
+    "operation": "APEX01 keyboard search, role scope and filtered export",
+    "database": "Bounded server search resolves the stored meter with the administrator scope.",
+    "test": "APEX01 keyboard search, role scope and filtered export",
+    "timestamp": "2026-12-14T01:04:09.102000+05:30",
+    "caption": "Global search returns the verified meter",
+    "sha256": "6be78d23d2c21338113eb7885269cf5396e60b2c0919db64851794686624934a",
+    "chapter": "7 \u00b7 Application results and snapshots",
+    "source": "Production Next.js and Chromium against the isolated application test target"
+  },
+  {
+    "filename": "apex-simulator.png",
+    "title": "Progressive tariff simulator",
+    "route": "/workspace/tariffs/simulate",
+    "viewport": {
+      "width": 1360,
+      "height": 960
+    },
+    "theme": "system",
+    "operation": "APEX02 tariff simulation and issuance preview reconcile independently",
+    "database": "Exact MySQL slab allocations match the separately issued and persisted bill.",
+    "test": "APEX02 tariff simulation and issuance preview reconcile independently",
+    "timestamp": "2026-12-14T01:04:09.899000+05:30",
+    "caption": "Progressive tariff simulator",
+    "sha256": "e62c21c016d34762c8a226a48ad70a176089563479fe7e80859371012f34c921",
+    "chapter": "7 \u00b7 Application results and snapshots",
+    "source": "Production Next.js and Chromium against the isolated application test target"
+  }
+]

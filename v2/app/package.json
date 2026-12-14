@@ -23,6 +23,7 @@
     "verify": "npm run lint && npm run format:check && npm run typecheck && npm run test:unit && npm run build && npm run test:e2e"
   },
   "dependencies": {
+    "@pdf-lib/fontkit": "1.1.1",
     "clsx": "2.1.1",
     "lucide-react": "1.89.0",
     "mysql2": "3.26.6",
@@ -42,6 +43,7 @@
     "@types/node": "24.19.5",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
+    "axe-core": "4.11.1",
     "eslint": "9.39.5",
     "eslint-config-next": "16.5.1",
     "postcss": "8.5.23",

@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { idLink, PageHeading, rupees, Table, val } from '@/components/ledger';
 import { requireActor } from '@/server/auth/session';
 import { cutoff, reports } from '@/server/operations/read';
+import { Trend } from '@/components/charts';
 import { reportFilter } from '@/server/operations/filters';
 
 export default async function ReportsPage({
@@ -10,8 +11,8 @@ export default async function ReportsPage({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  if ((await requireActor()).role !== 'ADMIN') notFound();
   const actor = await requireActor();
+  if (actor.role !== 'ADMIN') notFound();
   const { date, fixed } = cutoff();
   const last = date.slice(0, 7);
   const raw = await searchParams;
@@ -65,13 +66,41 @@ export default async function ReportsPage({
           </p>
         )}
         {filter.success && (
-          <Link href={'/api/reports?' + new URLSearchParams(filter.data)}>
+          <a href={'/api/reports?' + new URLSearchParams(filter.data)}>
             Download monthly CSV
-          </Link>
+          </a>
         )}
       </section>
       {result && (
         <>
+          {result.periods.length > 0 && (
+            <div className="split">
+              <section className="card">
+                <h2>Billed and collected by month</h2>
+                <Trend
+                  collectionLabel="Receipts posted in month (₹)"
+                  data={result.periods.map((row) => ({
+                    period: val(row, 'month'),
+                    billed: Number(row.billed),
+                    paid: Number(row.collected),
+                    kWh: Number(row.usage_kwh),
+                  }))}
+                />
+              </section>
+              <section className="card">
+                <h2>Monthly billed consumption</h2>
+                <Trend
+                  usage
+                  data={result.periods.map((row) => ({
+                    period: val(row, 'month'),
+                    billed: Number(row.billed),
+                    paid: Number(row.collected),
+                    kWh: Number(row.usage_kwh),
+                  }))}
+                />
+              </section>
+            </div>
+          )}
           <section className="card">
             <h2>Monthly operations</h2>
             <p className="muted">

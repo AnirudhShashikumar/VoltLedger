@@ -1,0 +1,36 @@
+{
+  "browserRun": "ccb516f268ce",
+  "renderer": "Apple PDFKit",
+  "checks": [
+    "single page",
+    "VoltLedger extracted",
+    "searchable rupee glyph",
+    "visual review"
+  ],
+  "artifacts": [
+    {
+      "workflow": "Issued bill #88",
+      "test": "J10",
+      "pdf": {
+        "name": "bill.pdf",
+        "sha256": "038c3a346526cb269ceaa57b4546719f5aa11fd47cf1f197458c216503d8e989"
+      },
+      "png": {
+        "name": "bill.png",
+        "sha256": "7a388d964bd76b57d8a06b2044909e504b8a13f9bc81f9805597a5b757928df1"
+      }
+    },
+    {
+      "workflow": "First payment receipt #85",
+      "test": "J10",
+      "pdf": {
+        "name": "receipt.pdf",
+        "sha256": "e10ca5213c3ebb9ca8a41d0e3d92efcef50e08408d66db8295ca62e72378e4d3"
+      },
+      "png": {
+        "name": "receipt.png",
+        "sha256": "50d1b414011bcb0eca415b597a2d5d31c14924d252d3c7e8b3340095bfaf6cf8"
+      }
+    }
+  ]
+}

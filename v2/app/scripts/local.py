@@ -78,7 +78,10 @@ def main():
     parser.add_argument("operation", choices=("configure", "admin", "dev", "start", "e2e", "check"))
     parser.add_argument("mode", choices=("development", "test"))
     parser.add_argument("--snapshot", action="store_true")
+    parser.add_argument("--port", type=int)
     args = parser.parse_args()
+    if args.port is not None and (args.operation not in {"dev", "start"} or not 1024 <= args.port <= 65535):
+        parser.error("--port requires dev or start and an unprivileged port between 1024 and 65535")
     os.chdir(APP)
     local = APP / ".local"
     local.mkdir(mode=0o700, exist_ok=True)
@@ -106,7 +109,7 @@ def main():
     schema = configured_schema(args.mode)
     if args.operation == "e2e" and args.mode != "test":
         raise SystemExit("Browser integration tests require the isolated test target.")
-    port = 4318 if args.operation == "e2e" else 3000
+    port = 4318 if args.operation == "e2e" else args.port or 3000
     environment = os.environ.copy()
     environment.update({
         "VOLTLEDGER_MODE":args.mode,
@@ -139,7 +142,7 @@ def main():
     if readiness.returncode:
         raise SystemExit("Both local runtime identities must authenticate. Check MySQL and the private profile.")
     print(f"VoltLedger {args.mode} can be opened at http://127.0.0.1:{port}",flush=True)
-    os.execvpe("npm",["npm","run",args.operation],environment)
+    os.execvpe("npm",["npm","run",args.operation,"--","--port",str(port)],environment)
 
 
 if __name__ == "__main__":

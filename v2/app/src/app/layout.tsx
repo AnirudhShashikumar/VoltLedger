@@ -12,7 +12,15 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en-IN">
+    <html lang="en-IN" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){try{var t=localStorage.getItem('voltledger.theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;var d=localStorage.getItem('voltledger.density');if(d==='compact')document.documentElement.dataset.density=d}catch{}})()",
+          }}
+        />
+      </head>
       <body>{children}</body>
     </html>
   );

@@ -156,10 +156,18 @@ export function CreateForm({
   area,
   admin,
   ownedBills = [],
+  selectedBill,
+  paymentBill,
+  issueMeter,
+  issueMonth,
 }: {
   area: Area;
   admin: boolean;
   ownedBills?: Values[];
+  selectedBill?: string | undefined;
+  paymentBill?: Values | undefined;
+  issueMeter?: number | undefined;
+  issueMonth?: string | undefined;
 }) {
   if (!admin) {
     if (area !== 'complaints') return null;
@@ -173,7 +181,7 @@ export function CreateForm({
         >
           <label>
             Bill (optional)
-            <select name="bill">
+            <select name="bill" defaultValue={selectedBill ?? ''}>
               <option value="">General complaint</option>
               {ownedBills.map((row) => (
                 <option key={val(row, 'id')} value={val(row, 'id')}>
@@ -286,10 +294,18 @@ export function CreateForm({
           label: 'Generate bill',
           fields: (
             <>
-              <Field name="meter" {...positiveId}>
+              <Field
+                name="meter"
+                {...positiveId}
+                value={issueMeter ? String(issueMeter) : ''}
+              >
                 Meter ID
               </Field>
-              <Field name="month" type="date">
+              <Field
+                name="month"
+                type="date"
+                value={issueMonth ? issueMonth + '-01' : ''}
+              >
                 Opening month
               </Field>
               <Field name="issued" type="date">
@@ -307,13 +323,21 @@ export function CreateForm({
           label: 'Record payment',
           fields: (
             <>
-              <Field name="bill" {...positiveId}>
+              <Field
+                name="bill"
+                {...positiveId}
+                value={paymentBill ? val(paymentBill, 'id') : ''}
+              >
                 Bill ID
               </Field>
               <Field name="reference" max={32}>
                 Receipt reference
               </Field>
-              <Field name="amount" pattern={dec}>
+              <Field
+                name="amount"
+                pattern={dec}
+                value={paymentBill ? val(paymentBill, 'outstanding') : ''}
+              >
                 Amount (INR)
               </Field>
               <label>

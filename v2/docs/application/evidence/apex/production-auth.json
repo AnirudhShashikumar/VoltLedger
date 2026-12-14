@@ -1,0 +1,11 @@
+{
+  "checks": [
+    "Protected page directs guest to sign-in",
+    "Invalid password returns a generic error",
+    "Opaque session is HttpOnly and SameSite Strict",
+    "Database failure renders recoverable workspace feedback",
+    "Logout revokes session and blocks search",
+    "Unavailable health endpoint returns minimal 503",
+    "Restart with the verified scoped profile restores both runtime pools"
+  ]
+}

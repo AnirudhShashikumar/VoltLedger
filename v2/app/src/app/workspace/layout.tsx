@@ -1,28 +1,12 @@
 import Link from 'next/link';
-import { Zap } from 'lucide-react';
+import { ChevronDown, CircleUserRound } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { logout } from '@/app/actions';
 import { requireActor } from '@/server/auth/session';
-
-const adminLinks = [
-  ['consumers', 'Consumers'],
-  ['meters', 'Meters'],
-  ['readings', 'Readings'],
-  ['tariffs', 'Tariffs'],
-  ['bills', 'Bills'],
-  ['payments', 'Payments'],
-  ['complaints', 'Complaints'],
-  ['reports', 'Reports'],
-  ['enrollment', 'Account invitations'],
-];
-const consumerLinks = [
-  ['profile', 'My profile'],
-  ['meters', 'My meters'],
-  ['readings', 'My readings'],
-  ['bills', 'My bills'],
-  ['payments', 'My payments'],
-  ['complaints', 'My complaints'],
-];
+import { ThemeMenu } from '@/components/preferences';
+import { DisplayDensity } from '@/components/display-density';
+import { CommandPalette } from '@/components/command-palette';
+import { WorkspaceNav } from '@/components/workspace-nav';
 
 export default async function WorkspaceLayout({
   children,
@@ -36,28 +20,32 @@ export default async function WorkspaceLayout({
       <a className="skip" href="#main-content">
         Skip to content
       </a>
-      <aside className="workspace-nav">
-        <Link href="/workspace" className="wordmark">
-          <Zap aria-hidden="true" size={19} /> VoltLedger
-        </Link>
-        <p className="nav-label">
-          {admin ? 'Utility operations' : 'Consumer portal'}
-        </p>
-        <nav aria-label="Workspace">
-          <Link href="/workspace">Overview</Link>
-          {(admin ? adminLinks : consumerLinks).map(([slug, label]) => (
-            <Link key={slug} href={'/workspace/' + slug}>
-              {label}
-            </Link>
-          ))}
-        </nav>
-      </aside>
+      <WorkspaceNav admin={admin} />
       <div className="workspace-body">
         <header className="topbar">
-          <span>{admin ? 'Administrator' : actor.consumerRef}</span>
-          <form action={logout}>
-            <button className="secondary">Sign out</button>
-          </form>
+          <Link href="/workspace" className="topbar-home">
+            {admin ? 'Operations centre' : 'My electricity account'}
+          </Link>
+          <div className="topbar-tools">
+            <CommandPalette admin={admin} />
+            <ThemeMenu />
+            <details className="popover account-menu">
+              <summary>
+                <CircleUserRound size={18} aria-hidden="true" />
+                <span>{admin ? 'Administrator' : actor.consumerRef}</span>
+                <ChevronDown size={14} aria-hidden="true" />
+              </summary>
+              <div className="popover-panel">
+                <p>
+                  {admin ? 'Administrator workspace' : 'Consumer workspace'}
+                </p>
+                <DisplayDensity />
+              </div>
+            </details>
+            <form className="quick-signout" action={logout}>
+              <button className="text-action">Sign out</button>
+            </form>
+          </div>
         </header>
         <main id="main-content" className="workspace-main">
           {children}

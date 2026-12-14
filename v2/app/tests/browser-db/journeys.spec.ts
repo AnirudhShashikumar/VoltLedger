@@ -52,6 +52,10 @@ async function shot(page: Page, file: string, title: string, database: string) {
         filename,
         title,
         route: new URL(page.url()).pathname,
+        viewport: page.viewportSize(),
+        theme: await page.evaluate(
+          () => document.documentElement.dataset.theme ?? 'system',
+        ),
         operation: test.info().title,
         database,
         test: test.info().title,
@@ -128,6 +132,10 @@ test.beforeEach(({ page }) => {
   const errors: string[] = [];
   browserErrors.set(page, errors);
   page.on('pageerror', (error) => errors.push(error.message));
+  page.on('console', (message) => {
+    if (message.type() === 'error')
+      errors.push(message.text() + ' ' + message.location().url);
+  });
 });
 test.afterEach(({ page }) => {
   expect(browserErrors.get(page)).toEqual([]);
@@ -584,7 +592,15 @@ test('J09 renders and exports genuine monthly reports', async ({ page }) => {
     "SELECT SUM(posted_amount_inr) FROM bill WHERE opening_month='2026-10-01';",
   );
   await expect(
-    page.getByRole('cell', { name: '₹' + billed, exact: true }),
+    page.getByRole('cell', {
+      name:
+        '₹' +
+        Number(billed).toLocaleString('en-IN', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        }),
+      exact: true,
+    }),
   ).toBeVisible();
   const csv = await page.request.get('/api/reports?first=2026-10&last=2026-10');
   expect(csv.status()).toBe(200);
@@ -657,4 +673,213 @@ test('J10 downloads authorized MySQL-backed bills and receipts', async ({
   expect(receiptPdf.status()).toBe(200);
   expect((await receiptPdf.body()).subarray(0, 5).toString()).toBe('%PDF-');
   await writeFile(info.outputPath('receipt.pdf'), await receiptPdf.body());
+});
+
+test('APEX01 keyboard search, role scope and filtered export', async ({
+  page,
+}) => {
+  await signIn(page, adminName);
+  await page.keyboard.press('Control+k');
+  const palette = page.getByRole('dialog', { name: 'Search and commands' });
+  await expect(palette).toBeVisible();
+  await palette.getByRole('searchbox').fill(ref + '-M');
+  await expect(
+    palette.getByRole('button', { name: new RegExp('^' + ref + '-M') }),
+  ).toBeVisible();
+  await shot(
+    page,
+    'apex-search',
+    'Global search returns the verified meter',
+    'Bounded server search resolves the stored meter with the administrator scope.',
+  );
+  await page.keyboard.press('Escape');
+  await expect(palette).not.toBeVisible();
+  await page.goto('/workspace/consumers?q=VL-R4-C001&state=ACTIVE&sort=oldest');
+  const csv = await page.request.get(
+    '/api/export/consumers?q=VL-R4-C001&state=ACTIVE&sort=oldest',
+  );
+  expect(csv.status()).toBe(200);
+  const content = await csv.text();
+  expect(content).toContain('"VL-R4-C001"');
+  expect(content).not.toContain('VL-R4-C002');
+  await signIn(page, strangerName);
+  const foreign = await page.request.get(
+    '/api/search?q=' + encodeURIComponent(ref + '-M'),
+  );
+  expect(foreign.status()).toBe(200);
+  expect((await foreign.json()).results).toEqual([]);
+  expect((await page.request.get('/api/export/consumers')).status()).toBe(403);
+  await page.goto('/workspace/tariffs/simulate');
+  await expect(
+    page.getByRole('heading', { name: 'Page unavailable' }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'Tariff simulator' }),
+  ).toHaveCount(0);
+});
+
+test('APEX02 tariff simulation and issuance preview reconcile independently', async ({
+  page,
+}) => {
+  await signIn(page, adminName);
+  await page.goto('/workspace/tariffs/simulate?month=2026-10&usage=125.125');
+  await expect(
+    page.getByRole('heading', { name: 'Tariff simulator' }),
+  ).toBeVisible();
+  await expect(page.getByText('₹426.83', { exact: true })).toBeVisible();
+  await expect(page.getByText('₹116.83', { exact: true })).toBeVisible();
+  await shot(
+    page,
+    'apex-simulator',
+    'Progressive tariff simulator',
+    'Exact MySQL slab allocations match the separately issued and persisted bill.',
+  );
+  await page.goto('/workspace/bills/eligibility?month=2026-10&meter=' + meter);
+  await expect(
+    page.getByText('A bill already exists for this meter and period.'),
+  ).toBeVisible();
+  await page.getByRole('link', { name: 'Open existing bill' }).click();
+  await expect(
+    page.getByText(
+      'Stored bill total ₹426.83 reconciles with the rounded charges.',
+    ),
+  ).toBeVisible();
+  await page.goto('/workspace/bills/eligibility?month=2026-11&meter=' + meter);
+  await expect(
+    page.getByText('Opening and closing readings are both required.'),
+  ).toBeVisible();
+  await page.goto('/workspace?first=2026-10&last=2026-10');
+  const heading = page.getByRole('heading', { name: 'Operations overview' });
+  await expect(heading).toBeVisible();
+  await page.goto('/workspace/meters?id=' + meter);
+  await expect(
+    page.getByRole('heading', { name: 'Recent reading history' }),
+  ).toBeVisible();
+  await expect(page.getByText('125.125', { exact: true })).toBeVisible();
+  await page.goto('/workspace/attention');
+  await expect(
+    page.getByRole('heading', { name: 'Operational attention' }),
+  ).toBeVisible();
+  await shot(
+    page,
+    'apex-attention',
+    'Operational attention centre',
+    'Scoped queries identify real outstanding balances, unresolved cases and latest-period exceptions.',
+  );
+  await page.goto('/workspace?first=2026-10&last=2026-10');
+  const october = sql(
+    "SELECT SUM(posted_amount_inr) FROM bill WHERE opening_month='2026-10-01';",
+  );
+  const displayed =
+    '₹' +
+    Number(october).toLocaleString('en-IN', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    });
+  await expect(
+    page.getByText(displayed, { exact: true }).first(),
+  ).toBeVisible();
+});
+
+test('APEX03 themes, Chromium accessibility and responsive administrator navigation', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await page.getByRole('heading', { level: 1 }).waitFor();
+  await shot(
+    page,
+    'apex-landing',
+    'Public product landing',
+    'The preview is a capture from the actual synthetic-data workspace.',
+  );
+  await signIn(page, adminName);
+  await page.getByLabel('Appearance', { exact: true }).click();
+  await page.getByRole('button', { name: 'Dark', exact: true }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await shot(
+    page,
+    'apex-admin-dark',
+    'Administrator dark theme',
+    'Workspace amounts are drawn from isolated live MySQL.',
+  );
+  for (const width of [1920, 1440, 1280, 1024, 768, 390, 360]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect
+      .poll(() =>
+        page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+      )
+      .toBe(true);
+  }
+  await page.getByRole('button', { name: 'Open navigation' }).click();
+  const nav = page.getByRole('dialog', { name: 'Workspace navigation' });
+  await nav.getByRole('link', { name: 'Consumers', exact: true }).click();
+  await expect(
+    page.getByRole('heading', { name: 'Consumers', exact: true }),
+  ).toBeVisible();
+  await shot(
+    page,
+    'apex-admin-mobile',
+    'Administrator mobile consumer register',
+    'Real consumer search, sorting and create entry at 360 CSS pixels.',
+  );
+  await page.addScriptTag({
+    path: path.resolve('node_modules/axe-core/axe.min.js'),
+  });
+  const issues = await page.evaluate(async () => {
+    const { axe } = window as typeof window & {
+      axe: {
+        run: (
+          options: unknown,
+        ) => Promise<{ violations: { id: string; impact: string }[] }>;
+      };
+    };
+    return (
+      await axe.run({
+        runOnly: {
+          type: 'tag',
+          values: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'],
+        },
+      })
+    ).violations;
+  });
+  await writeFile(
+    path.join(evidence, 'apex-accessibility.json'),
+    JSON.stringify(
+      { route: '/workspace/consumers', viewport: 360, theme: 'dark', issues },
+      null,
+      2,
+    ),
+  );
+  expect(
+    issues.filter((issue) => ['critical', 'serious'].includes(issue.impact)),
+  ).toEqual([]);
+});
+
+test('APEX04 mobile consumer contextual complaint and theme keyboard access', async ({
+  page,
+}) => {
+  await signIn(page, ownerName);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await shot(
+    page,
+    'apex-consumer-mobile',
+    'Mobile electricity account',
+    'The balance and account activity are scoped to the authenticated consumer.',
+  );
+  await page.getByRole('button', { name: 'Open navigation' }).click();
+  await page
+    .getByRole('dialog', { name: 'Workspace navigation' })
+    .getByRole('link', { name: 'Bills', exact: true })
+    .click();
+  await page.goto('/workspace/bills?id=' + bill);
+  await page.getByRole('link', { name: 'Report a billing issue' }).click();
+  await expect(page.getByLabel('Bill (optional)')).toHaveValue(bill);
+  await page.keyboard.press('Control+k');
+  const palette = page.getByRole('dialog', { name: 'Search and commands' });
+  await palette.getByRole('searchbox').fill('theme light');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await expect(palette).not.toBeVisible();
 });

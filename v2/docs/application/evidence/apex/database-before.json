@@ -1,0 +1,52 @@
+{
+  "v1": [
+    "V1_STAGING\t16\tPASS",
+    "voltledger\t13\t532\ta1ad1487feeb805ef2451739486091c07257374b01f4982ed823f4e5b1e1a2ed\tPASS",
+    "voltledger_test\t13\t532\ta1ad1487feeb805ef2451739486091c07257374b01f4982ed823f4e5b1e1a2ed\tPASS",
+    "voltledger_replay\t13\t532\ta1ad1487feeb805ef2451739486091c07257374b01f4982ed823f4e5b1e1a2ed\tPASS"
+  ],
+  "voltledger_v2": {
+    "rows": 300,
+    "canonical_sha256": "449c1384bc8c29ec85a57a6114e5d190e82cd0881f0075fbeea77ba86f744114"
+  },
+  "voltledger_v2_test": {
+    "rows": 300,
+    "canonical_sha256": "449c1384bc8c29ec85a57a6114e5d190e82cd0881f0075fbeea77ba86f744114"
+  },
+  "voltledger_v2_replay": {
+    "rows": 300,
+    "canonical_sha256": "449c1384bc8c29ec85a57a6114e5d190e82cd0881f0075fbeea77ba86f744114"
+  },
+  "voltledger_v2_app_dev": {
+    "version": "8.4.13",
+    "tables": 7,
+    "columns": 42,
+    "roles": [
+      "voltledger_v2_app_dev_install",
+      "voltledger_v2_app_dev_admin",
+      "voltledger_v2_app_dev_consumer"
+    ],
+    "canonical_rows": 300,
+    "canonical_sha256": "449c1384bc8c29ec85a57a6114e5d190e82cd0881f0075fbeea77ba86f744114",
+    "certified_catalog_sha256": "00487ff4c5c6f73579c697269077c9daf48e660833e24e9f731a3cc3191adf22"
+  },
+  "voltledger_v2_app_test": {
+    "version": "8.4.13",
+    "tables": 7,
+    "columns": 42,
+    "roles": [
+      "voltledger_v2_app_test_install",
+      "voltledger_v2_app_test_admin",
+      "voltledger_v2_app_test_consumer"
+    ],
+    "canonical_rows": 300,
+    "canonical_sha256": "449c1384bc8c29ec85a57a6114e5d190e82cd0881f0075fbeea77ba86f744114",
+    "certified_catalog_sha256": "00487ff4c5c6f73579c697269077c9daf48e660833e24e9f731a3cc3191adf22"
+  },
+  "zip_sha256": {
+    "submission-staging/T05_Electricity Bill Management System.zip": "267aa4763f8937bda5c520d4dc93fdbf9af63c8d1b814e1ca6b10d91f7b94bc0",
+    "v2/submission-staging/T05_Electricity_Bill_Management_System_V2.zip": "6e1214ea2c26b83c193a0fe40324dd1dda55ba4d636dcdbe110ae20c8b9051d9"
+  },
+  "historical_artifacts_diff": [],
+  "checked_at": "2026-12-14T00:40:55.796540+05:30"
+}
